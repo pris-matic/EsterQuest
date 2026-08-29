@@ -1,0 +1,204 @@
+ESTERQUEST JOURNAL SPECIFICATION
+
+1. PURPOSE
+
+The Journal is the player’s persistent in-game record.
+
+It helps the player:
+- Remember the current objective.
+- Track room and level progress.
+- Review chemistry information learned through puzzles.
+- Record discoveries found by examining the environment.
+- Review important hints and corrective feedback.
+
+The Journal supports the learning experience but does not replace
+world-embedded puzzles, room exploration, or chemistry interaction.
+
+--------------------------------------------------
+
+2. ACCESS AND CONTROLS
+
+Open / Close Journal:
+- J key toggles the Journal open and closed.
+- Escape closes the Journal if it is open.
+
+When the Journal is open:
+- Player movement is paused.
+- Player interaction is disabled.
+- Interaction prompts are hidden.
+- The game world remains visible in the background.
+- The player can read Journal information without accidental movement.
+
+When the Journal is closed:
+- Player movement returns.
+- Player interaction returns.
+- Normal interaction prompts can appear again.
+
+--------------------------------------------------
+
+3. JOURNAL SECTIONS
+
+A. Objectives
+
+Purpose:
+Shows the player’s current main task.
+
+Rules:
+- Show only the active objective.
+- Keep each objective short and action-oriented.
+- Update when the player completes a major task or enters a new room.
+
+Example:
+Current Objective:
+Inspect the laboratory and find the path to the Functional Group Hall.
+
+
+B. Progress
+
+Purpose:
+Shows which rooms and levels the player has reached or completed.
+
+Initial room structure:
+- Introduction Hub: 1 level
+- Functional Group Hall: 3 levels
+- Esterification Chambers: 3 levels
+- Reaction Setup Wing: 2 levels
+- Purification Lab: 2 levels
+- Aspirin Application Chamber: 1 level
+
+Example:
+Introduction Hub: Current
+Functional Group Hall: Locked
+Esterification Chambers: Locked
+Reaction Setup Wing: Locked
+Purification Lab: Locked
+Aspirin Application Chamber: Locked
+
+
+C. Chemistry Notes
+
+Purpose:
+Stores concise chemistry concepts unlocked by completing relevant
+puzzles or major learning tasks.
+
+Target topics:
+- Functional groups and structure recognition.
+- Esterification.
+- Reagents and reaction conditions.
+- Purification basics.
+- Structure, property, and application relationships.
+- Aspirin as the final applied context.
+
+Rules:
+- Keep notes short.
+- Unlock notes only when the player encounters or applies the concept.
+- Do not reveal later chemistry content too early.
+
+Example:
+Functional Groups:
+Functional groups are characteristic groups of atoms that influence
+the properties and reactions of organic compounds.
+
+
+D. Discoveries
+
+Purpose:
+Stores environmental observations, laboratory clues, and story-relevant
+findings the player discovers by examining objects or interacting with
+the world.
+
+Possible sources:
+- ChemicalTable.
+- LessonTable.
+- Laboratory posters.
+- Labeled containers.
+- NPC-provided clues.
+- Reaction equipment.
+- Notes found in later rooms.
+
+Example:
+Research Wing Map:
+The laboratory is divided into research areas. Each area focuses on
+a different stage of the investigation.
+
+
+E. Feedback and Hints
+
+Purpose:
+Stores only useful corrective feedback or hints that players may need
+to review later.
+
+Rules:
+- Do not save every wrong answer.
+- Add an entry after a significant failed attempt or when the player
+  receives an important correction.
+- Keep hints instructional, not punitive.
+
+Example:
+Hint:
+Identify the characteristic atom group before deciding which functional
+group is present.
+
+--------------------------------------------------
+
+4. JOURNAL ENTRY TRIGGERS
+
+Room entry:
+- Update Objectives.
+- Update Progress to show the current location.
+- Optionally add a short room introduction.
+
+Clue discovery:
+- Add an entry under Discoveries.
+- Example: Inspecting LessonTable unlocks the Research Wing Map entry.
+
+Puzzle completion:
+- Update Progress.
+- Add or update a Chemistry Note.
+- Update the current objective.
+
+Important feedback event:
+- Add an entry under Feedback and Hints when the information may help
+  the player solve a later attempt.
+
+NPC interaction:
+- May update Objectives, Discoveries, or Feedback and Hints.
+- NPC dialogue itself does not need to be copied in full into the Journal.
+
+--------------------------------------------------
+
+5. INTRODUCTION HUB INITIAL CONTENT
+
+Current Objective:
+Inspect the laboratory and learn how to interact with objects.
+
+Progress:
+Introduction Hub: Current
+Functional Group Hall: Locked
+Esterification Chambers: Locked
+Reaction Setup Wing: Locked
+Purification Lab: Locked
+Aspirin Application Chamber: Locked
+
+Potential Discovery from LessonTable:
+Research Wing Map:
+The laboratory is divided into several research areas. Each area
+contains information needed for the investigation.
+
+Potential Discovery from ChemicalTable:
+Laboratory Materials:
+Several labeled chemical containers are arranged across the table.
+
+--------------------------------------------------
+
+6. IMPLEMENTATION NOTE
+
+Week 2:
+- Define this system and create folders only.
+
+Later:
+- Build Journal UI.
+- Create Journal scripts.
+- Add J-key toggle behavior.
+- Pause player movement and interaction while Journal is open.
+- Connect real entries to room, clue, puzzle, feedback, and NPC events.
