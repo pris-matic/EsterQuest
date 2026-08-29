@@ -7,7 +7,7 @@ public class InteractionUI : MonoBehaviour
     [SerializeField] private GameObject promptPanel;
     [SerializeField] private TMP_Text promptText;
 
-    [Header("Message")]
+    [Header("Legacy Message UI")]
     [SerializeField] private GameObject messagePanel;
     [SerializeField] private TMP_Text messageText;
 
@@ -19,23 +19,43 @@ public class InteractionUI : MonoBehaviour
 
     public void ShowPrompt(string text)
     {
-        promptPanel.SetActive(true);
+        if (promptPanel == null || promptText == null)
+        {
+            return;
+        }
+
         promptText.text = text;
+        promptPanel.SetActive(true);
     }
 
     public void HidePrompt()
     {
+        if (promptPanel == null)
+        {
+            return;
+        }
+
         promptPanel.SetActive(false);
     }
 
     public void ShowMessage(string text)
     {
-        messagePanel.SetActive(true);
+        if (messagePanel == null || messageText == null)
+        {
+            return;
+        }
+
         messageText.text = text;
+        messagePanel.SetActive(true);
     }
 
     public void HideMessage()
     {
+        if (messagePanel == null)
+        {
+            return;
+        }
+
         messagePanel.SetActive(false);
     }
 }

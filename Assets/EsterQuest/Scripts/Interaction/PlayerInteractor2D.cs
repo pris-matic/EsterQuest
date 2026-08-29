@@ -114,4 +114,13 @@ public class PlayerInteractor2D : MonoBehaviour
         interactionUI.HidePrompt();
         currentInteractable.Interact(interactionUI);
     }
+
+    private void OnDisable()
+    {
+        if (interactionUI != null)
+        {
+            interactionUI.HidePrompt();
+            interactionUI.HideMessage();
+        }
+    }
 }

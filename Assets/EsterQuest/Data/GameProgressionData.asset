@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88574a1032fedce459e86fc07e91393b, type: 3}
+  m_Name: GameProgressionData
+  m_EditorClassIdentifier: Assembly-CSharp::GameProgressionData
+  rooms:
+  - roomId: room1
+    displayName: Introduction Hub
+    levels:
+    - levelId: room1_level1
+      displayName: Level 1
+  - roomId: room2
+    displayName: Functional Group Hall
+    levels:
+    - levelId: room2_level1
+      displayName: Level 1
+    - levelId: room2_level2
+      displayName: Level 2
+    - levelId: room2_level3
+      displayName: Level 3
+  - roomId: room3
+    displayName: Esterification Chambers
+    levels:
+    - levelId: room3_level1
+      displayName: Level 1
+    - levelId: room3_level2
+      displayName: Level 2
+    - levelId: room3_level3
+      displayName: Level 3
+  - roomId: room4
+    displayName: Reaction Setup Wing
+    levels:
+    - levelId: room4_level1
+      displayName: Level 1
+    - levelId: room4_level2
+      displayName: Level 2
+  - roomId: room5
+    displayName: Purification Lab
+    levels:
+    - levelId: room5_level1
+      displayName: Level 1
+    - levelId: room5_level2
+      displayName: Level 2
+  - roomId: room6
+    displayName: Aspirin Application Chamber
+    levels:
+    - levelId: room6_level1
+      displayName: Level 1

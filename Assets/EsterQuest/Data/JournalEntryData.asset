@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34211e2f1d24873458364a5f2f102b9b, type: 3}
+  m_Name: JournalEntryData
+  m_EditorClassIdentifier: Assembly-CSharp::JournalEntryData
+  entries:
+  - entryId: disc_lesson_table
+    title: Research Wing Map
+    body: The laboratory is divided into several research areas. Each area contains
+      information needed for the investigation.
+    section: 3
+    unlockType: 1
+    unlockId: disc_lesson_table
+  - entryId: disc_chemical_table
+    title: Laboratory Materials
+    body: Several labeled chemical containers are arranged across the table.
+    section: 3
+    unlockType: 1
+    unlockId: disc_chemical_table
+  - entryId: note_room1_complete
+    title: Introduction Hub Note
+    body: Laboratory investigations rely on careful observation, correct identification,
+      and the use of evidence before moving forward.
+    section: 2
+    unlockType: 0
+    unlockId: room1_level1
+  - entryId: hint_placeholder
+    title: Test Hint
+    body: Review the information available in the environment before attempting the
+      task again.
+    section: 4
+    unlockType: 2
+    unlockId: hint_placeholder
