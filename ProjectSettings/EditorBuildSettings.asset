@@ -5,9 +5,36 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/EsterQuest/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 0
+    path: Assets/EsterQuest/Scenes/IntroductionHub.unity
+    guid: 050184fffef031e4fbb47d6f3c5adc12
+  - enabled: 0
+    path: Assets/EsterQuest/Scenes/FunctionalGroupHall.unity
+    guid: f70e1bb806ded0e43b44ba672e303dbb
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Bootstrap.unity
+    guid: 45d0a7be7b3c9c243bb6a888599cd57b
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/IntroductionHub.unity
+    guid: e7e9e252ef009f54fafff8d31b499a1b
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/FunctionalGroupHall.unity
+    guid: dd9016a10e4afe34caa00642c5c213a9
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/EsterificationChambers.unity
+    guid: 7477b85c0aa667e4da0eb97d1698f165
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/ReactionSetupWing.unity
+    guid: c86f2867186509447968aab827f68ce4
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/PurificationLab.unity
+    guid: 381cac18a11ee8447976e17ac5985c2b
+  - enabled: 1
+    path: Assets/EsterQuest/Scenes/Rooms/AspirinApplicationChamber.unity
+    guid: b0b60045a0aa8d44fa394fbd6cfcf63a
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 252cf9b1d08729b46b6469ce5b2da71a, type: 3}
