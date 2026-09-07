@@ -69,7 +69,7 @@ public class LevelProgressionManager : MonoBehaviour
 
     public bool IsLevelCleared(string levelId)
     {
-        return State.IsCleared(levelId);
+        return State != null && State.IsCleared(levelId);
     }
 
     public GameProgressionData GetGameProgressionData()

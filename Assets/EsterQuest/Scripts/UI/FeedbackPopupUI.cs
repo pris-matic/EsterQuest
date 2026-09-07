@@ -94,4 +94,19 @@ public class FeedbackPopupUI : MonoBehaviour
 
         hideRoutine = null;
     }
+
+    public void ShowSuccess(string message)
+    {
+        ShowFeedback(message, FeedbackType.Success);
+    }
+
+    public void ShowFailure(string message)
+    {
+        ShowFeedback(message, FeedbackType.Failure);
+    }
+
+    public void ShowInfo(string message)
+    {
+        ShowFeedback(message, FeedbackType.Info);
+    }
 }

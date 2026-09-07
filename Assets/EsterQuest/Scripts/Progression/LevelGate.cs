@@ -2,64 +2,64 @@ using UnityEngine;
 
 public class LevelGate : InteractableObject
 {
-    [Header("Gate Requirement")]
-    [SerializeField] private string requiredLevelId;
+    [Header("Progression Requirement")]
+    [Tooltip("The level ID required before this gate unlocks.")]
+    [SerializeField] private string requiredLevelId = "room1_level1";
 
-    [Header("Gate References")]
+    [Header("Door References")]
     [SerializeField] private SpriteRenderer doorSprite;
-    [SerializeField] private BoxCollider2D doorCollider;
+    [SerializeField] private Collider2D doorCollider;
 
-    [Header("Messages")]
+    [Header("Door Colors")]
+    [SerializeField]
+    private Color lockedColor =
+        new Color(0.65f, 0.30f, 0.12f, 1f);
+
+    [SerializeField]
+    private Color unlockedColor =
+        new Color(0.35f, 1f, 0.45f, 1f);
+
+    [Header("Interaction Text")]
     [TextArea(2, 4)]
     [SerializeField]
     private string lockedMessage =
-        "The door is locked.";
+        "The door is locked. Complete the task first.";
 
     [TextArea(2, 4)]
     [SerializeField]
     private string unlockedMessage =
         "The door is unlocked.";
 
-    [Header("Temporary Visual State")]
-    [SerializeField]
-    private Color lockedColor =
-        new Color(0.55f, 0.25f, 0.1f, 1f);
-
-    [SerializeField]
-    private Color unlockedColor =
-        new Color(0.25f, 0.75f, 0.35f, 1f);
-
     private bool isUnlocked;
-
-    public override string PromptText
-    {
-        get
-        {
-            return isUnlocked
-                ? "The exit is open"
-                : promptText;
-        }
-    }
+    private bool isSubscribed;
 
     private void Start()
     {
-        if (LevelProgressionManager.Instance == null)
+        SubscribeToProgression();
+
+        if (IsRequirementComplete())
         {
-            Debug.LogError("LevelGate could not find LevelProgressionManager.");
-            return;
+            UnlockGate();
         }
+        else
+        {
+            SetLockedVisual();
+        }
+    }
 
-        LevelProgressionManager.Instance.OnLevelCleared += HandleLevelCleared;
-
-        RefreshGateState();
+    private void Update()
+    {
+        // Bootstrap may load managers and room scenes in different frames.
+        // Retry only until a valid subscription exists.
+        if (!isSubscribed)
+        {
+            SubscribeToProgression();
+        }
     }
 
     private void OnDestroy()
     {
-        if (LevelProgressionManager.Instance != null)
-        {
-            LevelProgressionManager.Instance.OnLevelCleared -= HandleLevelCleared;
-        }
+        UnsubscribeFromProgression();
     }
 
     public override void Interact(InteractionUI interactionUI)
@@ -78,54 +78,93 @@ public class LevelGate : InteractableObject
         Debug.Log($"{gameObject.name}: {message}");
     }
 
-    private void HandleLevelCleared(string clearedLevelId)
+    private void SubscribeToProgression()
     {
-        if (clearedLevelId == requiredLevelId)
-        {
-            RefreshGateState();
-        }
-    }
-
-    private void RefreshGateState()
-    {
-        if (LevelProgressionManager.Instance == null)
+        if (isSubscribed || LevelProgressionManager.Instance == null)
         {
             return;
         }
 
-        bool wasUnlocked = isUnlocked;
+        LevelProgressionManager.Instance.OnLevelCleared += HandleLevelCleared;
+        isSubscribed = true;
 
-        isUnlocked = LevelProgressionManager.Instance.IsLevelCleared(requiredLevelId);
+        Debug.Log(
+            $"{gameObject.name} subscribed to LevelProgressionManager."
+        );
+
+        if (IsRequirementComplete())
+        {
+            UnlockGate();
+        }
+    }
+
+    private void UnsubscribeFromProgression()
+    {
+        if (!isSubscribed || LevelProgressionManager.Instance == null)
+        {
+            return;
+        }
+
+        LevelProgressionManager.Instance.OnLevelCleared -= HandleLevelCleared;
+        isSubscribed = false;
+    }
+
+    private void HandleLevelCleared(string clearedLevelId)
+    {
+        Debug.Log(
+            $"{gameObject.name} received level-cleared event: {clearedLevelId}"
+        );
+
+        if (clearedLevelId == requiredLevelId)
+        {
+            UnlockGate();
+        }
+    }
+
+    private bool IsRequirementComplete()
+    {
+        if (LevelProgressionManager.Instance == null)
+        {
+            return false;
+        }
+
+        return LevelProgressionManager.Instance.IsLevelCleared(requiredLevelId);
+    }
+
+    private void UnlockGate()
+    {
+        if (isUnlocked)
+        {
+            return;
+        }
+
+        isUnlocked = true;
 
         if (doorCollider != null)
         {
-            doorCollider.enabled = !isUnlocked;
+            doorCollider.enabled = false;
         }
 
         if (doorSprite != null)
         {
-            doorSprite.color = isUnlocked ? unlockedColor : lockedColor;
+            doorSprite.color = unlockedColor;
         }
 
-        if (!wasUnlocked && isUnlocked)
-        {
-            if (FeedbackPopupUI.Instance != null)
-            {
-                FeedbackPopupUI.Instance.ShowFeedback(
-                    "Door unlocked.",
-                    FeedbackPopupUI.FeedbackType.Info
-                );
-            }
+        Debug.Log($"{gameObject.name} is unlocked.");
+    }
 
-            Debug.Log($"{gameObject.name} is unlocked.");
-        }
-        else
+    private void SetLockedVisual()
+    {
+        isUnlocked = false;
+
+        if (doorCollider != null)
         {
-            Debug.Log(
-                isUnlocked
-                    ? $"{gameObject.name} is unlocked."
-                    : $"{gameObject.name} is locked."
-            );
+            doorCollider.enabled = true;
+        }
+
+        if (doorSprite != null)
+        {
+            doorSprite.color = lockedColor;
         }
     }
 }

@@ -23,6 +23,10 @@ public class JournalUI : MonoBehaviour
     [SerializeField] private TMP_Text entryListText;
     [SerializeField] private TMP_Text entryDetailText;
 
+    [Header("HUD References")]
+    [SerializeField] private GameObject objectivePanel;
+    [SerializeField] private GameObject feedbackPopupPanel;
+
     [Header("Player References")]
     [SerializeField] private PlayerController playerController;
     [SerializeField] private PlayerInteractor2D playerInteractor;
@@ -30,6 +34,7 @@ public class JournalUI : MonoBehaviour
 
     private bool isOpen;
     private JournalSection currentSection = JournalSection.Objectives;
+    private bool isSubscribedToProgression;
 
     private void Awake()
     {
@@ -47,6 +52,45 @@ public class JournalUI : MonoBehaviour
         discoveriesButton.onClick.AddListener(() => ShowSection(JournalSection.Discoveries));
         feedbackHintsButton.onClick.AddListener(() => ShowSection(JournalSection.FeedbackAndHints));
         closeButton.onClick.AddListener(CloseJournal);
+        SubscribeToProgression();
+    }
+
+    private void SubscribeToProgression()
+    {
+        if (isSubscribedToProgression ||
+            LevelProgressionManager.Instance == null)
+        {
+            return;
+        }
+
+        LevelProgressionManager.Instance.OnProgressionUpdated +=
+            RefreshOpenJournalSection;
+
+        isSubscribedToProgression = true;
+    }
+
+    private void UnsubscribeFromProgression()
+    {
+        if (!isSubscribedToProgression ||
+            LevelProgressionManager.Instance == null)
+        {
+            return;
+        }
+
+        LevelProgressionManager.Instance.OnProgressionUpdated -=
+            RefreshOpenJournalSection;
+
+        isSubscribedToProgression = false;
+    }
+
+    private void RefreshOpenJournalSection()
+    {
+        if (!isOpen)
+        {
+            return;
+        }
+
+        ShowSection(currentSection);
     }
 
     private void Update()
@@ -89,6 +133,16 @@ public class JournalUI : MonoBehaviour
         isOpen = true;
         journalPanel.SetActive(true);
 
+        if (objectivePanel != null)
+        {
+            objectivePanel.SetActive(false);
+        }
+
+        if (feedbackPopupPanel != null)
+        {
+            feedbackPopupPanel.SetActive(false);
+        }
+
         if (playerController != null)
         {
             playerController.enabled = false;
@@ -117,6 +171,11 @@ public class JournalUI : MonoBehaviour
 
         isOpen = false;
         journalPanel.SetActive(false);
+
+        if (objectivePanel != null)
+        {
+            objectivePanel.SetActive(true);
+        }
 
         if (playerController != null)
         {
@@ -258,5 +317,10 @@ public class JournalUI : MonoBehaviour
 
         entryListText.text = listBuilder.ToString();
         entryDetailText.text = detailBuilder.ToString();
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeFromProgression();
     }
 }

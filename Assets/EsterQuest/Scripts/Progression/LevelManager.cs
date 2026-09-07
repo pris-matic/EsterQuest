@@ -8,7 +8,7 @@ public class LevelManager : MonoBehaviour
 
     [Header("Level Setup")]
     [TextArea(2, 4)]
-    [SerializeField] private string initialObjective = "Inspect the laboratory table.";
+    [SerializeField] private string initialObjective = "";
 
     [SerializeField] private Transform playerSpawnPoint;
     [SerializeField] private Transform playerTransform;
