@@ -33,6 +33,13 @@ MonoBehaviour:
     section: 2
     unlockType: 0
     unlockId: room1_level1
+  - entryId: disc_lesson_note
+    title: Functional-group guide
+    body: "Alcohols contain a hydroxyl group, written as \u2013OH. Find the sample
+      containing \u2013OH and place it in the Alcohol Analyzer."
+    section: 4
+    unlockType: 1
+    unlockId: disc_lesson_note
   - entryId: hint_placeholder
     title: Test Hint
     body: Review the information available in the environment before attempting the
