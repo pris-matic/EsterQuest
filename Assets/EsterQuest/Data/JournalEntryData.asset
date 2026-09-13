@@ -40,10 +40,47 @@ MonoBehaviour:
     section: 4
     unlockType: 1
     unlockId: disc_lesson_note
-  - entryId: hint_placeholder
-    title: Test Hint
-    body: Review the information available in the environment before attempting the
-      task again.
+  - entryId: ResearchNote_CarboxylicAcid
+    title: Carboxylic Acid Group
+    body: "A carboxylic acid contains the functional group \u2013COOH.\n\nTo identify
+      it, look for a carbon that is:\n\u2022 double-bonded to oxygen, C=O\n\u2022
+      bonded to \u2013OH\n\nBoth must be connected to the same carbon.\n\nExample:\nCH3\u2013COOH"
     section: 4
-    unlockType: 2
-    unlockId: hint_placeholder
+    unlockType: 1
+    unlockId: ResearchNote_CarboxylicAcid
+  - entryId: carboxylic_acid
+    title: Carboxylic Acid Group
+    body: "A carboxylic acid contains the group \u2013COOH.\n\nTo identify it, find
+      a carbon with:\n\u2022 a double bond to oxygen, C=O\n\u2022 an \u2013OH group\n\nBoth
+      features must be attached to the same carbon.\n\nExample:\nCH3\u2013COOH"
+    section: 2
+    unlockType: 0
+    unlockId: room2_level1
+  - entryId: ResearchNote_FunctionGroups
+    title: Comparing Functional Groups
+    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule.
+      Inspect where it is attached."
+    section: 4
+    unlockType: 1
+    unlockId: ResearchNote_FunctionGroups
+  - entryId: functional_group_comparison
+    title: Complex Structures
+    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule. "
+    section: 2
+    unlockType: 0
+    unlockId: room2_level2
+  - entryId: ResearchNote_ComplexStructures
+    title: Complex Structures
+    body: "Salicylic acid contains two important\noxygen-containing functional-group
+      patterns.\n\nOne contains an \u2013OH group attached directly\nto an aromatic
+      ring.\n\nThe other contains the group \u2013COOH."
+    section: 4
+    unlockType: 1
+    unlockId: ResearchNote_ComplexStructures
+  - entryId: salicylic_acid
+    title: 'Salicylic Acid: A Combined Structure'
+    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule.
+      Inspect where it is attached."
+    section: 2
+    unlockType: 0
+    unlockId: room2_level3

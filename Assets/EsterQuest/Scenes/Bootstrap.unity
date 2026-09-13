@@ -3665,7 +3665,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelProgressionManager
   gameProgressionData: {fileID: 11400000, guid: c96a249361182f04f8b13b2ddfc6af8d, type: 2}
-  clearedLevelIds: []
 --- !u!114 &1467923324
 MonoBehaviour:
   m_ObjectHideFlags: 0
