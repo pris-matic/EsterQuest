@@ -1,0 +1,288 @@
+using System;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class FellowLabmateRouteTests
+{
+    private const BindingFlags PublicInstance =
+        BindingFlags.Instance | BindingFlags.Public;
+    private const BindingFlags PublicStatic =
+        BindingFlags.Static | BindingFlags.Public;
+
+    private Scene originalActiveScene;
+    private Scene activeRouteScene;
+    private Scene otherScene;
+    private string activeSceneAssetPath;
+    private Type routeType;
+    private Type directorType;
+
+    [SetUp]
+    public void CreateScenes()
+    {
+        routeType = Type.GetType(
+            "FellowLabmateRoute2D, Assembly-CSharp");
+        directorType = Type.GetType(
+            "FellowLabmateDirector2D, Assembly-CSharp");
+
+        Assert.That(
+            routeType,
+            Is.Not.Null,
+            "Stage 2 requires FellowLabmateRoute2D.");
+        Assert.That(
+            directorType,
+            Is.Not.Null,
+            "Stage 2 requires FellowLabmateDirector2D.");
+
+        originalActiveScene = SceneManager.GetActiveScene();
+        activeRouteScene = EditorSceneManager.NewScene(
+            NewSceneSetup.EmptyScene,
+            NewSceneMode.Single);
+        activeSceneAssetPath =
+            $"Assets/__LabmateRouteTest_{Guid.NewGuid():N}.unity";
+        Assert.That(
+            EditorSceneManager.SaveScene(
+                activeRouteScene,
+                activeSceneAssetPath),
+            Is.True);
+        otherScene = EditorSceneManager.NewScene(
+            NewSceneSetup.EmptyScene,
+            NewSceneMode.Additive);
+        SceneManager.SetActiveScene(activeRouteScene);
+    }
+
+    [TearDown]
+    public void CloseScenes()
+    {
+        if (otherScene.IsValid() && otherScene.isLoaded)
+        {
+            EditorSceneManager.CloseScene(otherScene, true);
+        }
+
+        if (activeRouteScene.IsValid() && activeRouteScene.isLoaded)
+        {
+            EditorSceneManager.CloseScene(activeRouteScene, true);
+        }
+
+        if (originalActiveScene.IsValid() && originalActiveScene.isLoaded)
+        {
+            SceneManager.SetActiveScene(originalActiveScene);
+        }
+
+        if (!string.IsNullOrWhiteSpace(activeSceneAssetPath))
+        {
+            AssetDatabase.DeleteAsset(activeSceneAssetPath);
+        }
+    }
+
+    [Test]
+    public void SelectsTheMatchingRouteOnlyFromTheActiveScene()
+    {
+        Component expected = CreateValidRoute(
+            activeRouteScene,
+            "Active route",
+            "room2",
+            "room2_level1",
+            Vector2.zero);
+        Component wrongScene = CreateValidRoute(
+            otherScene,
+            "Wrong scene route",
+            "room2",
+            "room2_level1",
+            new Vector2(20f, 20f));
+        Component wrongLevel = CreateValidRoute(
+            activeRouteScene,
+            "Wrong level route",
+            "room2",
+            "room2_level2",
+            new Vector2(10f, 10f));
+
+        Array routes = Array.CreateInstance(routeType, 3);
+        routes.SetValue(wrongScene, 0);
+        routes.SetValue(wrongLevel, 1);
+        routes.SetValue(expected, 2);
+
+        MethodInfo select = directorType.GetMethod(
+            "SelectRouteForLocation",
+            PublicStatic);
+        Assert.That(select, Is.Not.Null);
+
+        object selected = select.Invoke(
+            null,
+            new object[] {
+                routes,
+                activeRouteScene,
+                "room2",
+                "room2_level1"
+            });
+
+        Assert.That(selected, Is.SameAs(expected));
+    }
+
+    [Test]
+    public void RouteValidationRejectsAWaypointOutsideItsBounds()
+    {
+        Component route = CreateValidRoute(
+            activeRouteScene,
+            "Invalid route",
+            "room2",
+            "room2_level1",
+            Vector2.zero,
+            new Vector2(8f, 0f));
+        MethodInfo validate = routeType.GetMethod("Validate", PublicInstance);
+        Assert.That(validate, Is.Not.Null);
+
+        object[] arguments = { null };
+        bool isValid = (bool)validate.Invoke(route, arguments);
+
+        Assert.That(isValid, Is.False);
+        Assert.That((string)arguments[0], Does.Contain("Waypoint"));
+    }
+
+    [TestCase(true, true, true, "Follow")]
+    [TestCase(true, false, true, "Follow")]
+    [TestCase(false, true, true, "Roam")]
+    [TestCase(false, false, true, "TravelToRoute")]
+    [TestCase(false, false, false, "Roam")]
+    public void ResolvesModeFromCompletionAndAreaChange(
+        bool objectiveComplete,
+        bool insideRoute,
+        bool routeChangedWithinScene,
+        string expectedMode)
+    {
+        MethodInfo resolve = directorType.GetMethod(
+            "ResolveMode",
+            PublicStatic);
+        Assert.That(resolve, Is.Not.Null);
+
+        object mode = resolve.Invoke(
+            null,
+            new object[] {
+                objectiveComplete,
+                insideRoute,
+                routeChangedWithinScene
+            });
+
+        Assert.That(mode.ToString(), Is.EqualTo(expectedMode));
+    }
+
+    [Test]
+    public void LateLocationUpdateStillTeleportsToTheNewSceneEntry()
+    {
+        var progressionObject = new GameObject("Progression");
+        SceneManager.MoveGameObjectToScene(
+            progressionObject, activeRouteScene);
+        LevelProgressionManager progression =
+            progressionObject.AddComponent<LevelProgressionManager>();
+        typeof(LevelProgressionManager).GetMethod(
+                "Awake",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(progression, null);
+        progression.SetCurrentLocation("room2", "room2_level0");
+
+        var player = new GameObject("Player");
+        SceneManager.MoveGameObjectToScene(player, activeRouteScene);
+        player.transform.position = new Vector2(10f, 10f);
+
+        var labmate = new GameObject("Fellow labmate");
+        SceneManager.MoveGameObjectToScene(labmate, activeRouteScene);
+        labmate.AddComponent<Rigidbody2D>().bodyType =
+            RigidbodyType2D.Kinematic;
+        NpcPatrol2D patrol = labmate.AddComponent<NpcPatrol2D>();
+        FellowLabmateFollower2D follower =
+            labmate.AddComponent<FellowLabmateFollower2D>();
+        FellowLabmateDirector2D director =
+            labmate.AddComponent<FellowLabmateDirector2D>();
+        director.Configure(player.transform, patrol, follower);
+        typeof(FellowLabmateDirector2D).GetMethod(
+                "Start",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(director, null);
+
+        Component route = CreateValidRoute(
+            activeRouteScene,
+            "Late route",
+            "room2",
+            "room2_level0",
+            new Vector2(3f, 4f));
+
+        progression.SetCurrentLocation("room2", "room2_level0");
+
+        Transform entry = (Transform)routeType.GetProperty(
+                "CompanionEntry",
+                PublicInstance)
+            .GetValue(route);
+        Assert.That(
+            Vector2.Distance(labmate.transform.position, entry.position),
+            Is.LessThan(0.001f),
+            "A delayed LevelManager update must finish the room-entry " +
+            "teleport instead of starting an across-room trail.");
+
+        UnityEngine.Object.DestroyImmediate(labmate);
+        UnityEngine.Object.DestroyImmediate(player);
+        UnityEngine.Object.DestroyImmediate(progressionObject);
+    }
+
+    private Component CreateValidRoute(
+        Scene scene,
+        string name,
+        string roomId,
+        string levelId,
+        Vector2 center,
+        Vector2? secondWaypoint = null)
+    {
+        var routeObject = new GameObject(name);
+        SceneManager.MoveGameObjectToScene(routeObject, scene);
+        Component route = routeObject.AddComponent(routeType);
+
+        Transform entry = CreateChild(routeObject, "Entry", center);
+        GameObject boundsObject = new GameObject("Bounds");
+        boundsObject.transform.SetParent(routeObject.transform);
+        boundsObject.transform.position = center;
+        BoxCollider2D bounds = boundsObject.AddComponent<BoxCollider2D>();
+        bounds.isTrigger = true;
+        bounds.size = new Vector2(6f, 6f);
+
+        Transform first = CreateChild(
+            routeObject,
+            "Waypoint 1",
+            center + Vector2.left);
+        Transform second = CreateChild(
+            routeObject,
+            "Waypoint 2",
+            secondWaypoint ?? center + Vector2.right);
+
+        MethodInfo configure = routeType.GetMethod(
+            "Configure",
+            PublicInstance);
+        Assert.That(configure, Is.Not.Null);
+
+        Array waypointArray = Array.CreateInstance(typeof(Transform), 2);
+        waypointArray.SetValue(first, 0);
+        waypointArray.SetValue(second, 1);
+        configure.Invoke(
+            route,
+            new object[] {
+                roomId,
+                levelId,
+                entry,
+                bounds,
+                waypointArray
+            });
+        return route;
+    }
+
+    private static Transform CreateChild(
+        GameObject parent,
+        string name,
+        Vector2 worldPosition)
+    {
+        var child = new GameObject(name);
+        child.transform.SetParent(parent.transform);
+        child.transform.position = worldPosition;
+        return child.transform;
+    }
+}
