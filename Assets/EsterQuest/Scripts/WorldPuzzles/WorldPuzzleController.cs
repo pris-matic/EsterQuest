@@ -78,7 +78,9 @@ public class WorldPuzzleController : MonoBehaviour
         CheckPuzzleState();
     }
 
-    private void HandleWrongObjectEntered(PuzzleTargetZone targetZone)
+    private void HandleWrongObjectEntered(
+        PuzzleTargetZone targetZone,
+        PushableObject wrongObject)
     {
         if (isSolved)
         {
@@ -88,6 +90,8 @@ public class WorldPuzzleController : MonoBehaviour
         Debug.Log(
             $"World puzzle: wrong object entered target '{targetZone.TargetId}'."
         );
+
+        RecordWrongPlacement(targetZone, wrongObject);
 
         if (FeedbackPopupUI.Instance != null)
         {
@@ -99,6 +103,51 @@ public class WorldPuzzleController : MonoBehaviour
                 "FeedbackPopupUI is not available for wrong-placement feedback."
             );
         }
+    }
+
+    private void RecordWrongPlacement(
+        PuzzleTargetZone targetZone,
+        PushableObject wrongObject)
+    {
+        if (LabmateMistakeTracker.Instance == null ||
+            targetZone == null ||
+            wrongObject == null ||
+            string.IsNullOrWhiteSpace(levelId) ||
+            string.IsNullOrWhiteSpace(targetZone.TargetId))
+        {
+            return;
+        }
+
+        string sampleId = wrongObject.gameObject.name;
+
+        if (sampleId.EndsWith("(Clone)"))
+        {
+            sampleId = sampleId.Substring(
+                0,
+                sampleId.Length - "(Clone)".Length);
+        }
+
+        const string cratePrefix = "SampleCrate_";
+
+        if (sampleId.StartsWith(
+                cratePrefix,
+                System.StringComparison.OrdinalIgnoreCase))
+        {
+            sampleId = sampleId.Substring(cratePrefix.Length);
+        }
+
+        sampleId = sampleId.Trim()
+            .Replace(' ', '_')
+            .ToLowerInvariant();
+
+        if (string.IsNullOrWhiteSpace(sampleId))
+        {
+            return;
+        }
+
+        LabmateMistakeTracker.Instance.RecordMistake(
+            levelId,
+            $"{targetZone.TargetId}:{sampleId}");
     }
 
     private void HandleObjectLeft(PuzzleTargetZone targetZone)

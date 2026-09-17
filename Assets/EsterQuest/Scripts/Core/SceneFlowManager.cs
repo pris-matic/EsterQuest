@@ -96,8 +96,6 @@ public class SceneFlowManager : MonoBehaviour
             yield break;
         }
 
-        SceneManager.SetActiveScene(targetScene);
-
         GameObject spawnPoint = FindSpawnPointInScene(
             targetScene,
             playerSpawnTag
@@ -134,6 +132,10 @@ public class SceneFlowManager : MonoBehaviour
         }
 
         player.transform.position = spawnPoint.transform.position;
+
+        // Publish the destination only after persistent actors can observe
+        // the Player at its destination spawn.
+        SceneManager.SetActiveScene(targetScene);
 
         if (previousRoomScene.IsValid() &&
             previousRoomScene.isLoaded &&

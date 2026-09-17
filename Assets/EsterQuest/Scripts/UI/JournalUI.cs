@@ -125,7 +125,8 @@ public class JournalUI : MonoBehaviour
 
     public void OpenJournal()
     {
-        if (journalPanel == null || isOpen)
+        if (journalPanel == null || isOpen ||
+            (DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen))
         {
             return;
         }

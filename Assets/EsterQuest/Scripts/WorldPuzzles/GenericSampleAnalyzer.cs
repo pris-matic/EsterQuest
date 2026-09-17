@@ -11,6 +11,9 @@ public class GenericSampleAnalyzer : InteractableObject
     [Tooltip("The level ID that becomes complete after a correct result.")]
     [SerializeField] private string levelId = "room2_level1";
 
+    [Tooltip("Stable source ID used by the Fellow Labmate hint dialogue.")]
+    [SerializeField] private string mistakeSourceId;
+
     [Header("Level Completion")]
     [Tooltip(
     "Enable only when one successful analyzer result completes the full level."
@@ -143,6 +146,16 @@ public class GenericSampleAnalyzer : InteractableObject
         MoleculeSample selectedSample
     )
     {
+        if (LabmateMistakeTracker.Instance != null &&
+            !string.IsNullOrWhiteSpace(levelId) &&
+            !string.IsNullOrWhiteSpace(mistakeSourceId) &&
+            !string.IsNullOrWhiteSpace(selectedSample.SampleId))
+        {
+            LabmateMistakeTracker.Instance.RecordMistake(
+                levelId,
+                $"{mistakeSourceId}:{selectedSample.SampleId}");
+        }
+
         ShowMessage(interactionUI, incorrectMessage);
 
         Debug.Log(

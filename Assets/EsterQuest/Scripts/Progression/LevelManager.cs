@@ -10,12 +10,20 @@ public class LevelManager : MonoBehaviour
     [TextArea(2, 4)]
     [SerializeField] private string initialObjective = "";
 
+    [Tooltip(
+        "Only the room entrance LevelManager should initialize on scene load. " +
+        "Later areas are activated by their LevelEntryTrigger.")]
+    [SerializeField] private bool initializeOnStart = true;
+
     [SerializeField] private Transform playerSpawnPoint;
     [SerializeField] private Transform playerTransform;
 
     private void Start()
     {
-        InitializeLevel();
+        if (initializeOnStart)
+        {
+            InitializeLevel();
+        }
     }
 
     public void InitializeLevel()
@@ -63,5 +71,10 @@ public class LevelManager : MonoBehaviour
     public string GetInitialObjective()
     {
         return initialObjective;
+    }
+
+    public void ConfigureStartInitialization(bool shouldInitialize)
+    {
+        initializeOnStart = shouldInitialize;
     }
 }

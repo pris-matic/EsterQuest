@@ -29,26 +29,26 @@ public class CombinedSampleAnalyzer : InteractableObject
     private string missingFirstSampleMessage =
         "Analysis incomplete.\n\n" +
         "The phenolic hydroxyl input is empty. " +
-        "Submit a sample with –OH attached directly to an aromatic ring.";
+        "Submit a sample with â€“OH attached directly to an aromatic ring.";
 
     [TextArea(2, 5)]
     [SerializeField]
     private string missingSecondSampleMessage =
         "Analysis incomplete.\n\n" +
         "The carboxylic acid input is empty. " +
-        "Submit a sample containing –COOH.";
+        "Submit a sample containing â€“COOH.";
 
     [TextArea(2, 5)]
     [SerializeField]
     private string firstCorrectOnlyMessage =
         "Partial pattern detected.\n\n" +
-        "The first sample is correct, but the submitted second sample does not match –COOH.";
+        "The first sample is correct, but the submitted second sample does not match â€“COOH.";
 
     [TextArea(2, 5)]
     [SerializeField]
     private string secondCorrectOnlyMessage =
         "Partial pattern detected.\n\n" +
-        "The second sample is correct, but the submitted first sample does not have –OH attached directly " +
+        "The second sample is correct, but the submitted first sample does not have â€“OH attached directly " +
         "to an aromatic ring.";
 
     [TextArea(2, 5)]
@@ -62,9 +62,9 @@ public class CombinedSampleAnalyzer : InteractableObject
     [SerializeField]
     private string successMessage =
         "Analysis complete.\n\n" +
-        "Salicylic acid contains a phenolic hydroxyl group, with –OH " +
+        "Salicylic acid contains a phenolic hydroxyl group, with â€“OH " +
         "attached directly to an aromatic ring, and a carboxylic acid " +
-        "group, –COOH.";
+        "group, â€“COOH.";
 
     [Header("World Response")]
     [SerializeField] private AnalyzerVisualState analyzerVisualState;
@@ -150,6 +150,8 @@ public class CombinedSampleAnalyzer : InteractableObject
 
         if (firstIsCorrect)
         {
+            RecordMistake(
+                $"salicylic:second_slot:{secondSample.SampleId}");
             ShowFailure(firstCorrectOnlyMessage);
             ResetSubmissionSlots();
             return;
@@ -157,13 +159,29 @@ public class CombinedSampleAnalyzer : InteractableObject
 
         if (secondIsCorrect)
         {
+            RecordMistake(
+                $"salicylic:first_slot:{firstSample.SampleId}");
             ShowFailure(secondCorrectOnlyMessage);
             ResetSubmissionSlots();
             return;
         }
 
+        RecordMistake(
+            $"salicylic:both_slots:{firstSample.SampleId}:" +
+            secondSample.SampleId);
         ShowFailure(bothIncorrectMessage);
         ResetSubmissionSlots();
+    }
+
+    private void RecordMistake(string mistakeKey)
+    {
+        if (LabmateMistakeTracker.Instance == null ||
+            string.IsNullOrWhiteSpace(levelId))
+        {
+            return;
+        }
+
+        LabmateMistakeTracker.Instance.RecordMistake(levelId, mistakeKey);
     }
 
     private void CompleteAnalysis()

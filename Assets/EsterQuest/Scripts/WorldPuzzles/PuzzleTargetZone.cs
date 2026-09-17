@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PuzzleTargetZone : MonoBehaviour
@@ -18,8 +19,11 @@ public class PuzzleTargetZone : MonoBehaviour
     public bool HasCorrectObject => hasCorrectObject;
 
     public event Action<PuzzleTargetZone> OnCorrectObjectEntered;
-    public event Action<PuzzleTargetZone> OnWrongObjectEntered;
+    public event Action<PuzzleTargetZone, PushableObject> OnWrongObjectEntered;
     public event Action<PuzzleTargetZone> OnObjectLeft;
+
+    private readonly Dictionary<PushableObject, int> wrongObjectOverlapCounts =
+        new Dictionary<PushableObject, int>();
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -38,7 +42,18 @@ public class PuzzleTargetZone : MonoBehaviour
         else
         {
             hasCorrectObject = false;
-            OnWrongObjectEntered?.Invoke(this);
+
+            if (wrongObjectOverlapCounts.TryGetValue(
+                    pushable,
+                    out int overlapCount))
+            {
+                wrongObjectOverlapCounts[pushable] = overlapCount + 1;
+            }
+            else
+            {
+                wrongObjectOverlapCounts.Add(pushable, 1);
+                OnWrongObjectEntered?.Invoke(this, pushable);
+            }
         }
     }
 
@@ -46,6 +61,20 @@ public class PuzzleTargetZone : MonoBehaviour
     {
         PushableObject pushable = other.GetComponentInParent<PushableObject>();
         if (pushable == null) return;
+
+        if (wrongObjectOverlapCounts.TryGetValue(
+                pushable,
+                out int overlapCount))
+        {
+            if (overlapCount <= 1)
+            {
+                wrongObjectOverlapCounts.Remove(pushable);
+            }
+            else
+            {
+                wrongObjectOverlapCounts[pushable] = overlapCount - 1;
+            }
+        }
 
         // If the leaving object was the one inside, clear state
         string objectId = pushable.gameObject.name;

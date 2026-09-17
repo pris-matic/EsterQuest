@@ -16,6 +16,10 @@ public class InteractableObject : MonoBehaviour, IInteractable
 
     public virtual string PromptText => promptText;
 
+    public virtual void SetInteractionFocus(bool hasFocus)
+    {
+    }
+
     public virtual void Interact(InteractionUI interactionUI)
     {
         if (DialogueBoxUI.Instance != null)

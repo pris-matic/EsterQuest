@@ -26,6 +26,11 @@ public class PlayerInteractor2D : MonoBehaviour
     {
         InteractableObject interactable = other.GetComponentInParent<InteractableObject>();
 
+        if (interactable is NpcInkInteractable && !other.isTrigger)
+        {
+            return;
+        }
+
         if (interactable != null)
         {
             nearbyInteractables.Add(interactable);
@@ -36,6 +41,11 @@ public class PlayerInteractor2D : MonoBehaviour
     {
         InteractableObject interactable = other.GetComponentInParent<InteractableObject>();
 
+        if (interactable is NpcInkInteractable && !other.isTrigger)
+        {
+            return;
+        }
+
         if (interactable == null)
         {
             return;
@@ -45,6 +55,7 @@ public class PlayerInteractor2D : MonoBehaviour
 
         if (currentInteractable == interactable)
         {
+            currentInteractable.SetInteractionFocus(false);
             currentInteractable = null;
             interactionUI.HidePrompt();
         }
@@ -58,7 +69,8 @@ public class PlayerInteractor2D : MonoBehaviour
 
     private void FindNearestInteractable()
     {
-        currentInteractable = null;
+        InteractableObject previousInteractable = currentInteractable;
+        InteractableObject nearestInteractable = null;
         float nearestDistance = float.MaxValue;
 
         nearbyInteractables.RemoveWhere(item => item == null);
@@ -70,8 +82,25 @@ public class PlayerInteractor2D : MonoBehaviour
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
-                currentInteractable = interactable;
+                nearestInteractable = interactable;
             }
+        }
+
+        if (previousInteractable == nearestInteractable)
+        {
+            return;
+        }
+
+        if (previousInteractable != null)
+        {
+            previousInteractable.SetInteractionFocus(false);
+        }
+
+        currentInteractable = nearestInteractable;
+
+        if (currentInteractable != null)
+        {
+            currentInteractable.SetInteractionFocus(true);
         }
     }
 
@@ -117,6 +146,14 @@ public class PlayerInteractor2D : MonoBehaviour
 
     private void OnDisable()
     {
+        if (currentInteractable != null)
+        {
+            currentInteractable.SetInteractionFocus(false);
+            currentInteractable = null;
+        }
+
+        messageSource = null;
+
         if (interactionUI != null)
         {
             interactionUI.HidePrompt();
