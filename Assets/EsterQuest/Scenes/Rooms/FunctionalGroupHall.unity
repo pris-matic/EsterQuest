@@ -791,7 +791,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2094,10 +2094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   promptText: '[E] Read Research Board'
-  interactionMessage: "Carboxylic acids contain the functional group \u2013COOH.\n\nLook
-    for a carbon that is:\n\u2022 double-bonded to oxygen: C=O\n\u2022 also bonded
-    to a hydroxyl group: \u2013OH\n\nBoth features must be attached to the same carbon.\n\nFind
-    the sample containing this pattern,\nthen submit it to the Functional Group Analyzer."
+  interactionMessage: "Carboxylic acids contain the functional group \u2013COOH.\n\nLook for a carbon that is:\n\u2022 double-bonded to oxygen: C=O\n\u2022 also bonded to a hydroxyl group: \u2013OH\n\nBoth features must be attached to the same carbon.\n\nFind the sample containing this pattern,\nthen submit it to the Functional Group Analyzer."
   journalEntryId: ResearchNote_CarboxylicAcid
 --- !u!61 &386342679
 BoxCollider2D:
@@ -2716,8 +2713,7 @@ MonoBehaviour:
   levelId: room2_level2
   objectiveText: 'Identify one aliphatic alcohol and one carboxylic acid.
 
-    Place
-    each sample in its matching analyzer.'
+    Place each sample in its matching analyzer.'
   puzzleContentToActivate: {fileID: 0}
   triggerOnlyOnce: 1
 --- !u!61 &476306915
@@ -3074,8 +3070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   promptText: '[E] Read Research Board'
-  interactionMessage: "A hydroxyl group, \u2013OH, can appear in more than one type\nof
-    molecule. Inspect where it is attached."
+  interactionMessage: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule. Inspect where it is attached."
   journalEntryId: ResearchNote_FunctionGroups
 --- !u!61 &560203996
 BoxCollider2D:
@@ -3951,13 +3946,11 @@ MonoBehaviour:
   completesLevelDirectly: 0
   noSelectionMessage: 'Analyzer Status: Awaiting Sample
 
-    Inspect a sample before
-    starting the analysis.'
+    Inspect a sample before starting the analysis.'
   correctMessage: Correct sample identified.
   incorrectMessage: 'Analysis Incomplete.
 
-    This sample does not match the required
-    pattern. Try again.'
+    This sample does not match the required pattern. Try again.'
   onCorrectAnalysis:
     m_PersistentCalls:
       m_Calls:
@@ -4187,7 +4180,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4284,8 +4277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MultiObjectiveChecker
   levelId: room2_level2
   requiredObjectiveCount: 2
-  completionObjective: Both samples have been classified correctly. Explore the next
-    area.
+  completionObjective: Both samples have been classified correctly. Explore the next area.
   onAllObjectivesCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -4565,8 +4557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   promptText: '[E] Read Research Board'
-  interactionMessage: "A hydroxyl group, \u2013OH, can appear in more than one type\nof
-    molecule. Inspect where it is attached."
+  interactionMessage: Salicylic Acid contains both a hydroxyl group that is attached to a benzene ring, and a carboxylic acid group.
   journalEntryId: ResearchNote_ComplexStructures
 --- !u!61 &772607166
 BoxCollider2D:
@@ -4939,7 +4930,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -5158,13 +5149,11 @@ MonoBehaviour:
   completesLevelDirectly: 0
   noSelectionMessage: 'Analyzer Status: Awaiting Sample
 
-    Inspect a sample before
-    starting the analysis.'
+    Inspect a sample before starting the analysis.'
   correctMessage: Correct sample identified.
   incorrectMessage: 'Analysis Incomplete.
 
-    This sample does not match the required
-    pattern. Try again.'
+    This sample does not match the required pattern. Try again.'
   onCorrectAnalysis:
     m_PersistentCalls:
       m_Calls:
@@ -6620,7 +6609,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -6865,7 +6854,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -7002,7 +6991,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -7286,7 +7275,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -7751,7 +7740,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -9115,7 +9104,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -9330,7 +9319,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -9895,7 +9884,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -10032,7 +10021,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -10362,7 +10351,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -10589,33 +10578,27 @@ MonoBehaviour:
   noSamplesMessage: 'Analysis cannot begin.
 
 
-    Submit a possible phenolic hydroxyl
-    sample and a possible carboxylic acid sample before using the analyzer.'
+    Submit a possible phenolic hydroxyl sample and a possible carboxylic acid sample before using the analyzer.'
   missingFirstSampleMessage: 'Analysis incomplete.
 
 
-    The phenolic hydroxyl input
-    is empty.'
+    The phenolic hydroxyl input is empty.'
   missingSecondSampleMessage: 'Analysis incomplete.
 
 
-    The carboxylic acid input
-    is empty.'
+    The carboxylic acid input is empty.'
   firstCorrectOnlyMessage: 'Partial pattern detected.
 
 
-    The first sample is correct,
-    but the submitted second sample did not match.'
+    The first sample is correct, but the submitted second sample did not match.'
   secondCorrectOnlyMessage: 'Partial pattern detected.
 
 
-    The second sample is
-    correct, but the submitted first sample did not match.'
+    The second sample is correct, but the submitted first sample did not match.'
   bothIncorrectMessage: 'Analysis mismatch.
 
 
-    The submitted samples do not provide
-    the functional-group patterns found in salicylic acid.'
+    The submitted samples do not provide the functional-group patterns found in salicylic acid.'
   successMessage: Samples successfully analyzed!
   analyzerVisualState: {fileID: 0}
   onAnalysisCompleted:
@@ -10837,16 +10820,13 @@ MonoBehaviour:
   completesLevelDirectly: 1
   noSelectionMessage: 'Analyzer Status: Awaiting Sample
 
-    Inspect a sample before
-    starting the analysis.'
+    Inspect a sample before starting the analysis.'
   correctMessage: 'Correct sample identified.
 
-    You may now proceed to the next
-    room.'
+    You may now proceed to the next room.'
   incorrectMessage: 'Analysis Incomplete.
 
-    This sample does not match the required
-    pattern. Try again.'
+    This sample does not match the required pattern. Try again.'
   onCorrectAnalysis:
     m_PersistentCalls:
       m_Calls:
@@ -11842,7 +11822,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
