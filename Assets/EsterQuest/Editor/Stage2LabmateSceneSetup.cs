@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Pathfinding;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -15,6 +16,8 @@ internal static class Stage2LabmateSceneSetup
     private const string FunctionalGroupHallScenePath =
         "Assets/EsterQuest/Scenes/Rooms/FunctionalGroupHall.unity";
     private const string RouteRootName = "Stage2_FellowLabmate_Routes";
+    private const string NavigationRootName =
+        "Stage2_FellowLabmate_NavigationArea";
 
     [MenuItem("Tools/EsterQuest/Stage 2/Apply Fellow Labmate Setup")]
     private static void ApplyFromMenu()
@@ -76,6 +79,10 @@ internal static class Stage2LabmateSceneSetup
                 squareReference.sharedMaterial);
             ConfigureHubRoute(hub);
             ConfigureHallRoutesAndMistakeSources(hall);
+            ConfigureNavigationArea(
+                hub, new Vector2(30f, -0.5f), new Vector2(58f, 22f));
+            ConfigureNavigationArea(
+                hall, new Vector2(35f, 30f), new Vector2(45f, 43f));
 
             Physics2D.SyncTransforms();
             ValidateRoutes(hub, hall);
@@ -171,6 +178,39 @@ internal static class Stage2LabmateSceneSetup
         body.interpolation = RigidbodyInterpolation2D.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
+        AstarPath astar = GetOrAddComponent<AstarPath>(labmate);
+        astar.scanOnStartup = false;
+        if (astar.data == null)
+        {
+            astar.data = new AstarData();
+        }
+
+        // Unity serializes a new AstarData.dataString as "". In A* Free
+        // 4.2.17 that becomes a non-null zero-byte array, which the runtime
+        // tries to open as a zip on Bootstrap startup. Save a valid empty
+        // graph archive; the navigator creates/scans its room grid later.
+        if (astar.data.GetData() == null ||
+            astar.data.GetData().Length == 0)
+        {
+            AstarPath previousAstar = AstarPath.active;
+            AstarPath.active = astar;
+            try
+            {
+                astar.data.SetData(astar.data.SerializeGraphs());
+            }
+            finally
+            {
+                AstarPath.active = previousAstar;
+            }
+
+            EditorUtility.SetDirty(astar);
+        }
+        GetOrAddComponent<Seeker>(labmate);
+        GetOrAddComponent<AIPath>(labmate);
+        FellowLabmateAStarNavigator2D navigator =
+            GetOrAddComponent<FellowLabmateAStarNavigator2D>(labmate);
+        navigator.Configure(3.6f, 0.08f);
+
         NpcInkInteractable interactable =
             GetOrAddComponent<NpcInkInteractable>(labmate);
         interactable.Configure(
@@ -194,7 +234,37 @@ internal static class Stage2LabmateSceneSetup
         EditorUtility.SetDirty(interactable);
         EditorUtility.SetDirty(follower);
         EditorUtility.SetDirty(director);
+        EditorUtility.SetDirty(astar);
+        EditorUtility.SetDirty(navigator);
         EditorSceneManager.MarkSceneDirty(bootstrap);
+    }
+
+    private static void ConfigureNavigationArea(
+        Scene scene, Vector2 center, Vector2 size)
+    {
+        Transform root = GetOrCreateSceneRoot(scene, NavigationRootName);
+        root.position = center;
+        root.rotation = Quaternion.identity;
+        root.localScale = Vector3.one;
+
+        BoxCollider2D bounds = GetOrAddComponent<BoxCollider2D>(
+            root.gameObject);
+        bounds.isTrigger = true;
+        bounds.size = size;
+        bounds.offset = Vector2.zero;
+
+        FellowLabmateNavigationArea2D area =
+            GetOrAddComponent<FellowLabmateNavigationArea2D>(
+                root.gameObject);
+        area.Configure(bounds, 0.5f, (1 << 0) | (1 << 3));
+        if (!area.Validate(out string error))
+        {
+            throw new InvalidOperationException(
+                $"Invalid navigation area in {scene.name}: {error}");
+        }
+
+        EditorUtility.SetDirty(area);
+        EditorSceneManager.MarkSceneDirty(scene);
     }
 
     private static void ConfigureHubRoute(Scene hub)
@@ -290,8 +360,37 @@ internal static class Stage2LabmateSceneSetup
             hall, "AlcoholAnalyzerTable", "room2_l2_alcohol");
         SetMistakeSource(
             hall, "CarboxylicAcidAnalyzerTable", "room2_l2_acid");
+        ConfigureHallGate(hall, "GateToLevel2", "room2_level1");
+        ConfigureHallGate(hall, "GateToLevel3", "room2_level2");
         ConfigureHallStartupManagers(hall);
         EditorSceneManager.MarkSceneDirty(hall);
+    }
+
+    private static void ConfigureHallGate(
+        Scene hall, string gateName, string requiredLevelId)
+    {
+        GameObject gate = FindGameObject(hall, gateName);
+        BoxCollider2D barrier = gate != null
+            ? gate.GetComponent<BoxCollider2D>() : null;
+        SpriteRenderer sprite = gate != null
+            ? gate.GetComponent<SpriteRenderer>() : null;
+        if (barrier == null || sprite == null || barrier.isTrigger)
+        {
+            throw new InvalidOperationException(
+                $"Functional Group Hall gate '{gateName}' needs a " +
+                "solid collider and a sprite renderer.");
+        }
+
+        LevelGate levelGate = GetOrAddComponent<LevelGate>(gate);
+        SerializedObject serialized = new SerializedObject(levelGate);
+        serialized.Update();
+        serialized.FindProperty("requiredLevelId").stringValue =
+            requiredLevelId;
+        serialized.FindProperty("doorCollider").objectReferenceValue =
+            barrier;
+        serialized.FindProperty("doorSprite").objectReferenceValue = sprite;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(levelGate);
     }
 
     private static void ConfigureHallStartupManagers(Scene hall)

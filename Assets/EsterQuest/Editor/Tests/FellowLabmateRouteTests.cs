@@ -142,15 +142,19 @@ public class FellowLabmateRouteTests
         Assert.That((string)arguments[0], Does.Contain("Waypoint"));
     }
 
-    [TestCase(true, true, true, "Follow")]
-    [TestCase(true, false, true, "Follow")]
-    [TestCase(false, true, true, "Roam")]
-    [TestCase(false, false, true, "TravelToRoute")]
-    [TestCase(false, false, false, "Roam")]
+    [TestCase(true, true, true, true, "Follow")]
+    [TestCase(true, true, false, true, "Follow")]
+    [TestCase(true, true, false, false, "Roam")]
+    [TestCase(true, false, true, false, "TravelToRoute")]
+    [TestCase(true, false, false, false, "Roam")]
+    [TestCase(false, true, true, true, "Roam")]
+    [TestCase(false, false, true, true, "TravelToRoute")]
+    [TestCase(false, false, false, true, "Roam")]
     public void ResolvesModeFromCompletionAndAreaChange(
         bool objectiveComplete,
         bool insideRoute,
         bool routeChangedWithinScene,
+        bool playerInChamber,
         string expectedMode)
     {
         MethodInfo resolve = directorType.GetMethod(
@@ -163,10 +167,83 @@ public class FellowLabmateRouteTests
             new object[] {
                 objectiveComplete,
                 insideRoute,
-                routeChangedWithinScene
+                routeChangedWithinScene,
+                playerInChamber
             });
 
         Assert.That(mode.ToString(), Is.EqualTo(expectedMode));
+    }
+
+    [Test]
+    public void ClearedRoom3LabmateStaysInCurrentRouteWhenPlayerBacktracks()
+    {
+        var progressionObject = new GameObject("Room 3 progression");
+        var player = new GameObject("Player");
+        var labmate = new GameObject("Fellow labmate");
+        try
+        {
+            SceneManager.MoveGameObjectToScene(progressionObject,
+                activeRouteScene);
+            LevelProgressionManager progression = progressionObject
+                .AddComponent<LevelProgressionManager>();
+            typeof(LevelProgressionManager).GetMethod("Awake",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(progression, null);
+            progression.SetCurrentLocation("room3", "room3_level2");
+            progression.CompleteLevel("room3_level2");
+
+            // Room 3 patrol routes occupy the lower strip, while the player
+            // normally walks around y=0 in the same chamber.
+            CreateValidRoute(activeRouteScene, "Current chamber",
+                "room3", "room3_level2", new Vector2(0f, -7.5f));
+            SceneManager.MoveGameObjectToScene(player, activeRouteScene);
+            player.transform.position = Vector2.zero;
+            SceneManager.MoveGameObjectToScene(labmate, activeRouteScene);
+            labmate.transform.position = new Vector2(0f, -7.5f);
+            labmate.AddComponent<Rigidbody2D>().bodyType =
+                RigidbodyType2D.Kinematic;
+            NpcPatrol2D patrol = labmate.AddComponent<NpcPatrol2D>();
+            FellowLabmateFollower2D follower =
+                labmate.AddComponent<FellowLabmateFollower2D>();
+            FellowLabmateDirector2D director =
+                labmate.AddComponent<FellowLabmateDirector2D>();
+            director.Configure(player.transform, patrol, follower);
+            Physics2D.SyncTransforms();
+            typeof(FellowLabmateDirector2D).GetMethod("Start",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(director, null);
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.Follow));
+
+            player.transform.position = new Vector2(-6f, 0f);
+            follower.RecordPlayerPosition(player.transform.position);
+            typeof(FellowLabmateDirector2D).GetMethod("Update",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(director, null);
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.Roam));
+            Assert.That(follower.IsFollowing, Is.False);
+            Assert.That(progression.State.currentLevelId,
+                Is.EqualTo("room3_level2"));
+
+            player.transform.position = Vector2.zero;
+            follower.RecordPlayerPosition(player.transform.position);
+            typeof(FellowLabmateDirector2D).GetMethod("Update",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(director, null);
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.Follow));
+            Assert.That(follower.IsFollowing, Is.True);
+            Assert.That(follower.RecordedPositionCount, Is.EqualTo(1));
+            Assert.That(follower.SelectCurrentTrailTarget(),
+                Is.EqualTo(Vector2.zero));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(labmate);
+            UnityEngine.Object.DestroyImmediate(player);
+            UnityEngine.Object.DestroyImmediate(progressionObject);
+        }
     }
 
     [Test]
@@ -286,3 +363,4 @@ public class FellowLabmateRouteTests
         return child.transform;
     }
 }
+

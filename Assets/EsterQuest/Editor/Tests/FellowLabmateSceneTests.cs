@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Pathfinding;
 
 public class FellowLabmateSceneTests
 {
@@ -96,6 +97,30 @@ public class FellowLabmateSceneTests
     }
 
     [Test]
+    public void BootstrapOwnsOnePersistentAStarAgent()
+    {
+        GameObject labmate = Find(bootstrap, "FellowLabmate_Placeholder");
+        AstarPath astar = labmate.GetComponent<AstarPath>();
+        Assert.That(astar, Is.Not.Null);
+        Assert.That(astar.data.GetData(), Has.Length.GreaterThan(4),
+            "Bootstrap needs a valid serialized empty graph archive; " +
+            "a zero-byte archive logs a zip error in PlayMode.");
+        Assert.That(labmate.GetComponent<Seeker>(), Is.Not.Null);
+        Assert.That(labmate.GetComponent<AIPath>(), Is.Not.Null);
+        Assert.That(labmate.GetComponent<FellowLabmateAStarNavigator2D>(),
+            Is.Not.Null);
+        Assert.That(ComponentsInScene<AstarPath>(bootstrap),
+            Has.Length.EqualTo(1));
+    }
+
+    [Test]
+    public void EachExistingRoomHasOneNavigationDescriptor()
+    {
+        AssertNavigationArea(hub);
+        AssertNavigationArea(hall);
+    }
+
+    [Test]
     public void AllCurrentAreasHaveOneValidClearRoute()
     {
         AssertRoute(hub, "room1", "room1_level1");
@@ -158,6 +183,77 @@ public class FellowLabmateSceneTests
         Assert.That(initializedLevel, Is.EqualTo("room2_level0"));
     }
 
+    [TestCase("GateToLevel2", "room2_level1")]
+    [TestCase("GateToLevel3", "room2_level2")]
+    public void HallProgressionDoorHasAnUnlockableSolidCollider(
+        string gateName, string requiredLevelId)
+    {
+        GameObject gate = Find(hall, gateName);
+        Assert.That(gate, Is.Not.Null, gateName);
+
+        BoxCollider2D barrier = gate.GetComponent<BoxCollider2D>();
+        Assert.That(barrier, Is.Not.Null, gateName);
+        Assert.That(barrier.isTrigger, Is.False, gateName);
+
+        LevelGate levelGate = gate.GetComponent<LevelGate>();
+        Assert.That(levelGate, Is.Not.Null,
+            gateName + " must open when the preceding puzzle clears.");
+        SerializedObject serialized = new SerializedObject(levelGate);
+        Assert.That(serialized.FindProperty("requiredLevelId").stringValue,
+            Is.EqualTo(requiredLevelId));
+        Assert.That(serialized.FindProperty("doorCollider")
+            .objectReferenceValue, Is.SameAs(barrier));
+        Assert.That(serialized.FindProperty("doorSprite")
+            .objectReferenceValue,
+            Is.SameAs(gate.GetComponent<SpriteRenderer>()));
+    }
+
+    [TestCase("GateToLevel2", "room2_level1")]
+    [TestCase("GateToLevel3", "room2_level2")]
+    public void HallDoorOpensBeforeTheCompanionRefreshesItsPath(
+        string gateName, string completedLevelId)
+    {
+        Assert.That(LevelProgressionManager.Instance == null, Is.True);
+        var service = new GameObject("Hall gate progression test");
+        LevelProgressionManager progression =
+            service.AddComponent<LevelProgressionManager>();
+        BoxCollider2D barrier = Find(hall, gateName)
+            .GetComponent<BoxCollider2D>();
+        LevelGate gate = barrier.GetComponent<LevelGate>();
+        var flags = System.Reflection.BindingFlags.Instance |
+            System.Reflection.BindingFlags.NonPublic;
+
+        try
+        {
+            typeof(LevelProgressionManager).GetMethod("Awake", flags)
+                .Invoke(progression, null);
+            typeof(LevelGate).GetMethod("Start", flags)
+                .Invoke(gate, null);
+            Assert.That(barrier.enabled, Is.True);
+
+            bool progressionPublished = false;
+            progression.OnProgressionUpdated += () =>
+            {
+                progressionPublished = true;
+                Assert.That(barrier.enabled, Is.False,
+                    "The A* refresh observes this progression event; " +
+                    "the doorway must already be open.");
+            };
+
+            progression.CompleteLevel(completedLevelId);
+            Assert.That(progressionPublished, Is.True);
+        }
+        finally
+        {
+            typeof(LevelGate).GetMethod("OnDestroy", flags)
+                .Invoke(gate, null);
+            typeof(LevelProgressionManager).GetMethod("OnDestroy", flags)
+                .Invoke(progression, null);
+            UnityEngine.Object.DestroyImmediate(service);
+            barrier.enabled = true;
+        }
+    }
+
     [Test]
     public void RoomTransitionMovesPlayerBeforePublishingActiveScene()
     {
@@ -210,6 +306,15 @@ public class FellowLabmateSceneTests
                 }
             }
         }
+    }
+
+    private static void AssertNavigationArea(Scene scene)
+    {
+        FellowLabmateNavigationArea2D[] areas =
+            ComponentsInScene<FellowLabmateNavigationArea2D>(scene);
+        Assert.That(areas, Has.Length.EqualTo(1), scene.name);
+        Assert.That(areas[0].Validate(out string error), Is.True, error);
+        Assert.That(areas[0].ObstacleMask.value, Is.Not.Zero);
     }
 
     private void AssertMistakeSource(string objectName, string expected)

@@ -9,6 +9,8 @@ public class LevelGate : InteractableObject
     [Header("Door References")]
     [SerializeField] private SpriteRenderer doorSprite;
     [SerializeField] private Collider2D doorCollider;
+    [Tooltip("Hide the door sprite when this gate unlocks.")]
+    [SerializeField] private bool hideWhenUnlocked;
 
     [Header("Door Colors")]
     [SerializeField]
@@ -148,6 +150,7 @@ public class LevelGate : InteractableObject
         if (doorSprite != null)
         {
             doorSprite.color = unlockedColor;
+            doorSprite.enabled = !hideWhenUnlocked;
         }
 
         Debug.Log($"{gameObject.name} is unlocked.");
@@ -165,6 +168,7 @@ public class LevelGate : InteractableObject
         if (doorSprite != null)
         {
             doorSprite.color = lockedColor;
+            doorSprite.enabled = true;
         }
     }
 }

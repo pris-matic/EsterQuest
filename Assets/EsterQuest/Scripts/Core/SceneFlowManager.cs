@@ -11,6 +11,8 @@ public class SceneFlowManager : MonoBehaviour
 
     private bool isTransitioning;
 
+    public bool IsTransitioning => isTransitioning;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

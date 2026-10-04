@@ -22,43 +22,132 @@ public class FellowLabmateFollower2D : MonoBehaviour
 
     private Rigidbody2D body;
     private NpcInkInteractable selfNpc;
+    private FellowLabmateAStarNavigator2D navigator;
+    private InkDialogueController subscribedDialogue;
     private bool following;
+    private bool positionedForFinalMentorDialogue;
     private int trailTraversalIndex = -1;
 
     public int RecordedPositionCount => playerTrail.Count;
     public bool IsFollowing => following;
     public Transform Player => player;
-    public bool IsPausedForOwnDialogue => ShouldPauseForDialogue(
-        InkDialogueController.Instance != null &&
-            InkDialogueController.Instance.IsDialogueActive,
-        InkDialogueController.Instance != null
-            ? InkDialogueController.Instance.ActiveNpc
-            : null,
-        selfNpc);
+    public bool IsPausedForOwnDialogue
+    {
+        get
+        {
+            InkDialogueController dialogue = InkDialogueController.Instance;
+            ProgressionState state = LevelProgressionManager.Instance != null
+                ? LevelProgressionManager.Instance.State : null;
+            bool active = dialogue != null && dialogue.IsDialogueActive;
+            NpcInkInteractable activeNpc = dialogue != null
+                ? dialogue.ActiveNpc : null;
+            return ShouldPauseForDialogue(active, activeNpc, selfNpc) ||
+                ShouldPauseForFinalMentorDialogue(active,
+                    state != null ? state.currentRoomId : null,
+                    state != null ? state.currentLevelId : null,
+                    activeNpc);
+        }
+    }
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         selfNpc = GetComponent<NpcInkInteractable>();
+        navigator = GetComponent<FellowLabmateAStarNavigator2D>();
     }
 
     private void LateUpdate()
     {
+        BindDialogue();
         if (player != null)
         {
             RecordPlayerPosition(player.position);
         }
     }
 
-    private void FixedUpdate()
+    private void OnEnable()
     {
-        if (!following || player == null || body == null ||
-            IsPausedForOwnDialogue)
+        BindDialogue();
+    }
+
+    private void OnDisable()
+    {
+        if (subscribedDialogue != null)
+        {
+            subscribedDialogue.DialogueStarted -= HandleDialogueStarted;
+            subscribedDialogue = null;
+        }
+    }
+
+    private void BindDialogue()
+    {
+        InkDialogueController current = InkDialogueController.Instance;
+        if (subscribedDialogue == current)
         {
             return;
         }
 
-        MoveAlongTrail(followDistance);
+        if (subscribedDialogue != null)
+        {
+            subscribedDialogue.DialogueStarted -= HandleDialogueStarted;
+        }
+
+        subscribedDialogue = current;
+        if (subscribedDialogue != null)
+        {
+            subscribedDialogue.DialogueStarted += HandleDialogueStarted;
+        }
+    }
+
+    private void HandleDialogueStarted()
+    {
+        if (IsPausedForOwnDialogue)
+        {
+            navigator?.SetMovementEnabled(false);
+        }
+
+        if (IsFinalMentorDialogueActive() &&
+            !positionedForFinalMentorDialogue)
+        {
+            TryStandBesidePlayer();
+            positionedForFinalMentorDialogue = true;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (IsFinalMentorDialogueActive())
+        {
+            navigator?.SetMovementEnabled(false);
+            if (!positionedForFinalMentorDialogue)
+            {
+                TryStandBesidePlayer();
+                positionedForFinalMentorDialogue = true;
+            }
+            return;
+        }
+
+        positionedForFinalMentorDialogue = false;
+        if (!following || player == null)
+        {
+            return;
+        }
+
+        if (navigator == null)
+        {
+            navigator = GetComponent<FellowLabmateAStarNavigator2D>();
+        }
+
+        if (navigator != null)
+        {
+            if (IsPausedForOwnDialogue)
+            {
+                navigator.SetMovementEnabled(false);
+                return;
+            }
+            navigator.SetMovementEnabled(true);
+            navigator.SetDestination(SelectCurrentTrailTarget());
+        }
     }
 
     public void Configure(
@@ -173,6 +262,11 @@ public class FellowLabmateFollower2D : MonoBehaviour
         return MoveToward(target);
     }
 
+    public Vector2 SelectCurrentTrailTarget()
+    {
+        return SelectTrailTarget(playerTrail, followDistance);
+    }
+
     public void ResetTraversalProgress()
     {
         trailTraversalIndex = -1;
@@ -187,6 +281,7 @@ public class FellowLabmateFollower2D : MonoBehaviour
 
         body.position = worldPosition;
         transform.position = worldPosition;
+        navigator?.SyncToBody();
     }
 
     public static Vector2 SelectTrailTarget(
@@ -338,6 +433,97 @@ public class FellowLabmateFollower2D : MonoBehaviour
         NpcInkInteractable self)
     {
         return dialogueActive && self != null && activeNpc == self;
+    }
+
+    public static bool ShouldPauseForFinalMentorDialogue(
+        bool dialogueActive,
+        string roomId,
+        string levelId,
+        NpcInkInteractable activeNpc)
+    {
+        if (!dialogueActive || activeNpc == null) return false;
+        return (roomId == "room3" && levelId == "room3_level3" &&
+                activeNpc.name == "Mentor_Esterification_Final") ||
+            (roomId == "room4" && levelId == "room4_level2" &&
+                activeNpc.name == "Mentor_ReactionSetup_Final");
+    }
+
+    private bool IsFinalMentorDialogueActive()
+    {
+        InkDialogueController dialogue = InkDialogueController.Instance;
+        ProgressionState state = LevelProgressionManager.Instance != null
+            ? LevelProgressionManager.Instance.State : null;
+        return ShouldPauseForFinalMentorDialogue(
+            dialogue != null && dialogue.IsDialogueActive,
+            state != null ? state.currentRoomId : null,
+            state != null ? state.currentLevelId : null,
+            dialogue != null ? dialogue.ActiveNpc : null);
+    }
+
+    private bool TryStandBesidePlayer()
+    {
+        if (player == null || body == null)
+        {
+            return false;
+        }
+
+        Collider2D solid = GetComponent<Collider2D>();
+        Collider2D playerSolid = player.GetComponent<Collider2D>();
+        if (solid == null || playerSolid == null)
+        {
+            return false;
+        }
+
+        Physics2D.SyncTransforms();
+        if (Vector2.Distance(body.position, player.position) <= 1.7f &&
+            !solid.Distance(playerSolid).isOverlapped)
+        {
+            return true;
+        }
+
+        float spacing = Mathf.Max(
+            solid.bounds.extents.x + playerSolid.bounds.extents.x,
+            solid.bounds.extents.y + playerSolid.bounds.extents.y) + 0.15f;
+        Vector2[] offsets = {
+            Vector2.left, Vector2.right, Vector2.down, Vector2.up,
+            new Vector2(-1f, -1f), new Vector2(-1f, 1f),
+            new Vector2(1f, -1f), new Vector2(1f, 1f)
+        };
+        Vector2 best = body.position;
+        float bestDistance = float.PositiveInfinity;
+        foreach (Vector2 offset in offsets)
+        {
+            Vector2 candidate = (Vector2)player.position + offset * spacing;
+            bool occupied = false;
+            foreach (Collider2D overlap in Physics2D.OverlapBoxAll(
+                candidate,
+                (Vector2)solid.bounds.size +
+                    Vector2.one * (collisionSkin * 2f),
+                0f))
+            {
+                if (overlap != null && !overlap.isTrigger &&
+                    !overlap.transform.IsChildOf(transform))
+                {
+                    occupied = true;
+                    break;
+                }
+            }
+
+            float distance = Vector2.Distance(body.position, candidate);
+            if (!occupied && distance < bestDistance)
+            {
+                best = candidate;
+                bestDistance = distance;
+            }
+        }
+
+        if (float.IsPositiveInfinity(bestDistance))
+        {
+            return false;
+        }
+
+        TeleportTo(best);
+        return true;
     }
 
     private float GetSafeMoveDistance(

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LabmateMistakeSourceTests
 {
@@ -130,36 +131,44 @@ public class LabmateMistakeSourceTests
     }
 
     [TestCase(
-        "phenol", "ethyl_acetate",
-        "salicylic:second_slot:ethyl_acetate")]
+        "cyclohexane", "ethyl_acetate", "propanone",
+        "salicylic:arene:cyclohexane")]
     [TestCase(
-        "propanone", "benzoic_acid",
-        "salicylic:first_slot:propanone")]
+        "methylbenzene", "ethyl_acetate", "ethanoic_acid",
+        "salicylic:hydroxyl:ethyl_acetate")]
     [TestCase(
-        "propanone", "ethyl_acetate",
-        "salicylic:both_slots:propanone:ethyl_acetate")]
-    public void CombinedAnalyzerRecordsOneKeyForEachFailureShape(
-        string firstSampleId,
-        string secondSampleId,
+        "methylbenzene", "isopropanol", "propanone",
+        "salicylic:carboxylic_acid:propanone")]
+    public void CombinedAnalyzerRecordsOnlyTheFirstIncorrectGroup(
+        string areneSampleId,
+        string hydroxylSampleId,
+        string carboxylicAcidSampleId,
         string expectedKey)
     {
-        SampleSubmissionSlot firstSlot = CreateObject("First slot")
+        SampleSubmissionSlot areneSlot = CreateObject("Arene slot")
             .AddComponent<SampleSubmissionSlot>();
-        SampleSubmissionSlot secondSlot = CreateObject("Second slot")
+        SampleSubmissionSlot hydroxylSlot = CreateObject("Hydroxyl slot")
+            .AddComponent<SampleSubmissionSlot>();
+        SampleSubmissionSlot carboxylicAcidSlot =
+            CreateObject("Carboxylic acid slot")
             .AddComponent<SampleSubmissionSlot>();
         SetSubmittedSample(
-            firstSlot,
-            CreateSample("First sample", firstSampleId));
+            areneSlot,
+            CreateSample("Arene sample", areneSampleId));
         SetSubmittedSample(
-            secondSlot,
-            CreateSample("Second sample", secondSampleId));
+            hydroxylSlot,
+            CreateSample("Hydroxyl sample", hydroxylSampleId));
+        SetSubmittedSample(
+            carboxylicAcidSlot,
+            CreateSample("Carboxylic acid sample", carboxylicAcidSampleId));
 
         CombinedSampleAnalyzer analyzer = CreateObject("Combined analyzer")
             .AddComponent<CombinedSampleAnalyzer>();
-        SetField(analyzer, "firstSubmissionSlot", firstSlot);
-        SetField(analyzer, "secondSubmissionSlot", secondSlot);
-        SetField(analyzer, "correctFirstSampleId", "phenol");
-        SetField(analyzer, "correctSecondSampleId", "benzoic_acid");
+        ConfigureCombinedAnalyzer(
+            analyzer,
+            areneSlot,
+            hydroxylSlot,
+            carboxylicAcidSlot);
         SetField(analyzer, "levelId", "room2_level3");
 
         analyzer.Interact(null);
@@ -168,6 +177,52 @@ public class LabmateMistakeSourceTests
             tracker.GetSnapshot("room2_level3");
         Assert.That(snapshot.Count, Is.EqualTo(1));
         Assert.That(snapshot.MostRecentMistakeKey, Is.EqualTo(expectedKey));
+        Assert.That(areneSlot.HasSubmittedSample(), Is.False);
+        Assert.That(hydroxylSlot.HasSubmittedSample(), Is.False);
+        Assert.That(carboxylicAcidSlot.HasSubmittedSample(), Is.False);
+    }
+
+    [Test]
+    public void CombinedAnalyzerCompletesOnceWhenAllThreeGroupsAreCorrect()
+    {
+        SampleSubmissionSlot areneSlot = CreateObject("Arene slot")
+            .AddComponent<SampleSubmissionSlot>();
+        SampleSubmissionSlot hydroxylSlot = CreateObject("Hydroxyl slot")
+            .AddComponent<SampleSubmissionSlot>();
+        SampleSubmissionSlot carboxylicAcidSlot =
+            CreateObject("Carboxylic acid slot")
+                .AddComponent<SampleSubmissionSlot>();
+        SetSubmittedSample(
+            areneSlot,
+            CreateSample("Methylbenzene", "methylbenzene"));
+        SetSubmittedSample(
+            hydroxylSlot,
+            CreateSample("Isopropanol", "isopropanol"));
+        SetSubmittedSample(
+            carboxylicAcidSlot,
+            CreateSample("Ethanoic acid", "ethanoic_acid"));
+
+        CombinedSampleAnalyzer analyzer = CreateObject("Combined analyzer")
+            .AddComponent<CombinedSampleAnalyzer>();
+        ConfigureCombinedAnalyzer(
+            analyzer,
+            areneSlot,
+            hydroxylSlot,
+            carboxylicAcidSlot);
+        SetField(analyzer, "levelId", string.Empty);
+
+        int completionCount = 0;
+        var completion = new UnityEvent();
+        completion.AddListener(() => completionCount++);
+        SetField(analyzer, "onAnalysisCompleted", completion);
+
+        analyzer.Interact(null);
+        analyzer.Interact(null);
+
+        Assert.That(completionCount, Is.EqualTo(1));
+        Assert.That(
+            tracker.GetSnapshot("room2_level3").Count,
+            Is.Zero);
     }
 
     [Test]
@@ -175,20 +230,39 @@ public class LabmateMistakeSourceTests
     {
         CombinedSampleAnalyzer analyzer = CreateObject("Combined analyzer")
             .AddComponent<CombinedSampleAnalyzer>();
-        SetField(
+        ConfigureCombinedAnalyzer(
             analyzer,
-            "firstSubmissionSlot",
-            CreateObject("First slot").AddComponent<SampleSubmissionSlot>());
-        SetField(
-            analyzer,
-            "secondSubmissionSlot",
-            CreateObject("Second slot").AddComponent<SampleSubmissionSlot>());
+            CreateObject("Arene slot").AddComponent<SampleSubmissionSlot>(),
+            CreateObject("Hydroxyl slot")
+                .AddComponent<SampleSubmissionSlot>(),
+            CreateObject("Carboxylic acid slot")
+                .AddComponent<SampleSubmissionSlot>());
 
         analyzer.Interact(null);
 
         Assert.That(
             tracker.GetSnapshot("room2_level3").Count,
             Is.Zero);
+    }
+
+    private static void ConfigureCombinedAnalyzer(
+        CombinedSampleAnalyzer analyzer,
+        SampleSubmissionSlot areneSlot,
+        SampleSubmissionSlot hydroxylSlot,
+        SampleSubmissionSlot carboxylicAcidSlot)
+    {
+        SetField(analyzer, "areneSubmissionSlot", areneSlot);
+        SetField(analyzer, "hydroxylSubmissionSlot", hydroxylSlot);
+        SetField(
+            analyzer,
+            "carboxylicAcidSubmissionSlot",
+            carboxylicAcidSlot);
+        SetField(analyzer, "correctAreneSampleId", "methylbenzene");
+        SetField(analyzer, "correctHydroxylSampleId", "isopropanol");
+        SetField(
+            analyzer,
+            "correctCarboxylicAcidSampleId",
+            "ethanoic_acid");
     }
 
     private GameObject CreateObject(string name, bool active = true)

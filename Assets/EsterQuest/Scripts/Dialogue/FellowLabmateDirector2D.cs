@@ -15,6 +15,7 @@ public class FellowLabmateDirector2D : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private NpcPatrol2D patrol;
     [SerializeField] private FellowLabmateFollower2D follower;
+    [SerializeField] private FellowLabmateAStarNavigator2D navigator;
 
     [Header("Movement")]
     [SerializeField] private float patrolSpeed = 1.35f;
@@ -25,6 +26,8 @@ public class FellowLabmateDirector2D : MonoBehaviour
     private string lastMissingRouteWarningKey = string.Empty;
     private bool missingRouteCheckPending;
     private int missingRouteCheckFrame;
+    private bool scanDeferredForDialogue;
+    private bool forceDeferredScan;
 
     public FellowLabmateMode CurrentMode { get; private set; } =
         FellowLabmateMode.Hold;
@@ -32,6 +35,15 @@ public class FellowLabmateDirector2D : MonoBehaviour
     private void OnEnable()
     {
         SceneManager.activeSceneChanged += HandleActiveSceneChanged;
+        if (navigator == null)
+        {
+            navigator = GetComponent<FellowLabmateAStarNavigator2D>();
+        }
+
+        if (navigator != null)
+        {
+            navigator.SceneGraphReady += HandleSceneGraphReady;
+        }
     }
 
     private void Start()
@@ -56,6 +68,32 @@ public class FellowLabmateDirector2D : MonoBehaviour
             missingRouteCheckPending = false;
             RefreshForCurrentLocation(false);
         }
+
+        if (scanDeferredForDialogue && navigator != null &&
+            (follower == null || !follower.IsPausedForOwnDialogue))
+        {
+            bool force = forceDeferredScan;
+            scanDeferredForDialogue = false;
+            forceDeferredScan = false;
+            navigator.ScanForScene(SceneManager.GetActiveScene(), force);
+        }
+
+        // A cleared station normally enables following. If the player walks
+        // back into an earlier station, keep the labmate on the current route.
+        if (currentRoute != null &&
+            (currentRoute.RoomId == "room3" ||
+             currentRoute.RoomId == "room4") &&
+            player != null &&
+            boundProgression != null &&
+            boundProgression.IsLevelCleared(currentRoute.LevelId))
+        {
+            bool playerInChamber = PlayerInObjectiveSpan(
+                currentRoute, player.position);
+            if (CurrentMode == FellowLabmateMode.Follow && !playerInChamber)
+                ApplyMode(FellowLabmateMode.Roam);
+            else if (CurrentMode == FellowLabmateMode.Roam && playerInChamber)
+                ApplyMode(FellowLabmateMode.Follow);
+        }
     }
 
     private void FixedUpdate()
@@ -63,13 +101,19 @@ public class FellowLabmateDirector2D : MonoBehaviour
         if (CurrentMode != FellowLabmateMode.TravelToRoute ||
             currentRoute == null ||
             currentRoute.CompanionEntry == null ||
-            follower == null ||
-            follower.IsPausedForOwnDialogue)
+            navigator == null ||
+            follower == null)
         {
             return;
         }
 
-        follower.MoveAlongTrail(0.5f);
+        if (follower.IsPausedForOwnDialogue)
+        {
+            navigator.SetMovementEnabled(false);
+            return;
+        }
+        navigator.SetMovementEnabled(true);
+        navigator.SetDestination(currentRoute.CompanionEntry.position);
 
         if (currentRoute.Contains(transform.position))
         {
@@ -80,6 +124,10 @@ public class FellowLabmateDirector2D : MonoBehaviour
     private void OnDisable()
     {
         SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
+        if (navigator != null)
+        {
+            navigator.SceneGraphReady -= HandleSceneGraphReady;
+        }
         UnbindProgression();
     }
 
@@ -108,6 +156,8 @@ public class FellowLabmateDirector2D : MonoBehaviour
 
         if (state == null)
         {
+            scanDeferredForDialogue = false;
+            forceDeferredScan = false;
             currentRoute = null;
             ApplyMode(FellowLabmateMode.Hold);
             return;
@@ -129,7 +179,10 @@ public class FellowLabmateDirector2D : MonoBehaviour
                 // A newly active additive scene can publish before its
                 // entrance LevelManager runs. Let that progression update
                 // perform the actionable missing-route check.
-                if (!activeSceneChanged)
+                bool sceneTransitionInProgress =
+                    SceneFlowManager.Instance != null &&
+                    SceneFlowManager.Instance.IsTransitioning;
+                if (!activeSceneChanged && !sceneTransitionInProgress)
                 {
                     WarnOnceForMissingRoute(
                         activeScene,
@@ -150,6 +203,8 @@ public class FellowLabmateDirector2D : MonoBehaviour
             }
 
             currentRoute = null;
+            scanDeferredForDialogue = false;
+            forceDeferredScan = false;
             ApplyMode(FellowLabmateMode.Hold);
             return;
         }
@@ -163,6 +218,26 @@ public class FellowLabmateDirector2D : MonoBehaviour
             currentRoute != selectedRoute;
 
         currentRoute = selectedRoute;
+
+        if (navigator != null)
+        {
+            bool rescanForCompletion =
+                !activeSceneChanged &&
+                CurrentMode != FellowLabmateMode.Follow &&
+                boundProgression.IsLevelCleared(state.currentLevelId);
+            if (follower != null && follower.IsPausedForOwnDialogue)
+            {
+                scanDeferredForDialogue = true;
+                forceDeferredScan |= rescanForCompletion;
+            }
+            else
+            {
+                navigator.ScanForScene(
+                    activeScene, rescanForCompletion || forceDeferredScan);
+                scanDeferredForDialogue = false;
+                forceDeferredScan = false;
+            }
+        }
 
         bool needsSceneEntryTeleport =
             activeSceneChanged ||
@@ -191,7 +266,11 @@ public class FellowLabmateDirector2D : MonoBehaviour
         ApplyMode(ResolveMode(
             objectiveComplete,
             insideRoute,
-            routeChangedWithinScene));
+            routeChangedWithinScene,
+            (currentRoute.RoomId != "room3" &&
+             currentRoute.RoomId != "room4") ||
+            (player != null &&
+             PlayerInObjectiveSpan(currentRoute, player.position))));
     }
 
     public static FellowLabmateRoute2D SelectRouteForLocation(
@@ -224,9 +303,10 @@ public class FellowLabmateDirector2D : MonoBehaviour
     public static FellowLabmateMode ResolveMode(
         bool objectiveComplete,
         bool insideRoute,
-        bool routeChangedWithinScene)
+        bool routeChangedWithinScene,
+        bool playerInChamber)
     {
-        if (objectiveComplete)
+        if (objectiveComplete && playerInChamber)
         {
             return FellowLabmateMode.Follow;
         }
@@ -239,10 +319,30 @@ public class FellowLabmateDirector2D : MonoBehaviour
         return FellowLabmateMode.Roam;
     }
 
+    public static bool PlayerInObjectiveSpan(
+        FellowLabmateRoute2D route, Vector3 playerPosition)
+    {
+        if (route == null || route.RoamingBounds == null)
+        {
+            return false;
+        }
+
+        // The roaming bounds form a lower strip in Rooms 3 and 4. Their x
+        // span marks the current bay even while the player is farther north.
+        Bounds bounds = route.RoamingBounds.bounds;
+        return playerPosition.x >= bounds.min.x &&
+            playerPosition.x <= bounds.max.x;
+    }
+
     private void HandleActiveSceneChanged(Scene previous, Scene current)
     {
         pendingSceneEntryScene = current;
         RefreshForCurrentLocation(true);
+    }
+
+    private void HandleSceneGraphReady()
+    {
+        RefreshForCurrentLocation(false);
     }
 
     private void HandleProgressionUpdated()
@@ -289,6 +389,11 @@ public class FellowLabmateDirector2D : MonoBehaviour
             follower = GetComponent<FellowLabmateFollower2D>();
         }
 
+        if (navigator == null)
+        {
+            navigator = GetComponent<FellowLabmateAStarNavigator2D>();
+        }
+
         if (player == null)
         {
             PlayerController playerController =
@@ -311,9 +416,14 @@ public class FellowLabmateDirector2D : MonoBehaviour
 
         if (follower != null)
         {
-            if (movementModeChanged &&
-                (mode == FellowLabmateMode.TravelToRoute ||
-                    mode == FellowLabmateMode.Follow))
+            if (movementModeChanged && mode == FellowLabmateMode.Follow)
+            {
+                // The player may have walked through an older chamber while
+                // this labmate was roaming. Start the resumed follow here.
+                follower.ClearHistory();
+            }
+            else if (movementModeChanged &&
+                mode == FellowLabmateMode.TravelToRoute)
             {
                 follower.ResetTraversalProgress();
             }
@@ -325,13 +435,24 @@ public class FellowLabmateDirector2D : MonoBehaviour
         {
             if (mode == FellowLabmateMode.Roam && currentRoute != null)
             {
-                patrol.Configure(currentRoute.Waypoints, patrolSpeed);
+                patrol.Configure(currentRoute.Waypoints, patrolSpeed,
+                    currentRoute.RoamingBounds);
                 patrol.enabled = true;
             }
             else
             {
                 patrol.enabled = false;
             }
+        }
+
+        if (navigator != null)
+        {
+            bool usePathfinding =
+                mode == FellowLabmateMode.TravelToRoute ||
+                mode == FellowLabmateMode.Follow;
+            navigator.SetMovementEnabled(
+                usePathfinding &&
+                (follower == null || !follower.IsPausedForOwnDialogue));
         }
     }
 

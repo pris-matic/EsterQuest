@@ -15,8 +15,7 @@ MonoBehaviour:
   entries:
   - entryId: disc_lesson_table
     title: Research Wing Map
-    body: The laboratory is divided into several research areas. Each area contains
-      information needed for the investigation.
+    body: The laboratory is divided into several research areas. Each area contains information needed for the investigation.
     section: 3
     unlockType: 1
     unlockId: disc_lesson_table
@@ -28,38 +27,31 @@ MonoBehaviour:
     unlockId: disc_chemical_table
   - entryId: note_room1_complete
     title: Introduction Hub Note
-    body: Laboratory investigations rely on careful observation, correct identification,
-      and the use of evidence before moving forward.
+    body: Laboratory investigations rely on careful observation, correct identification, and the use of evidence before moving forward.
     section: 2
     unlockType: 0
     unlockId: room1_level1
   - entryId: disc_lesson_note
     title: Functional-group guide
-    body: "Alcohols contain a hydroxyl group, written as \u2013OH. Find the sample
-      containing \u2013OH and place it in the Alcohol Analyzer."
+    body: "Alcohols contain a hydroxyl group, written as \u2013OH. Find the sample containing \u2013OH and place it in the Alcohol Analyzer."
     section: 4
     unlockType: 1
     unlockId: disc_lesson_note
   - entryId: ResearchNote_CarboxylicAcid
     title: Carboxylic Acid Group
-    body: "A carboxylic acid contains the functional group \u2013COOH.\n\nTo identify
-      it, look for a carbon that is:\n\u2022 double-bonded to oxygen, C=O\n\u2022
-      bonded to \u2013OH\n\nBoth must be connected to the same carbon.\n\nExample:\nCH3\u2013COOH"
+    body: "A carboxylic acid contains the functional group \u2013COOH.\n\nTo identify it, look for a carbon that is:\n\u2022 double-bonded to oxygen, C=O\n\u2022 bonded to \u2013OH\n\nBoth must be connected to the same carbon.\n\nExample:\nCH3\u2013COOH"
     section: 4
     unlockType: 1
     unlockId: ResearchNote_CarboxylicAcid
   - entryId: carboxylic_acid
     title: Carboxylic Acid Group
-    body: "A carboxylic acid contains the group \u2013COOH.\n\nTo identify it, find
-      a carbon with:\n\u2022 a double bond to oxygen, C=O\n\u2022 an \u2013OH group\n\nBoth
-      features must be attached to the same carbon.\n\nExample:\nCH3\u2013COOH"
+    body: "A carboxylic acid contains the group \u2013COOH.\n\nTo identify it, find a carbon with:\n\u2022 a double bond to oxygen, C=O\n\u2022 an \u2013OH group\n\nBoth features must be attached to the same carbon.\n\nExample:\nCH3\u2013COOH"
     section: 2
     unlockType: 0
     unlockId: room2_level1
   - entryId: ResearchNote_FunctionGroups
     title: Comparing Functional Groups
-    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule.
-      Inspect where it is attached."
+    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule. Inspect where it is attached."
     section: 4
     unlockType: 1
     unlockId: ResearchNote_FunctionGroups
@@ -71,16 +63,384 @@ MonoBehaviour:
     unlockId: room2_level2
   - entryId: ResearchNote_ComplexStructures
     title: Complex Structures
-    body: "Salicylic acid contains two important\noxygen-containing functional-group
-      patterns.\n\nOne contains an \u2013OH group attached directly\nto an aromatic
-      ring.\n\nThe other contains the group \u2013COOH."
+    body: Salicylic acid contains an arene ring, a hydroxyl group, and a carboxylic acid group.
     section: 4
     unlockType: 1
     unlockId: ResearchNote_ComplexStructures
   - entryId: salicylic_acid
     title: 'Salicylic Acid: A Combined Structure'
-    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule.
-      Inspect where it is attached."
+    body: 'Salicylic acid contains three recognizable features:
+
+      an arene ring, a hydroxyl group, -OH, and a carboxylic acid group, -COOH.
+
+
+      Its hydroxyl group is attached directly to the arene, so it is phenolic rather than an alcohol group.'
     section: 2
     unlockType: 0
     unlockId: room2_level3
+  - entryId: disc_room3_esterification_pattern
+    title: The General Esterification Pattern
+    body: "A carboxylic acid and an alcohol can form an ester and water. Compare the acid-derived carbonyl side and alcohol-derived -O-R side of the product's -COO- link with both reactants. The double arrow represents a reversible general esterification."
+    section: 2
+    unlockType: 1
+    unlockId: disc_room3_esterification_pattern
+  - entryId: disc_room3_scent_hint_level1
+    title: 'Scent Note: Chamber 1'
+    body: "Expected scent: fruity, sometimes solvent-like."
+    section: 4
+    unlockType: 1
+    unlockId: disc_room3_scent_hint_level1
+  - entryId: disc_room3_scent_hint_level2
+    title: 'Scent Note: Chamber 2'
+    body: "Expected scent: fruity, pear-like."
+    section: 4
+    unlockType: 1
+    unlockId: disc_room3_scent_hint_level2
+  - entryId: disc_room3_scent_hint_level3
+    title: 'Scent Note: Chamber 3'
+    body: "Expected scent: wintergreen-like."
+    section: 4
+    unlockType: 1
+    unlockId: disc_room3_scent_hint_level3
+  - entryId: room3_esterification_reactants_products
+    title: 'Esterification: Reactants and Products'
+    body: "Ethanoic acid and ethanol are the reactants. They can form ethyl ethanoate and water: carboxylic acid + alcohol <-> ester + water. Ethyl ethanoate can be described as fruity or solvent-like. The double arrow means some acid and alcohol may remain; water can favor the reverse reaction. Its odor is not proof of its structure and not a safety or purity test; the equation and functional groups identify it."
+    section: 2
+    unlockType: 0
+    unlockId: room3_level1
+  - entryId: room3_reading_ester_product
+    title: Reading an Ester Product
+    body: "Ethanoic acid and propan-1-ol can form propyl ethanoate and water. Propanoic acid and ethanol instead form ethyl propanoate and water. Both esters have formula C5H10O2, but their acid-derived and alcohol-derived pieces connect differently across -COO-: propyl ethanoate is CH3-C(=O)-O-CH2CH2CH3, while ethyl propanoate is CH3CH2-C(=O)-O-CH2CH3. The acid-plus-alcohol reaction is reversible, and water can favor the reverse reaction. Propyl ethanoate can be described as fruity, pear-like. Its odor is not proof of its structure and not a safety or purity test; follow the connectivity and both products."
+    section: 2
+    unlockType: 0
+    unlockId: room3_level2
+  - entryId: room3_aspirin_as_ester
+    title: Salicylate Esters
+    body: "Salicylic acid and methanol can form methyl salicylate and water. Its carboxylic acid group forms the ester link while its phenolic hydroxyl stays on the ring. Benzoic acid lacks that extra OH, so methyl benzoate lacks it too: methyl salicylate is C8H8O3, while methyl benzoate is C8H8O2. Benzyl alcohol has an OH on its CH2OH side chain, not directly on its ring; it makes a benzyl ester rather than a methyl ester. Some reactants may remain because the acid-plus-alcohol reaction is reversible; water can favor the reverse reaction. Methyl salicylate has a wintergreen-like scent description. That odor is not proof of its structure and not a safety or purity test; compare both the acid-derived and alcohol-derived parts of each output."
+    section: 2
+    unlockType: 0
+    unlockId: room3_level3
+  - entryId: disc_ethyl_ethanoate
+    title: 'Produced Ester: Ethyl Ethanoate'
+    body: "The model produced ethyl ethanoate and water from ethanoic acid and ethanol. Ethyl ethanoate has a fruity or solvent-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_ethyl_ethanoate
+  - entryId: disc_methyl_ethanoate
+    title: 'Produced Ester: Methyl Ethanoate'
+    body: "The model produced methyl ethanoate and water from ethanoic acid and methanol. Methyl ethanoate has a fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_methyl_ethanoate
+  - entryId: disc_propyl_ethanoate
+    title: 'Produced Ester: Propyl Ethanoate'
+    body: "The model produced propyl ethanoate and water from ethanoic acid and propan-1-ol. Propyl ethanoate has a fruity, pear-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_propyl_ethanoate
+  - entryId: disc_methyl_propanoate
+    title: 'Produced Ester: Methyl Propanoate'
+    body: "The model produced methyl propanoate and water from propanoic acid and methanol. Methyl propanoate has a sweet, fruity, rum-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_methyl_propanoate
+  - entryId: disc_ethyl_propanoate
+    title: 'Produced Ester: Ethyl Propanoate'
+    body: "The model produced ethyl propanoate and water from propanoic acid and ethanol. Ethyl propanoate has a fruity/pineapple-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_ethyl_propanoate
+  - entryId: disc_propyl_propanoate
+    title: 'Produced Ester: Propyl Propanoate'
+    body: "The model produced propyl propanoate and water from propanoic acid and propan-1-ol. Propyl propanoate has a fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    section: 2
+    unlockType: 1
+    unlockId: disc_propyl_propanoate
+  - entryId: disc_methyl_salicylate
+    title: 'Produced Ester: Methyl Salicylate'
+    body: "The model produced methyl salicylate and water from salicylic acid and methanol. Methyl salicylate has a wintergreen-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
+    section: 2
+    unlockType: 1
+    unlockId: disc_methyl_salicylate
+  - entryId: disc_ethyl_salicylate
+    title: 'Produced Ester: Ethyl Salicylate'
+    body: "The model produced ethyl salicylate and water from salicylic acid and ethanol. Ethyl salicylate has a spicy, anisic, wintergreen-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
+    section: 2
+    unlockType: 1
+    unlockId: disc_ethyl_salicylate
+  - entryId: disc_benzyl_salicylate
+    title: 'Produced Ester: Benzyl Salicylate'
+    body: "The model produced benzyl salicylate and water from salicylic acid and benzyl alcohol. Benzyl salicylate has a faint, sweet, floral reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the benzyl side chain and the acid-derived ring's intact phenolic OH."
+    section: 2
+    unlockType: 1
+    unlockId: disc_benzyl_salicylate
+  - entryId: disc_methyl_benzoate
+    title: 'Produced Ester: Methyl Benzoate'
+    body: "The model produced methyl benzoate and water from benzoic acid and methanol. Its reference scent is described as heavy floral with fruity undertones. That odor is not proof of identity, purity, safety, or acceptance; compare its acid-derived ring with salicylic acid's extra phenolic OH."
+    section: 2
+    unlockType: 1
+    unlockId: disc_methyl_benzoate
+  - entryId: disc_ethyl_benzoate
+    title: 'Produced Ester: Ethyl Benzoate'
+    body: "The model produced ethyl benzoate and water from benzoic acid and ethanol. Ethyl benzoate has a warm, heavy, floral-fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the acid-derived ring and alcohol-derived group with the target."
+    section: 2
+    unlockType: 1
+    unlockId: disc_ethyl_benzoate
+  - entryId: disc_benzyl_benzoate
+    title: 'Produced Ester: Benzyl Benzoate'
+    body: "The model produced benzyl benzoate and water from benzoic acid and benzyl alcohol. Benzyl benzoate has a faint, sweet, balsamic reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the ringed acid and benzyl side chain with the target."
+    section: 2
+    unlockType: 1
+    unlockId: disc_benzyl_benzoate
+  - entryId: disc_propyl_salicylate
+    title: 'Produced Ester: Propyl Salicylate'
+    body: "The model produced propyl salicylate and water from salicylic acid and propan-1-ol. Propyl salicylate (C10H12O3) has a floral/fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
+    section: 2
+    unlockType: 1
+    unlockId: disc_propyl_salicylate
+  - entryId: hint_room3_level1_wrong_ester
+    title: 'Labmate Hint: Chamber 1 Ester'
+    body: "The target name begins with ethyl. Which alcohol label matches that part?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level1_wrong_ester
+  - entryId: hint_room3_level1_wrong_role
+    title: 'Labmate Hint: Chamber 1 Docks'
+    body: "Try the acid on its dock and the alcohol on its dock."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level1_wrong_role
+  - entryId: hint_room3_level1_nonreacting_pair
+    title: 'Labmate Hint: Chamber 1 Pair'
+    body: "Try one acid with one alcohol."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level1_nonreacting_pair
+  - entryId: hint_room3_level1_compare_inputs
+    title: 'Labmate Hint: Chamber 1 Inputs'
+    body: "Check the two inputs you used, then look at what came out."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level1_compare_inputs
+  - entryId: hint_room3_level2_wrong_ester
+    title: 'Labmate Hint: Chamber 2 Ester'
+    body: "The propanoate part points to the acid. Check which acid you used."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_wrong_ester
+  - entryId: hint_room3_level2_ethyl_ethanoate
+    title: 'Labmate Hint: Ethyl Ethanoate in Chamber 2'
+    body: "That's the ester from the first chamber. What alcohol makes propyl?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_ethyl_ethanoate
+  - entryId: hint_room3_level2_ethyl_propanoate
+    title: 'Labmate Hint: Ethyl Propanoate in Chamber 2'
+    body: "Those two names are easy to swap. Which bottle was your acid?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_ethyl_propanoate
+  - entryId: hint_room3_level2_propyl_propanoate
+    title: 'Labmate Hint: Propyl Propanoate in Chamber 2'
+    body: "The propyl part fits. Which acid did you use?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_propyl_propanoate
+  - entryId: hint_room3_level2_wrong_role
+    title: 'Labmate Hint: Chamber 2 Docks'
+    body: "Try the acid on its dock and the alcohol on its dock."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_wrong_role
+  - entryId: hint_room3_level2_nonreacting_pair
+    title: 'Labmate Hint: Chamber 2 Pair'
+    body: "Try one acid with one alcohol."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_nonreacting_pair
+  - entryId: hint_room3_level2_compare_inputs
+    title: 'Labmate Hint: Chamber 2 Inputs'
+    body: "Check the two inputs you used, then look at what came out."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level2_compare_inputs
+  - entryId: hint_room3_level3_ethyl_salicylate
+    title: 'Labmate Hint: Ethyl Salicylate'
+    body: "That one says ethyl. Check the alcohol label you used; the target says methyl."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_ethyl_salicylate
+  - entryId: hint_room3_level3_benzyl_salicylate
+    title: 'Labmate Hint: Benzyl Salicylate'
+    body: "Benzyl alcohol has its OH on the CH2OH side chain. What group did it add?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_benzyl_salicylate
+  - entryId: hint_room3_level3_methyl_benzoate
+    title: 'Labmate Hint: Methyl Benzoate'
+    body: "That acid has a ring, but does it have the extra OH?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_methyl_benzoate
+  - entryId: hint_room3_level3_ethyl_benzoate
+    title: 'Labmate Hint: Ethyl Benzoate'
+    body: "Both parts changed. Check the acid's extra OH and the alcohol's name."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_ethyl_benzoate
+  - entryId: hint_room3_level3_benzyl_benzoate
+    title: 'Labmate Hint: Benzyl Benzoate'
+    body: "Both bottles have rings here. Check the acid's extra OH and the alcohol's CH2OH side chain."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_benzyl_benzoate
+  - entryId: hint_room3_level3_propyl_salicylate
+    title: 'Labmate Hint: Propyl Salicylate'
+    body: "That one says propyl. Check the alcohol label you used; the target says methyl."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_propyl_salicylate
+  - entryId: hint_room3_level3_methyl_propanoate
+    title: 'Labmate Hint: Methyl Propanoate in Chamber 3'
+    body: "The methyl part matches. Check the acid label behind propanoate."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_methyl_propanoate
+  - entryId: hint_room3_level3_ethyl_propanoate
+    title: 'Labmate Hint: Ethyl Propanoate in Chamber 3'
+    body: "Both parts changed there. Compare the acid and alcohol labels with the target."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_ethyl_propanoate
+  - entryId: hint_room3_level3_propyl_propanoate
+    title: 'Labmate Hint: Propyl Propanoate in Chamber 3'
+    body: "Both parts changed there. Compare the acid and alcohol labels with the target."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_propyl_propanoate
+  - entryId: hint_room3_level3_wrong_role
+    title: 'Labmate Hint: Chamber 3 Docks'
+    body: "Try the acid on its dock and the alcohol on its dock."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_wrong_role
+  - entryId: hint_room3_level3_nonreacting_pair
+    title: 'Labmate Hint: Chamber 3 Pair'
+    body: "Try one acid with one alcohol."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_nonreacting_pair
+  - entryId: hint_room3_level3_compare_inputs
+    title: 'Labmate Hint: Chamber 3 Inputs'
+    body: "Check the two inputs you used, then look at what came out."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room3_level3_compare_inputs
+  - entryId: disc_room4_intro
+    title: Reaction Setup Wing
+    body: "Reflux condenses vapor and returns liquid to the flask, including produced water. Esterification is reversible, so water remaining during the run can limit how ester-rich the crude mixture becomes. Compare equal fresh charges with equal heating to see what changes when water stays outside the flask."
+    section: 3
+    unlockType: 1
+    unlockId: disc_room4_intro
+  - entryId: hint_room4_level1_wall
+    title: 'Reaction Setup Board: Reflux and Collection'
+    body: "Reflux brings condensed liquid back to the flask. A water trap holds the lower water layer while the upper liquid can return. Compare equal starting mixtures and equal heating. Drying a finished sample happens after the reaction."
+    section: 4
+    unlockType: 1
+    unlockId: hint_room4_level1_wall
+  - entryId: hint_room4_level2_wall
+    title: 'Reaction Setup Board: Reagents and Return'
+    body: "The acid supplies the -oate part of an ester name; the alcohol supplies its first part. Trace the whole path: condensate reaches the trap, water stays there, and the other liquid has a way back. Keep the heated apparatus open."
+    section: 4
+    unlockType: 1
+    unlockId: hint_room4_level2_wall
+  - entryId: note_room4_butyl_ethanoate
+    title: Butyl Ethanoate Reference Note
+    body: "Ethanoic acid and butan-1-ol can form butyl ethanoate and water. A fruity reference scent is associated with this ester, but scent is not proof of identity, yield, purity, or safety. The trial leaves a crude mixture with some starting material."
+    section: 2
+    unlockType: 1
+    unlockId: note_room4_butyl_ethanoate
+  - entryId: note_room4_benzyl_butanoate
+    title: Benzyl Butanoate Reference Note
+    body: "Butanoic acid and benzyl alcohol can form benzyl butanoate and water. A peach/plum-like reference scent is associated with this ester, but scent is not proof of identity, yield, purity, or safety. The trial leaves a crude mixture with some starting material."
+    section: 2
+    unlockType: 1
+    unlockId: note_room4_benzyl_butanoate
+  - entryId: hint_room4_after_run_drying
+    title: 'Labmate Hint: Drying After a Run'
+    body: "That dries the sample after it forms. Would it change the reaction while it was running?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_after_run_drying
+  - entryId: hint_room4_open_flame
+    title: 'Labmate Hint: Open Flame'
+    body: "Let's use the controlled heater. Those vapors shouldn't meet a flame."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_open_flame
+  - entryId: hint_room4_propanoic_acid
+    title: 'Labmate Hint: Propanoic Acid'
+    body: "That acid chain looks a little short for butanoate."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_propanoic_acid
+  - entryId: hint_room4_phenethyl_alcohol
+    title: 'Labmate Hint: Phenethyl Alcohol'
+    body: "This one has an extra carbon between the ring and its OH. Compare the other label."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_phenethyl_alcohol
+  - entryId: hint_room4_closed_condenser
+    title: 'Labmate Hint: Closed Condenser'
+    body: "The top needs to stay open while we heat it."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_closed_condenser
+  - entryId: hint_room4_missing_water_collector
+    title: 'Labmate Hint: Water Returns'
+    body: "That still brings the water back to the flask. Could it stay outside while the reaction runs?"
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_missing_water_collector
+  - entryId: hint_room4_missing_organic_return
+    title: 'Labmate Hint: Organic Return'
+    body: "The trap is there, but the upper liquid has no way back yet."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_missing_organic_return
+  - entryId: hint_room4_unjoined_route
+    title: 'Labmate Hint: Unjoined Channel'
+    body: "Follow the line to the gap. Both ends of that piece need to meet the next ports."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_unjoined_route
+  - entryId: hint_room4_material_loss
+    title: 'Labmate Hint: Material Loss'
+    body: "We're losing the useful liquid too. We want to keep the water out and bring the rest back."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_material_loss
+  - entryId: progress_room4_level1
+    title: Reaction Setup Comparison Complete
+    body: "Compared two equal fresh charges of ethanoic acid and butan-1-ol with equal heating. Ordinary reflux made butyl ethanoate while water returned. The connected trap and organic return held water outside during the second run and left relatively more ester in a crude mixture."
+    section: 1
+    unlockType: 0
+    unlockId: room4_level1
+  - entryId: note_room4_equilibrium
+    title: Water Collection and Reversible Esterification
+    body: "Carboxylic acid + alcohol <-> ester + water. With equal fresh reactant charges and heating time, collecting produced water during the run can favor a mixture with relatively more ester. The trap holds the water while useful organic condensate returns to the flask. Some reactants remain, and the product still needs purification. Drying afterward cannot change that completed reaction's ester amount."
+    section: 2
+    unlockType: 0
+    unlockId: room4_level1
+  - entryId: progress_room4_level2
+    title: Independent Reaction Setup Complete
+    body: "Selected butanoic acid and benzyl alcohol for benzyl butanoate, then compared ordinary reflux with a connected water-collection route. Keeping the heated condenser open and returning the upper liquid avoided the loss path. The second crude mixture showed relatively more ester, with reactants remaining."
+    section: 1
+    unlockType: 0
+    unlockId: room4_level2
+  - entryId: note_room4_safe_setup
+    title: Open Apparatus and Selective Return
+    body: "Butanoic acid supplies the butanoate part and benzyl alcohol supplies the benzyl part of benzyl butanoate. In this model the condenser top stays open during heating. The connected trap holds produced water while upper organic liquid returns; sending all condensate to waste loses useful material. Neither result is a pure ester, so purification follows."
+    section: 2
+    unlockType: 0
+    unlockId: room4_level2

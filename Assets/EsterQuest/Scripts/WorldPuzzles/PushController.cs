@@ -11,16 +11,20 @@ public class PushController : MonoBehaviour
     [SerializeField] private LayerMask pushableLayer;
 
     private PlayerController playerController;
+    private Collider2D playerCollider;
     private PushableObject currentPushable;
+    private readonly RaycastHit2D[] pushHits = new RaycastHit2D[16];
 
     private void Awake()
     {
         playerController = GetComponent<PlayerController>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
     private void FixedUpdate()
     {
-        if (playerController == null)
+        if (playerController == null || !playerController.isActiveAndEnabled ||
+            (DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen))
         {
             StopCurrentPush();
             return;
@@ -42,22 +46,46 @@ public class PushController : MonoBehaviour
             facingDirection = moveInput.normalized;
         }
 
-        RaycastHit2D hit = Physics2D.Raycast(
-            transform.position,
-            facingDirection,
-            pushDistance,
-            pushableLayer
-        );
-
+        var filter = new ContactFilter2D();
+        filter.SetLayerMask(pushableLayer);
+        filter.useTriggers = false;
+        int hitCount = Physics2D.Raycast(transform.position,
+            facingDirection, filter, pushHits, pushDistance);
         PushableObject detectedPushable = null;
-
-        if (hit.collider != null)
+        Collider2D pushCollider = null;
+        float nearestDistance = float.PositiveInfinity;
+        for (int index = 0; index < hitCount; index++)
         {
-            detectedPushable = hit.collider.GetComponentInParent<PushableObject>();
+            Collider2D candidateCollider = pushHits[index].collider;
+            if (candidateCollider == null ||
+                candidateCollider.transform.IsChildOf(transform))
+                continue;
+
+            PushableObject candidate =
+                candidateCollider.GetComponentInParent<PushableObject>();
+            if (candidate == null || pushHits[index].distance >= nearestDistance)
+                continue;
+
+            detectedPushable = candidate;
+            pushCollider = candidateCollider;
+            nearestDistance = pushHits[index].distance;
         }
 
         // No valid pushable object is directly in front of the player.
         if (detectedPushable == null)
+        {
+            StopCurrentPush();
+            return;
+        }
+
+        if (playerCollider == null)
+        {
+            StopCurrentPush();
+            return;
+        }
+
+        ColliderDistance2D contact = playerCollider.Distance(pushCollider);
+        if (!contact.isOverlapped && contact.distance > 0.03f)
         {
             StopCurrentPush();
             return;
@@ -95,6 +123,11 @@ public class PushController : MonoBehaviour
 
         currentPushable.SetPushInput(Vector2.zero);
         currentPushable = null;
+    }
+
+    public void StopPushing()
+    {
+        StopCurrentPush();
     }
 
     private void OnDisable()

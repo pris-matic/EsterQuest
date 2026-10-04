@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3dcb378a4e0b9157ef58422bbe0c, type: 3}
+  m_Name: Room4Level2
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionSetupDefinition
+  levelId: room4_level2
+  objective: Set up the reaction for benzyl butanoate and collect its water.
+  completionObjective: Proceed to the Purification Lab.
+  targetAcidId: butanoic_acid
+  targetAlcoholId: benzyl_alcohol
+  targetEsterName: Benzyl butanoate
+  carrierName: Toluene (preconfigured carrier)
+  scentNote: peach/plum-like reference scent
+  runDurationSeconds: 6
+  productRules:
+  - acidId: butanoic_acid
+    alcoholId: benzyl_alcohol
+    esterName: Benzyl butanoate
+  - acidId: propanoic_acid
+    alcoholId: benzyl_alcohol
+    esterName: Benzyl propanoate
+  - acidId: butanoic_acid
+    alcoholId: phenethyl_alcohol
+    esterName: Phenethyl butanoate
+  - acidId: propanoic_acid
+    alcoholId: phenethyl_alcohol
+    esterName: Phenethyl propanoate

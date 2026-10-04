@@ -8,13 +8,17 @@ public class PuzzleSelectionManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
+        // The destination room loads before the previous room unloads.
+        // Let its manager take over without deleting the destination root.
         Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     public void SelectObject(InteractableObject interactableObject)

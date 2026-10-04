@@ -50,8 +50,11 @@ public class PushableObject : MonoBehaviour
     {
         if (pushInput == Vector2.zero)
         {
+            StopMoving();
             return;
         }
+
+        StopMoving();
 
         Vector2 move = pushInput;
 
@@ -85,6 +88,27 @@ public class PushableObject : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        StopMoving();
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        StopMoving();
+    }
+
+    public void ConfigureBounds(Collider2D bounds)
+    {
+        movementBounds = bounds;
+    }
+
+    public void RestrictToHorizontalRail()
+    {
+        lockToAxis = true;
+        axisLock = AxisLock.XOnly;
     }
 
     private Vector2 ClampToBounds(Vector2 position)

@@ -23,6 +23,7 @@ public class InkDialogueController : MonoBehaviour
     private DialogueBoxUI dialogueUI;
     private string speakerName;
     private string currentLine;
+    private string activeKnotPath;
 
     private void Awake()
     {
@@ -50,7 +51,8 @@ public class InkDialogueController : MonoBehaviour
         string speaker,
         string knotPath,
         string automaticDialogueKey = null,
-        NpcInkInteractable npc = null
+        NpcInkInteractable npc = null,
+        EsterCheckResult? checkContext = null
     )
     {
         if (IsDialogueActive || string.IsNullOrWhiteSpace(knotPath))
@@ -77,7 +79,7 @@ public class InkDialogueController : MonoBehaviour
 
         try
         {
-            PushGameContextToInk();
+            PushGameContextToInk(checkContext);
             story.ChoosePathString(knotPath);
         }
         catch (Exception exception)
@@ -95,6 +97,7 @@ public class InkDialogueController : MonoBehaviour
 
         speakerName = speaker;
         currentLine = string.Empty;
+        activeKnotPath = knotPath;
         ActiveNpc = npc;
         IsDialogueActive = true;
         DialogueStarted?.Invoke();
@@ -232,6 +235,7 @@ public class InkDialogueController : MonoBehaviour
         ActiveNpc = null;
         speakerName = string.Empty;
         currentLine = string.Empty;
+        activeKnotPath = string.Empty;
         DialogueEnded?.Invoke();
     }
 
@@ -257,6 +261,36 @@ public class InkDialogueController : MonoBehaviour
             speakerName,
             BuildActionHint()
         );
+        RecordDisplayedHint();
+    }
+
+    private void RecordDisplayedHint()
+    {
+        if (string.IsNullOrWhiteSpace(currentLine) ||
+            JournalManager.Instance == null)
+            return;
+
+        foreach (string rawTag in story.currentTags)
+        {
+            string tag = rawTag?.Trim();
+            if (tag == null)
+                continue;
+
+            if (activeKnotPath == "fellow_labmate" &&
+                tag.StartsWith("journal_hint:", StringComparison.Ordinal))
+            {
+                string hintId = tag.Substring("journal_hint:".Length).Trim();
+                if (!string.IsNullOrWhiteSpace(hintId))
+                    JournalManager.Instance.AddHint(hintId);
+            }
+            else if (activeKnotPath == "senior_chemist_c_room4_arrival" &&
+                tag.StartsWith("journal_discovery:", StringComparison.Ordinal))
+            {
+                string discoveryId = tag.Substring("journal_discovery:".Length).Trim();
+                if (!string.IsNullOrWhiteSpace(discoveryId))
+                    JournalManager.Instance.AddDiscovery(discoveryId);
+            }
+        }
     }
 
     private string BuildDisplayText()
@@ -302,7 +336,7 @@ public class InkDialogueController : MonoBehaviour
             : "Press E to close";
     }
 
-    private void PushGameContextToInk()
+    private void PushGameContextToInk(EsterCheckResult? checkContext)
     {
         ProgressionState progressionState =
             LevelProgressionManager.Instance != null
@@ -337,6 +371,16 @@ public class InkDialogueController : MonoBehaviour
         SetInkVariable(
             "last_mistake",
             mistakeSnapshot.MostRecentMistakeKey);
+        EsterCheckResult check = checkContext ??
+            EsterCheckResult.Invalid(string.Empty);
+        SetInkVariable("checked_ester", check.IsValid
+            ? check.ProductName : string.Empty);
+        SetInkVariable("checked_product", check.IsValid
+            ? check.ProductName : string.Empty);
+        SetInkVariable("checked_scent", check.IsValid
+            ? check.ScentDescription : string.Empty);
+        SetInkVariable("check_accepted", check.IsValid && check.IsAccepted);
+        SetInkVariable("check_valid", check.IsValid);
     }
 
     private void SetInkVariable(string variableName, object value)

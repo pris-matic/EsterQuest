@@ -10,13 +10,21 @@ public class PlayerInteractor2D : MonoBehaviour
     private readonly HashSet<InteractableObject> nearbyInteractables = new();
     private InteractableObject currentInteractable;
     private InteractableObject messageSource;
+    private int suppressInteractionFrame = -1;
+
+    public void SuppressInteractionForCurrentFrame()
+    {
+        suppressInteractionFrame = Time.frameCount;
+    }
 
     private void Update()
     {
         FindNearestInteractable();
         UpdatePrompt();
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Time.frameCount != suppressInteractionFrame &&
+            (DialogueBoxUI.Instance == null || !DialogueBoxUI.Instance.IsOpen) &&
+            Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             TryInteract();
         }
@@ -77,6 +85,14 @@ public class PlayerInteractor2D : MonoBehaviour
 
         foreach (InteractableObject interactable in nearbyInteractables)
         {
+            if (interactable is EsterCheckTable &&
+                PuzzleSelectionManager.Instance?.SelectedObject is
+                    ProducedEsterSample sample && sample.IsActiveSample)
+            {
+                nearestInteractable = interactable;
+                break;
+            }
+
             float distance = Vector2.Distance(transform.position, interactable.transform.position);
 
             if (distance < nearestDistance)

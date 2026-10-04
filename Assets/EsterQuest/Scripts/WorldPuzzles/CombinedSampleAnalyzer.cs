@@ -4,14 +4,18 @@ using UnityEngine.Events;
 public class CombinedSampleAnalyzer : InteractableObject
 {
     [Header("Submission Tables")]
-    [SerializeField] private SampleSubmissionSlot firstSubmissionSlot;
-    [SerializeField] private SampleSubmissionSlot secondSubmissionSlot;
-
-    [Header("Correct Samples")]
-    [SerializeField] private string correctFirstSampleId = "phenol";
+    [SerializeField] private SampleSubmissionSlot areneSubmissionSlot;
+    [SerializeField] private SampleSubmissionSlot hydroxylSubmissionSlot;
     [SerializeField]
-    private string correctSecondSampleId =
-        "benzoic_acid";
+    private SampleSubmissionSlot carboxylicAcidSubmissionSlot;
+
+    [Header("Correct Reference Samples")]
+    [SerializeField]
+    private string correctAreneSampleId = "methylbenzene";
+    [SerializeField]
+    private string correctHydroxylSampleId = "isopropanol";
+    [SerializeField]
+    private string correctCarboxylicAcidSampleId = "ethanoic_acid";
 
     [Header("Progression")]
     [SerializeField] private string levelId = "room2_level3";
@@ -21,50 +25,53 @@ public class CombinedSampleAnalyzer : InteractableObject
     [SerializeField]
     private string noSamplesMessage =
         "Analysis cannot begin.\n\n" +
-        "Submit a possible phenolic hydroxyl sample and a possible " +
-        "carboxylic acid sample before using the analyzer.";
+        "Submit one reference sample to each of the three tables.";
 
     [TextArea(2, 5)]
     [SerializeField]
-    private string missingFirstSampleMessage =
+    private string missingAreneMessage =
         "Analysis incomplete.\n\n" +
-        "The phenolic hydroxyl input is empty. " +
-        "Submit a sample with –OH attached directly to an aromatic ring.";
+        "The arene reference table is empty.";
 
     [TextArea(2, 5)]
     [SerializeField]
-    private string missingSecondSampleMessage =
+    private string missingHydroxylMessage =
         "Analysis incomplete.\n\n" +
-        "The carboxylic acid input is empty. " +
-        "Submit a sample containing –COOH.";
+        "The hydroxyl reference table is empty.";
 
     [TextArea(2, 5)]
     [SerializeField]
-    private string firstCorrectOnlyMessage =
-        "Partial pattern detected.\n\n" +
-        "The first sample is correct, but the submitted second sample does not match –COOH.";
+    private string missingCarboxylicAcidMessage =
+        "Analysis incomplete.\n\n" +
+        "The carboxylic acid reference table is empty.";
 
     [TextArea(2, 5)]
     [SerializeField]
-    private string secondCorrectOnlyMessage =
-        "Partial pattern detected.\n\n" +
-        "The second sample is correct, but the submitted first sample does not have –OH attached directly " +
-        "to an aromatic ring.";
+    private string incorrectAreneMessage =
+        "Arene pattern mismatch.\n\n" +
+        "A carbon ring alone is not enough. Compare its bonding pattern " +
+        "with the aromatic ring in salicylic acid.";
 
     [TextArea(2, 5)]
     [SerializeField]
-    private string bothIncorrectMessage =
-        "Analysis mismatch.\n\n" +
-        "The submitted samples do not provide the functional-group " +
-        "patterns found in salicylic acid.";
+    private string incorrectHydroxylMessage =
+        "Hydroxyl pattern mismatch.\n\n" +
+        "Find a reference containing -OH, then compare where that group " +
+        "is attached in salicylic acid.";
 
-    [TextArea(2, 6)]
+    [TextArea(2, 5)]
+    [SerializeField]
+    private string incorrectCarboxylicAcidMessage =
+        "Carboxylic acid pattern mismatch.\n\n" +
+        "Look for C=O and -OH attached to the same carbon.";
+
+    [TextArea(2, 7)]
     [SerializeField]
     private string successMessage =
         "Analysis complete.\n\n" +
-        "Salicylic acid contains a phenolic hydroxyl group, with –OH " +
-        "attached directly to an aromatic ring, and a carboxylic acid " +
-        "group, –COOH.";
+        "Salicylic acid contains an arene ring, a hydroxyl group, and a " +
+        "carboxylic acid group. Its -OH is bonded directly to the arene, " +
+        "so that hydroxyl is phenolic rather than an alcohol group.";
 
     [Header("World Response")]
     [SerializeField] private AnalyzerVisualState analyzerVisualState;
@@ -86,90 +93,88 @@ public class CombinedSampleAnalyzer : InteractableObject
                 interactionUI,
                 "The Salicylic Acid analysis has already been completed."
             );
-
             return;
         }
 
-        if (firstSubmissionSlot == null ||
-            secondSubmissionSlot == null)
+        if (areneSubmissionSlot == null ||
+            hydroxylSubmissionSlot == null ||
+            carboxylicAcidSubmissionSlot == null)
         {
             Debug.LogWarning(
                 $"{gameObject.name}: Submission slot references are missing."
             );
-
-            ShowInfo(
-                interactionUI,
-                "Analyzer setup is incomplete."
-            );
-
+            ShowInfo(interactionUI, "Analyzer setup is incomplete.");
             return;
         }
 
-        bool hasFirstSample =
-            firstSubmissionSlot.HasSubmittedSample();
+        bool hasArene = areneSubmissionSlot.HasSubmittedSample();
+        bool hasHydroxyl = hydroxylSubmissionSlot.HasSubmittedSample();
+        bool hasCarboxylicAcid =
+            carboxylicAcidSubmissionSlot.HasSubmittedSample();
 
-        bool hasSecondSample =
-            secondSubmissionSlot.HasSubmittedSample();
-
-        if (!hasFirstSample && !hasSecondSample)
+        if (!hasArene && !hasHydroxyl && !hasCarboxylicAcid)
         {
             ShowInfo(interactionUI, noSamplesMessage);
             return;
         }
 
-        if (!hasFirstSample)
+        if (!hasArene)
         {
-            ShowInfo(interactionUI, missingFirstSampleMessage);
+            ShowInfo(interactionUI, missingAreneMessage);
             return;
         }
 
-        if (!hasSecondSample)
+        if (!hasHydroxyl)
         {
-            ShowInfo(interactionUI, missingSecondSampleMessage);
+            ShowInfo(interactionUI, missingHydroxylMessage);
             return;
         }
 
-        MoleculeSample firstSample =
-            firstSubmissionSlot.SubmittedSample;
-
-        MoleculeSample secondSample =
-            secondSubmissionSlot.SubmittedSample;
-
-        bool firstIsCorrect =
-            firstSample.SampleId == correctFirstSampleId;
-
-        bool secondIsCorrect =
-            secondSample.SampleId ==
-            correctSecondSampleId;
-
-        if (firstIsCorrect && secondIsCorrect)
+        if (!hasCarboxylicAcid)
         {
-            CompleteAnalysis();
+            ShowInfo(interactionUI, missingCarboxylicAcidMessage);
             return;
         }
 
-        if (firstIsCorrect)
+        MoleculeSample areneSample = areneSubmissionSlot.SubmittedSample;
+        MoleculeSample hydroxylSample =
+            hydroxylSubmissionSlot.SubmittedSample;
+        MoleculeSample carboxylicAcidSample =
+            carboxylicAcidSubmissionSlot.SubmittedSample;
+
+        if (areneSample.SampleId != correctAreneSampleId)
         {
-            RecordMistake(
-                $"salicylic:second_slot:{secondSample.SampleId}");
-            ShowFailure(firstCorrectOnlyMessage);
-            ResetSubmissionSlots();
+            FailAnalysis(
+                $"salicylic:arene:{areneSample.SampleId}",
+                incorrectAreneMessage);
             return;
         }
 
-        if (secondIsCorrect)
+        if (hydroxylSample.SampleId != correctHydroxylSampleId)
         {
-            RecordMistake(
-                $"salicylic:first_slot:{firstSample.SampleId}");
-            ShowFailure(secondCorrectOnlyMessage);
-            ResetSubmissionSlots();
+            FailAnalysis(
+                $"salicylic:hydroxyl:{hydroxylSample.SampleId}",
+                incorrectHydroxylMessage);
             return;
         }
 
-        RecordMistake(
-            $"salicylic:both_slots:{firstSample.SampleId}:" +
-            secondSample.SampleId);
-        ShowFailure(bothIncorrectMessage);
+        if (carboxylicAcidSample.SampleId !=
+            correctCarboxylicAcidSampleId)
+        {
+            FailAnalysis(
+                "salicylic:carboxylic_acid:" +
+                carboxylicAcidSample.SampleId,
+                incorrectCarboxylicAcidMessage);
+            return;
+        }
+
+        CompleteAnalysis();
+    }
+
+    private void FailAnalysis(string mistakeKey, string message)
+    {
+        RecordMistake(mistakeKey);
+        ShowFailure(message);
         ResetSubmissionSlots();
     }
 
@@ -195,23 +200,23 @@ public class CombinedSampleAnalyzer : InteractableObject
 
         ShowSuccess(successMessage);
 
-        if (LevelProgressionManager.Instance != null)
+        if (!string.IsNullOrWhiteSpace(levelId))
         {
-            LevelProgressionManager.Instance.CompleteLevel(levelId);
-        }
-        else
-        {
-            Debug.LogWarning(
-                "LevelProgressionManager is missing. " +
-                "The level was not marked complete."
-            );
+            if (LevelProgressionManager.Instance != null)
+            {
+                LevelProgressionManager.Instance.CompleteLevel(levelId);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "LevelProgressionManager is missing. " +
+                    "The level was not marked complete."
+                );
+            }
         }
 
         onAnalysisCompleted?.Invoke();
-
-        Debug.Log(
-            $"Combined sample analysis completed: {levelId}"
-        );
+        Debug.Log($"Combined sample analysis completed: {levelId}");
     }
 
     private void ShowSuccess(string message)
@@ -248,8 +253,7 @@ public class CombinedSampleAnalyzer : InteractableObject
 
     private void ShowInfo(
         InteractionUI interactionUI,
-        string message
-    )
+        string message)
     {
         if (DialogueBoxUI.Instance != null)
         {
@@ -267,16 +271,9 @@ public class CombinedSampleAnalyzer : InteractableObject
 
     private void ResetSubmissionSlots()
     {
-        if (firstSubmissionSlot != null)
-        {
-            firstSubmissionSlot.ClearSubmittedSample();
-        }
-
-        if (secondSubmissionSlot != null)
-        {
-            secondSubmissionSlot.ClearSubmittedSample();
-        }
-
+        areneSubmissionSlot.ClearSubmittedSample();
+        hydroxylSubmissionSlot.ClearSubmittedSample();
+        carboxylicAcidSubmissionSlot.ClearSubmittedSample();
         Debug.Log("Salicylic Acid Analyzer: submission slots reset.");
     }
 }

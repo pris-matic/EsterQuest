@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Collider2D))]
 public class SceneTransitionTrigger : MonoBehaviour
@@ -98,6 +99,11 @@ public class SceneTransitionTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (SceneManager.GetActiveScene().handle != gameObject.scene.handle)
+        {
+            return;
+        }
+
         if (hasTriggered)
         {
             return;

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3dcb378a4e0b9157ef58422bbe0c, type: 3}
+  m_Name: Room4Level1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionSetupDefinition
+  levelId: room4_level1
+  objective: Compare butyl ethanoate formation with and without water collection.
+  completionObjective: Proceed to the next station.
+  targetAcidId: ethanoic_acid
+  targetAlcoholId: butan_1_ol
+  targetEsterName: Butyl ethanoate
+  carrierName: Cyclohexane (preconfigured carrier)
+  scentNote: fruity reference scent
+  runDurationSeconds: 6
+  productRules:
+  - acidId: ethanoic_acid
+    alcoholId: butan_1_ol
+    esterName: Butyl ethanoate

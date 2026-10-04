@@ -135,6 +135,11 @@ public class DialogueBoxUI : MonoBehaviour
         ShowDialogueInternal(text, false, string.Empty, "Press E to close");
     }
 
+    public void ShowPlayerMonologue(string text)
+    {
+        ShowDialogueInternal(text, false, "Player", "Press E to close");
+    }
+
     public void ShowControlledDialogue(
         string text,
         string speaker = "",
@@ -188,6 +193,7 @@ public class DialogueBoxUI : MonoBehaviour
 
         if (playerInteractor != null)
         {
+            playerInteractor.SuppressInteractionForCurrentFrame();
             playerInteractor.enabled = true;
         }
 
@@ -212,12 +218,17 @@ public class DialogueBoxUI : MonoBehaviour
         currentActionHint = actionHint ?? string.Empty;
         dialogueText.fontSize = FontSize;
         dialogueText.text = text ?? string.Empty;
-        ApplyFixedBoxes(isInkControlled ? speaker : string.Empty);
+        ApplyFixedBoxes(speaker);
         dialoguePanel.SetActive(true);
         RefreshOverflow();
 
         IsOpen = true;
         openedFrame = Time.frameCount;
+
+        if (playerController != null)
+        {
+            playerController.GetComponent<PushController>()?.StopPushing();
+        }
 
         if (playerController != null)
         {

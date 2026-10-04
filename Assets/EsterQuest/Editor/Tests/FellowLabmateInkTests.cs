@@ -57,7 +57,7 @@ public class FellowLabmateInkTests
 
         Story story = (Story)GetPrivateField(controller, "story");
         SetProgressionContextForTest("room2", "room2_level1");
-        InvokePrivate(controller, "PushGameContextToInk");
+        InvokePrivate(controller, "PushGameContextToInk", new object[] { null });
 
         Assert.That((int)story.variablesState["mistake_count"], Is.EqualTo(2));
         Assert.That(
@@ -71,7 +71,7 @@ public class FellowLabmateInkTests
         Story story = StartLabmateStory("room1_level1", 0, string.Empty);
         string opening = ContinueUntilChoices(story);
 
-        Assert.That(opening, Does.Contain("working nearby"));
+        Assert.That(opening, Does.Contain("I'll be around while we explore"));
         Assert.That(story.currentChoices.Count, Is.EqualTo(2));
 
         story.ChooseChoiceIndex(1);
@@ -91,8 +91,16 @@ public class FellowLabmateInkTests
         "attached to")]
     [TestCase(
         "room2_level3",
-        "salicylic:first_slot:propanone",
-        "aromatic ring")]
+        "salicylic:arene:cyclohexane",
+        "ring by itself")]
+    [TestCase(
+        "room2_level3",
+        "salicylic:hydroxyl:ethyl_acetate",
+        "attached directly")]
+    [TestCase(
+        "room2_level3",
+        "salicylic:carboxylic_acid:propanone",
+        "same carbon")]
     public void UsesTheMostRecentSpecificMistakeForTheHint(
         string levelId,
         string mistakeKey,
@@ -106,6 +114,37 @@ public class FellowLabmateInkTests
 
         Assert.That(hint, Does.Contain(expectedText).IgnoreCase);
         Assert.That(story.currentChoices.Count, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void FunctionalGroupMentorIntroducesThreeTablesWithoutAnswers()
+    {
+        TextAsset json = AssetDatabase.LoadAssetAtPath<TextAsset>(StoryPath);
+        Assert.That(json, Is.Not.Null);
+
+        var story = new Story(json.text);
+        story.ChoosePathString("mentor_functional_group_final");
+        string opening = ContinueUntilChoices(story);
+
+        Assert.That(opening, Does.Contain("arene").IgnoreCase);
+        Assert.That(opening, Does.Contain("hydroxyl").IgnoreCase);
+        Assert.That(opening, Does.Contain("carboxylic acid").IgnoreCase);
+        Assert.That(story.currentChoices.Count, Is.EqualTo(3));
+
+        story.ChooseChoiceIndex(1);
+        string submissionHelp = ContinueUntilChoices(story);
+        Assert.That(
+            submissionHelp,
+            Does.Contain("three submission tables").IgnoreCase);
+        Assert.That(
+            submissionHelp,
+            Does.Not.Contain("methylbenzene").IgnoreCase);
+        Assert.That(
+            submissionHelp,
+            Does.Not.Contain("isopropanol").IgnoreCase);
+        Assert.That(
+            submissionHelp,
+            Does.Not.Contain("ethanoic acid").IgnoreCase);
     }
 
     [Test]
@@ -181,13 +220,14 @@ public class FellowLabmateInkTests
         progression.SetCurrentLocation(roomId, levelId);
     }
 
-    private static object InvokePrivate(object target, string methodName)
+    private static object InvokePrivate(object target, string methodName,
+        params object[] arguments)
     {
         MethodInfo method = target.GetType().GetMethod(
             methodName,
             BindingFlags.Instance | BindingFlags.NonPublic);
         Assert.That(method, Is.Not.Null, $"Missing method {methodName}.");
-        return method.Invoke(target, null);
+        return method.Invoke(target, arguments);
     }
 
     private static void SetPrivateField(
