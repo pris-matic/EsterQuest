@@ -97,7 +97,7 @@ public class BasicInkExample : MonoBehaviour {
 
 	[SerializeField]
 	private TextAsset inkJSONAsset = null;
-	public Story story;
+	[NonSerialized] public Story story;
 
 	[SerializeField]
 	private Canvas canvas = null;
