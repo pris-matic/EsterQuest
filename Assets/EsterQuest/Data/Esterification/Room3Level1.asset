@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13fa4ccac40896b468ce11d8609a9b00, type: 3}
+  m_Name: Room3Level1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionPuzzleDefinition
+  levelId: room3_level1
+  mode: 1
+  objective: "Create ethyl ethanoate."
+  completionObjective: "Proceed to the next room."
+  successMessage: "The model produced an ester and water. Present the ester to Chemist B."
+  components:
+  - componentId: ethanoic_acid
+    displayName: "Ethanoic acid"
+    formula: "CH3COOH"
+    description: "Carboxylic acid reactant."
+  - componentId: ethanol
+    displayName: "Ethanol"
+    formula: "CH3CH2OH"
+    description: "Alcohol reactant."
+  - componentId: methanol
+    displayName: "Methanol"
+    formula: "CH3OH"
+    description: "Alternate alcohol reactant."
+  - componentId: ethyl_ethanoate
+    displayName: "Ethyl ethanoate"
+    formula: "CH3COOCH2CH3"
+    description: "Ester product."
+  - componentId: methyl_ethanoate
+    displayName: "Methyl ethanoate"
+    formula: "CH3COOCH3"
+    description: "Alternate ester product."
+  - componentId: water
+    displayName: "Water"
+    formula: "H2O"
+    description: "Co-product."
+  slots:
+  - slotId: acid
+    label: "Acid input"
+    acceptedComponentIds:
+    - ethanoic_acid
+    isPushInput: 1
+    role: 0
+  - slotId: alcohol
+    label: "Alcohol input"
+    acceptedComponentIds:
+    - ethanol
+    - methanol
+    isPushInput: 1
+    role: 0
+  transformations:
+  - reactantComponentIds:
+    - ethanoic_acid
+    - ethanol
+    productComponentIds:
+    - ethyl_ethanoate
+    - water
+    representationNote: "Simplified reversible model: ethanoic acid + ethanol <-> ethyl ethanoate + water. Some reactants may remain; contact alone does not react."
+    acidDerivedFragment: "CH3-C(=O)-"
+    alcoholDerivedFragment: "-O-CH2CH3"
+    retainedGroupNote: ""
+    isTarget: 1
+    scentDescription: "fruity or solvent-like"
+    journalEntryId: disc_ethyl_ethanoate
+  - reactantComponentIds:
+    - ethanoic_acid
+    - methanol
+    productComponentIds:
+    - methyl_ethanoate
+    - water
+    representationNote: "Simplified reversible model: ethanoic acid + methanol <-> methyl ethanoate + water. Some reactants may remain; contact alone does not react."
+    acidDerivedFragment: "CH3-C(=O)-"
+    alcoholDerivedFragment: "-O-CH3"
+    retainedGroupNote: ""
+    isTarget: 0
+    scentDescription: "fruity"
+    journalEntryId: disc_methyl_ethanoate
+  feedbackRules: []
