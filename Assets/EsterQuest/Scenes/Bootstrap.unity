@@ -1594,6 +1594,7 @@ GameObject:
   - component: {fileID: 518301188}
   - component: {fileID: 518301187}
   - component: {fileID: 518301186}
+  - component: {fileID: 518301190}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1732,7 +1733,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
+  far clip plane: 50
   field of view: 34
   orthographic: 1
   orthographic size: 6.5
@@ -1751,6 +1752,18 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &518301190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518301184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1de8afaac1c466a9fbf6df5b69fef6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomCameraViewportClamp2D
 --- !u!1 &574361137
 GameObject:
   m_ObjectHideFlags: 0
@@ -3738,6 +3751,7 @@ GameObject:
   - component: {fileID: 1371161794}
   - component: {fileID: 1371161793}
   - component: {fileID: 1371161792}
+  - component: {fileID: 1371161797}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -3923,6 +3937,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1371161797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371161790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e750d38cc5642d39d62a3becd72a6f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room4CarriedSampleCue2D
 --- !u!1 &1388004920
 GameObject:
   m_ObjectHideFlags: 0
@@ -4528,6 +4554,7 @@ MonoBehaviour:
   follower: {fileID: 1439600842}
   navigator: {fileID: 0}
   patrolSpeed: 1.35
+  stalledRecoveryDelay: 1.5
 --- !u!114 &1439600842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4683,6 +4710,7 @@ MonoBehaviour:
   pathfinder: {fileID: 1439600851}
   seeker: {fileID: 1439600850}
   agent: {fileID: 1439600849}
+  collisionSkin: 0.03
 --- !u!114 &1439600849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4738,7 +4766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.Seeker
   version: 1
-  drawGizmos: 1
+  drawGizmos: 0
   detailedGizmos: 0
   startEndModifier:
     addPoints: 0
@@ -4772,7 +4800,7 @@ MonoBehaviour:
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
     cacheStartup: 0
-  showNavGraphs: 1
+  showNavGraphs: 0
   showUnwalkableNodes: 1
   debugMode: 0
   debugFloor: 0
@@ -5945,7 +5973,8 @@ GameObject:
   - component: {fileID: 1888995242}
   - component: {fileID: 1888995245}
   - component: {fileID: 1888995244}
-  - component: {fileID: 1888995243}
+  - component: {fileID: 1888995247}
+  - component: {fileID: 1888995246}
   m_Layer: 0
   m_Name: PlayerCamera
   m_TagString: Untagged
@@ -5968,35 +5997,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1256075521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1888995243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1888995241}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f38bda98361e1de48a4ca2bd86ea3c17, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineRotationComposer
-  Composition:
-    ScreenPosition: {x: 0, y: 0}
-    DeadZone:
-      Enabled: 0
-      Size: {x: 0.2, y: 0.2}
-    HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
-      Offset: {x: 0, y: 0}
-  CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0, y: 0}
-  Lookahead:
-    Enabled: 0
-    Time: 0
-    Smoothing: 0
-    IgnoreY: 0
 --- !u!114 &1888995244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6043,7 +6043,7 @@ MonoBehaviour:
     FieldOfView: 34
     OrthographicSize: 6.5
     NearClipPlane: 0.3
-    FarClipPlane: 1000
+    FarClipPlane: 50
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -6059,6 +6059,38 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!114 &1888995246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888995241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d655ace72a646aca94c70e7b4a9e0b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomCameraZoneBinder
+--- !u!114 &1888995247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888995241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
+  BoundingShape2D: {fileID: 0}
+  Damping: 0.5
+  SlowingDistance: 5
+  OversizeWindow:
+    Enabled: 0
+    MaxWindowSize: 0
+    Padding: 0
+  m_LegacyMaxWindowSize: -2
 --- !u!1 &2064034903
 GameObject:
   m_ObjectHideFlags: 0

@@ -33,7 +33,11 @@ public class LevelGate : InteractableObject
         "The door is unlocked.";
 
     private bool isUnlocked;
+    private bool isSealedBehind;
     private bool isSubscribed;
+
+    public bool IsUnlocked => isUnlocked;
+    public bool IsSealedBehind => isSealedBehind;
 
     private void Start()
     {
@@ -47,6 +51,8 @@ public class LevelGate : InteractableObject
         {
             SetLockedVisual();
         }
+
+        ChamberGateSeal2D.AttachIfInternalDivider(this);
     }
 
     private void Update()
@@ -66,7 +72,9 @@ public class LevelGate : InteractableObject
 
     public override void Interact(InteractionUI interactionUI)
     {
-        string message = isUnlocked ? unlockedMessage : lockedMessage;
+        string message = isSealedBehind
+            ? "The door has closed behind you. Continue forward."
+            : isUnlocked ? unlockedMessage : lockedMessage;
 
         if (DialogueBoxUI.Instance != null)
         {
@@ -135,7 +143,7 @@ public class LevelGate : InteractableObject
 
     private void UnlockGate()
     {
-        if (isUnlocked)
+        if (isUnlocked || isSealedBehind)
         {
             return;
         }
@@ -154,6 +162,13 @@ public class LevelGate : InteractableObject
         }
 
         Debug.Log($"{gameObject.name} is unlocked.");
+    }
+
+    public void SealBehind()
+    {
+        if (!isUnlocked || isSealedBehind) return;
+        isSealedBehind = true;
+        SetLockedVisual();
     }
 
     private void SetLockedVisual()

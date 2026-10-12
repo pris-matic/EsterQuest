@@ -61,7 +61,7 @@ public class DialogueUiSceneTests
             "The key hint must stay in its own bottom footer.");
         Assert.That(keyHint.sizeDelta.y, Is.EqualTo(24f));
         Assert.That(conversation.GetComponentInChildren<ScrollRect>(true),
-            Is.Null, "Dialogue scrolling must use arrow keys only.");
+            Is.Null, "Dialogue scrolling should use the existing text offset.");
         Assert.That(conversation.Find("DialogueText"), Is.Null,
             "Story text belongs inside the clipped viewport.");
         Assert.That(viewport.Find("DialogueText"), Is.Not.Null);
@@ -141,7 +141,7 @@ public class DialogueUiSceneTests
                 .gameObject.activeSelf, Is.True);
             TMP_Text hint = dialogueClone.transform
                 .Find("DialogueBox/KeyHint").GetComponent<TMP_Text>();
-            Assert.That(hint.text, Does.Contain("Up/Down scroll"));
+            Assert.That(hint.text, Does.Contain("Up/Down or Wheel scroll"));
 
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
                 "Stage1DialogueTestKeyboard");
@@ -199,6 +199,312 @@ public class DialogueUiSceneTests
             }
             Object.DestroyImmediate(canvasObject);
         }
+    }
+
+    [Test]
+    public void MouseWheelScrollsLongDialogueWithoutAKeyboardAndClampsAtBothEnds()
+    {
+        GameObject canvasObject;
+        GameObject dialogueClone;
+        DialogueBoxUI ui = CreateTestDialogue(
+            out canvasObject, out dialogueClone);
+        Mouse mouse = InputSystem.AddDevice<Mouse>(
+            "DialogueWheelTestMouse");
+        Keyboard previousKeyboard = Keyboard.current;
+
+        try
+        {
+            ui.ShowControlledDialogue(LongDialogue(),
+                "Mentor", "Press 1-3 to choose");
+            float maximum = ReadFloat(ui, "maxScroll");
+            Assert.That(maximum, Is.GreaterThan(32f));
+            TMP_Text hint = dialogueClone.transform
+                .Find("DialogueBox/KeyHint").GetComponent<TMP_Text>();
+            Assert.That(hint.text, Does.Contain("Up/Down"));
+            Assert.That(hint.text, Does.Contain("Wheel"));
+            Assert.That(hint.text, Does.Contain("Press 1-3 to choose"));
+
+            SetField(ui, "openedFrame", -1);
+            ScrollWithoutKeyboard(mouse, ui, -1f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(32f).Within(0.01f));
+            RectTransform content = dialogueClone.transform
+                .Find("DialogueBox/DialogueViewport/DialogueText")
+                .GetComponent<RectTransform>();
+            Assert.That(content.anchoredPosition.y,
+                Is.EqualTo(32f).Within(0.01f));
+
+            ScrollWithoutKeyboard(mouse, ui, 1f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(0f).Within(0.01f));
+
+            ScrollWithoutKeyboard(mouse, ui, -120f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(32f).Within(0.01f));
+            ScrollWithoutKeyboard(mouse, ui, 120f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(0f).Within(0.01f));
+
+            ScrollWithoutKeyboard(mouse, ui, -120000f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(maximum).Within(0.01f));
+            ScrollWithoutKeyboard(mouse, ui, 120000f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(0f).Within(0.01f));
+        }
+        finally
+        {
+            SetKeyboardCurrent(previousKeyboard);
+            InputSystem.RemoveDevice(mouse);
+            DestroyTestDialogue(canvasObject, dialogueClone);
+        }
+    }
+
+    [Test]
+    public void WheelDoesNotMoveDialogueOnOpeningFrameWhenClosedOrWhenShort()
+    {
+        GameObject canvasObject;
+        GameObject dialogueClone;
+        DialogueBoxUI ui = CreateTestDialogue(
+            out canvasObject, out dialogueClone);
+        Mouse mouse = InputSystem.AddDevice<Mouse>(
+            "DialogueGuardTestMouse");
+
+        try
+        {
+            ui.ShowControlledDialogue(LongDialogue(),
+                "Mentor", "Press 1-3 to choose");
+            Assert.That(ReadFloat(ui, "maxScroll"), Is.GreaterThan(0f));
+            InputSystem.QueueDeltaStateEvent(
+                mouse.scroll, new Vector2(0f, -120f));
+            InputSystem.Update();
+            SetField(ui, "openedFrame", Time.frameCount);
+            Invoke(ui, "Update");
+            Assert.That(ReadFloat(ui, "scrollOffset"), Is.EqualTo(0f),
+                "Input on the opening frame must not scroll text.");
+
+            SetField(ui, "openedFrame", -1);
+            ui.HideDialogue();
+            Scroll(mouse, ui, -120f);
+            Assert.That(ReadFloat(ui, "scrollOffset"), Is.EqualTo(0f),
+                "A closed dialogue must ignore wheel input.");
+
+            ui.ShowControlledDialogue("A short reply.",
+                "Mentor", "Press 1-3 to choose");
+            SetField(ui, "openedFrame", -1);
+            Scroll(mouse, ui, -120f);
+            Assert.That(ReadFloat(ui, "scrollOffset"), Is.EqualTo(0f));
+            Assert.That(ReadFloat(ui, "maxScroll"), Is.EqualTo(0f));
+            TMP_Text hint = dialogueClone.transform
+                .Find("DialogueBox/KeyHint").GetComponent<TMP_Text>();
+            Assert.That(hint.text, Is.EqualTo("Press 1-3 to choose"));
+        }
+        finally
+        {
+            InputSystem.RemoveDevice(mouse);
+            DestroyTestDialogue(canvasObject, dialogueClone);
+        }
+    }
+
+    [Test]
+    public void ArrowAndNumberChoiceKeysStillWorkAfterWheelScrolling()
+    {
+        GameObject canvasObject;
+        GameObject dialogueClone;
+        DialogueBoxUI ui = CreateTestDialogue(
+            out canvasObject, out dialogueClone);
+        Mouse mouse = InputSystem.AddDevice<Mouse>(
+            "DialogueCoexistenceTestMouse");
+        Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
+            "DialogueCoexistenceTestKeyboard");
+
+        try
+        {
+            ui.ShowControlledDialogue(LongDialogue(),
+                "Mentor", "Press 1-3 to choose");
+            SetField(ui, "openedFrame", -1);
+            Scroll(mouse, ui, -120f);
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(32f).Within(0.01f));
+
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.UpArrow));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(0f).Within(0.01f));
+
+            int selectedChoice = -1;
+            ui.ChoiceSelected += index => selectedChoice = index;
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.Digit2));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(selectedChoice, Is.EqualTo(1));
+
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.Numpad3));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(selectedChoice, Is.EqualTo(2));
+
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.DownArrow));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(ReadFloat(ui, "scrollOffset"),
+                Is.EqualTo(32f).Within(0.01f));
+
+            int advances = 0;
+            ui.AdvanceRequested += () => advances++;
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.E));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(advances, Is.EqualTo(1));
+
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(Key.Escape));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+            Assert.That(ui.IsOpen, Is.False);
+        }
+        finally
+        {
+            InputSystem.RemoveDevice(keyboard);
+            InputSystem.RemoveDevice(mouse);
+            DestroyTestDialogue(canvasObject, dialogueClone);
+        }
+    }
+
+    [TestCase(Key.Digit1)]
+    [TestCase(Key.E)]
+    public void ChoiceOrAdvanceWithWheelLeavesReplacementPageAtTop(
+        Key activationKey)
+    {
+        GameObject canvasObject;
+        GameObject dialogueClone;
+        DialogueBoxUI ui = CreateTestDialogue(
+            out canvasObject, out dialogueClone);
+        Mouse mouse = InputSystem.AddDevice<Mouse>(
+            "DialoguePageChangeTestMouse");
+        Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
+            "DialoguePageChangeTestKeyboard");
+
+        try
+        {
+            ui.ShowControlledDialogue(LongDialogue(),
+                "Mentor", "Press 1 to choose or E to continue");
+            Assert.That(ReadFloat(ui, "maxScroll"), Is.GreaterThan(32f));
+            SetField(ui, "openedFrame", -1);
+
+            int pageChanges = 0;
+            ui.ChoiceSelected += _ =>
+            {
+                pageChanges++;
+                ui.ShowControlledDialogue(LongDialogue(),
+                    "Mentor", "Press E to continue");
+            };
+            ui.AdvanceRequested += () =>
+            {
+                pageChanges++;
+                ui.ShowControlledDialogue(LongDialogue(),
+                    "Mentor", "Press E to continue");
+            };
+
+            InputSystem.QueueStateEvent(
+                keyboard, new KeyboardState(activationKey));
+            InputSystem.QueueDeltaStateEvent(
+                mouse.scroll, new Vector2(0f, -120f));
+            InputSystem.Update();
+            Invoke(ui, "Update");
+
+            Assert.That(pageChanges, Is.EqualTo(1));
+            Assert.That(ReadFloat(ui, "maxScroll"), Is.GreaterThan(32f));
+            Assert.That(ReadFloat(ui, "scrollOffset"), Is.EqualTo(0f),
+                "Input for the previous page must not scroll its replacement.");
+            RectTransform content = dialogueClone.transform
+                .Find("DialogueBox/DialogueViewport/DialogueText")
+                .GetComponent<RectTransform>();
+            Assert.That(content.anchoredPosition.y, Is.EqualTo(0f));
+        }
+        finally
+        {
+            InputSystem.RemoveDevice(keyboard);
+            InputSystem.RemoveDevice(mouse);
+            DestroyTestDialogue(canvasObject, dialogueClone);
+        }
+    }
+
+    private DialogueBoxUI CreateTestDialogue(
+        out GameObject canvasObject, out GameObject dialogueClone)
+    {
+        canvasObject = new GameObject(
+            "DialogueTestCanvas", typeof(RectTransform), typeof(Canvas));
+        canvasObject.hideFlags = HideFlags.HideAndDontSave;
+        Canvas canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvasObject.GetComponent<RectTransform>().sizeDelta =
+            new Vector2(960f, 540f);
+
+        Transform original = Find("GameUI").transform.Find("DialogueRoot");
+        dialogueClone = Object.Instantiate(
+            original.gameObject, canvasObject.transform, false);
+        dialogueClone.hideFlags = HideFlags.HideAndDontSave;
+        DialogueBoxUI ui = dialogueClone.GetComponent<DialogueBoxUI>();
+        SetField(ui, "playerController", null);
+        SetField(ui, "playerInteractor", null);
+        SetField(ui, "interactionUI", null);
+        Invoke(ui, "Awake");
+        return ui;
+    }
+
+    private static void DestroyTestDialogue(
+        GameObject canvasObject, GameObject dialogueClone)
+    {
+        Object.DestroyImmediate(dialogueClone);
+        Object.DestroyImmediate(canvasObject);
+    }
+
+    private static string LongDialogue()
+    {
+        return string.Join("\n", new[] {
+            "A chemist observes the sample carefully.",
+            "They record what they see before drawing a conclusion.",
+            "Different functional groups give different clues.",
+            "They check the evidence again before choosing an answer.",
+            "The group checks whether every observation fits.",
+            "They discuss another possible explanation.",
+            "A careful comparison can resolve the uncertainty.",
+            "1. Ask about the goal",
+            "2. Ask for a hint",
+            "3. End the conversation"
+        });
+    }
+
+    private static void Scroll(Mouse mouse, DialogueBoxUI ui, float amount)
+    {
+        InputSystem.QueueDeltaStateEvent(
+            mouse.scroll, new Vector2(0f, amount));
+        InputSystem.Update();
+        Invoke(ui, "Update");
+    }
+
+    private static void ScrollWithoutKeyboard(
+        Mouse mouse, DialogueBoxUI ui, float amount)
+    {
+        InputSystem.QueueDeltaStateEvent(
+            mouse.scroll, new Vector2(0f, amount));
+        InputSystem.Update();
+        SetKeyboardCurrent(null);
+        Assert.That(Keyboard.current, Is.Null);
+        Invoke(ui, "Update");
+    }
+
+    private static void SetKeyboardCurrent(Keyboard keyboard)
+    {
+        typeof(Keyboard).GetProperty("current")
+            .GetSetMethod(true).Invoke(null, new object[] { keyboard });
     }
 
     private static void SetField(

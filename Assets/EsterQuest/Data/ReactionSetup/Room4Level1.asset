@@ -13,15 +13,22 @@ MonoBehaviour:
   m_Name: Room4Level1
   m_EditorClassIdentifier: Assembly-CSharp::ReactionSetupDefinition
   levelId: room4_level1
-  objective: Compare butyl ethanoate formation with and without water collection.
-  completionObjective: Proceed to the next station.
-  targetAcidId: ethanoic_acid
-  targetAlcoholId: butan_1_ol
-  targetEsterName: Butyl ethanoate
-  carrierName: Cyclohexane (preconfigured carrier)
-  scentNote: fruity reference scent
+  taskMode: 1
+  objective: Test the proposed ester setup against the ethyl benzoate target.
+  completionObjective: Proceed to the aspirin synthesis station.
+  targetStartingMaterialId: benzoic_acid
+  targetSecondReactantId: ethanol
+  targetCatalystId: sulfuric_acid
+  acceptedCatalystIds:
+  - sulfuric_acid
+  startingMaterialOptions:
+  - benzoic_acid
+  secondReactantOptions:
+  - ethanol
+  - methanol
+  initialStartingMaterialId: benzoic_acid
+  startingMaterialLocked: 1
+  initialSecondReactantId: methanol
+  initialBathPlaced: 1
+  initialVesselPrepared: 1
   runDurationSeconds: 6
-  productRules:
-  - acidId: ethanoic_acid
-    alcoholId: butan_1_ol
-    esterName: Butyl ethanoate

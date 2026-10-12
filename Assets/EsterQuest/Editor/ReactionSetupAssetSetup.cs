@@ -5,80 +5,50 @@ using UnityEngine;
 internal static class ReactionSetupAssetSetup
 {
     private const string Folder = "Assets/EsterQuest/Data/ReactionSetup";
-
     [MenuItem("Tools/EsterQuest/Room 4/Apply Reaction Setup Assets")]
     public static void ApplyFromCommandLine()
     {
-        if (!AssetDatabase.IsValidFolder(Folder))
-            AssetDatabase.CreateFolder("Assets/EsterQuest/Data", "ReactionSetup");
-
-        ReactionSetupDefinition first = GetAsset("Room4Level1");
-        first.levelId = "room4_level1";
-        first.objective = "Compare butyl ethanoate formation with and without water collection.";
-        first.completionObjective = "Proceed to the next station.";
-        first.targetAcidId = "ethanoic_acid";
-        first.targetAlcoholId = "butan_1_ol";
-        first.targetEsterName = "Butyl ethanoate";
-        first.carrierName = "Cyclohexane (preconfigured carrier)";
-        first.scentNote = "fruity reference scent";
-        first.runDurationSeconds = 6f;
-        first.productRules = new[]
-        {
-            Rule("ethanoic_acid", "butan_1_ol", "Butyl ethanoate")
-        };
-        Validate(first);
-
-        ReactionSetupDefinition second = GetAsset("Room4Level2");
-        second.levelId = "room4_level2";
-        second.objective = "Set up the reaction for benzyl butanoate and collect its water.";
-        second.completionObjective = "Proceed to the Purification Lab.";
-        second.targetAcidId = "butanoic_acid";
-        second.targetAlcoholId = "benzyl_alcohol";
-        second.targetEsterName = "Benzyl butanoate";
-        second.carrierName = "Toluene (preconfigured carrier)";
-        second.scentNote = "peach/plum-like reference scent";
-        second.runDurationSeconds = 6f;
-        second.productRules = new[]
-        {
-            Rule("butanoic_acid", "benzyl_alcohol", "Benzyl butanoate"),
-            Rule("propanoic_acid", "benzyl_alcohol", "Benzyl propanoate"),
-            Rule("butanoic_acid", "phenethyl_alcohol", "Phenethyl butanoate"),
-            Rule("propanoic_acid", "phenethyl_alcohol", "Phenethyl propanoate")
-        };
-        Validate(second);
-
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
-        Debug.Log("Room 4 reaction setup assets authored and validated.");
+        if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets/EsterQuest/Data", "ReactionSetup");
+        Configure(GetAsset("Room4Level1"), false);
+        Configure(GetAsset("Room4Level2"), true);
+        AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
     }
-
+    private static void Configure(ReactionSetupDefinition asset, bool aspirin)
+    {
+        asset.levelId = aspirin ? "room4_level2" : "room4_level1";
+        asset.taskMode = aspirin ? ReactionSetupTaskMode.AspirinSynthesis : ReactionSetupTaskMode.GuidedEsterSynthesis;
+        asset.objective = aspirin
+            ? "Compare the materials with the aspirin target, complete the setup, and run the model."
+            : "Test the proposed ester setup against the ethyl benzoate target.";
+        asset.completionObjective = aspirin
+            ? "Collect the crude aspirin sample from the output shelf."
+            : "Proceed to the aspirin synthesis station.";
+        asset.targetStartingMaterialId = aspirin ? "salicylic_acid" : "benzoic_acid";
+        asset.targetSecondReactantId = aspirin ? "ethanoic_anhydride" : "ethanol";
+        asset.targetCatalystId = aspirin ? "phosphoric_acid" : "sulfuric_acid";
+        asset.acceptedCatalystIds = aspirin ? new[] { "phosphoric_acid", "sulfuric_acid" } : new[] { "sulfuric_acid" };
+        asset.startingMaterialOptions = aspirin ? new[] { "salicylic_acid", "benzoic_acid" } : new[] { "benzoic_acid" };
+        asset.secondReactantOptions = aspirin ? new[] { "ethanoic_anhydride", "ethanoic_acid" } : new[] { "ethanol", "methanol" };
+        asset.initialStartingMaterialId = "benzoic_acid";
+        asset.startingMaterialLocked = !aspirin;
+        asset.initialSecondReactantId = aspirin ? "" : "methanol";
+        asset.initialBathPlaced = !aspirin;
+        asset.initialVesselPrepared = !aspirin;
+        asset.runDurationSeconds = 6f;
+        if (!ReactionSetupEvaluator.Evaluate(asset, new ReactionSetupConfiguration {
+            startingMaterialId = asset.targetStartingMaterialId,
+            secondReactantId = asset.targetSecondReactantId,
+            catalystId = asset.targetCatalystId,
+            bathPlaced = true, vesselPrepared = true, heaterDocked = true }).canRun)
+            throw new InvalidOperationException("Room 4 route is invalid: " + asset.levelId);
+        EditorUtility.SetDirty(asset);
+    }
     private static ReactionSetupDefinition GetAsset(string name)
     {
         string path = Folder + "/" + name + ".asset";
-        ReactionSetupDefinition asset = AssetDatabase.LoadAssetAtPath<
-            ReactionSetupDefinition>(path);
+        var asset = AssetDatabase.LoadAssetAtPath<ReactionSetupDefinition>(path);
         if (asset != null) return asset;
         asset = ScriptableObject.CreateInstance<ReactionSetupDefinition>();
-        AssetDatabase.CreateAsset(asset, path);
-        return asset;
-    }
-
-    private static ReactionSetupProductRule Rule(
-        string acid, string alcohol, string product)
-    {
-        return new ReactionSetupProductRule
-        {
-            acidId = acid,
-            alcoholId = alcohol,
-            esterName = product
-        };
-    }
-
-    private static void Validate(ReactionSetupDefinition definition)
-    {
-        if (definition == null || string.IsNullOrWhiteSpace(definition.levelId) ||
-            definition.productRules == null || definition.productRules.Length == 0)
-            throw new InvalidOperationException("Room 4 definition is incomplete.");
-        EditorUtility.SetDirty(definition);
+        AssetDatabase.CreateAsset(asset, path); return asset;
     }
 }

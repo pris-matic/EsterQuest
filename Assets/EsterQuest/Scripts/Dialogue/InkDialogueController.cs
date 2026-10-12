@@ -367,7 +367,11 @@ public class InkDialogueController : MonoBehaviour
                 : string.Empty
         );
         SetInkVariable("objective_complete", objectiveComplete);
-        SetInkVariable("mistake_count", mistakeSnapshot.Count);
+        int hintCount = roomId == "room4" && LabmateMistakeTracker.Instance != null
+            ? LabmateMistakeTracker.Instance.GetMistakeCount(levelId,
+                mistakeSnapshot.MostRecentMistakeKey)
+            : mistakeSnapshot.Count;
+        SetInkVariable("mistake_count", hintCount);
         SetInkVariable(
             "last_mistake",
             mistakeSnapshot.MostRecentMistakeKey);

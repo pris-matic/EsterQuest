@@ -180,6 +180,7 @@ internal static class Stage2LabmateSceneSetup
 
         AstarPath astar = GetOrAddComponent<AstarPath>(labmate);
         astar.scanOnStartup = false;
+        astar.showNavGraphs = false;
         if (astar.data == null)
         {
             astar.data = new AstarData();
@@ -205,7 +206,7 @@ internal static class Stage2LabmateSceneSetup
 
             EditorUtility.SetDirty(astar);
         }
-        GetOrAddComponent<Seeker>(labmate);
+        GetOrAddComponent<Seeker>(labmate).drawGizmos = false;
         GetOrAddComponent<AIPath>(labmate);
         FellowLabmateAStarNavigator2D navigator =
             GetOrAddComponent<FellowLabmateAStarNavigator2D>(labmate);

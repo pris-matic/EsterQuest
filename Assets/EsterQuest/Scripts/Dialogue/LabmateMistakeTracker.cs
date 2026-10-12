@@ -22,6 +22,7 @@ public class LabmateMistakeTracker : MonoBehaviour
     {
         public int Count;
         public string MostRecentMistakeKey = string.Empty;
+        public readonly Dictionary<string, int> CountsByKey = new Dictionary<string, int>();
     }
 
     public static LabmateMistakeTracker Instance { get; private set; }
@@ -71,6 +72,8 @@ public class LabmateMistakeTracker : MonoBehaviour
 
         state.Count++;
         state.MostRecentMistakeKey = stableMistakeKey;
+        state.CountsByKey.TryGetValue(stableMistakeKey, out int repeatCount);
+        state.CountsByKey[stableMistakeKey] = repeatCount + 1;
 
         MistakeRecorded?.Invoke(
             stableLevelId,
@@ -89,6 +92,13 @@ public class LabmateMistakeTracker : MonoBehaviour
         }
 
         return CreateSnapshot(state);
+    }
+
+    public int GetMistakeCount(string levelId, string mistakeKey)
+    {
+        if (string.IsNullOrWhiteSpace(levelId) || string.IsNullOrWhiteSpace(mistakeKey) ||
+            !mistakesByLevel.TryGetValue(levelId.Trim(), out MistakeState state)) return 0;
+        return state.CountsByKey.TryGetValue(mistakeKey.Trim(), out int count) ? count : 0;
     }
 
     private static LabmateMistakeSnapshot CreateSnapshot(

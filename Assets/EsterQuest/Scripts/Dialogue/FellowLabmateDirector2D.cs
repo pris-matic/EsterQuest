@@ -19,6 +19,7 @@ public class FellowLabmateDirector2D : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private float patrolSpeed = 1.35f;
+    [SerializeField] private float stalledRecoveryDelay = 1.5f;
 
     private LevelProgressionManager boundProgression;
     private FellowLabmateRoute2D currentRoute;
@@ -28,6 +29,11 @@ public class FellowLabmateDirector2D : MonoBehaviour
     private int missingRouteCheckFrame;
     private bool scanDeferredForDialogue;
     private bool forceDeferredScan;
+    private Vector2 stallAnchor;
+    private Vector2 stallGoal;
+    private float stallReferenceDistance;
+    private float stallDuration;
+    private bool stallWatchStarted;
 
     public FellowLabmateMode CurrentMode { get; private set; } =
         FellowLabmateMode.Hold;
@@ -98,27 +104,24 @@ public class FellowLabmateDirector2D : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (CurrentMode != FellowLabmateMode.TravelToRoute ||
-            currentRoute == null ||
-            currentRoute.CompanionEntry == null ||
-            navigator == null ||
-            follower == null)
+        if (CurrentMode == FellowLabmateMode.TravelToRoute &&
+            currentRoute != null &&
+            currentRoute.CompanionEntry != null &&
+            navigator != null && follower != null)
         {
-            return;
+            if (follower.IsPausedForOwnDialogue)
+            {
+                navigator.SetMovementEnabled(false);
+            }
+            else
+            {
+                navigator.SetMovementEnabled(true);
+                navigator.SetDestination(currentRoute.CompanionEntry.position);
+                if (ReachedCompanionEntry(currentRoute, transform.position))
+                    ApplyMode(FellowLabmateMode.Roam);
+            }
         }
-
-        if (follower.IsPausedForOwnDialogue)
-        {
-            navigator.SetMovementEnabled(false);
-            return;
-        }
-        navigator.SetMovementEnabled(true);
-        navigator.SetDestination(currentRoute.CompanionEntry.position);
-
-        if (currentRoute.Contains(transform.position))
-        {
-            ApplyMode(FellowLabmateMode.Roam);
-        }
+        RecoverIfStalled();
     }
 
     private void OnDisable()
@@ -217,6 +220,8 @@ public class FellowLabmateDirector2D : MonoBehaviour
             currentRoute.gameObject.scene == selectedRoute.gameObject.scene &&
             currentRoute != selectedRoute;
 
+        if (currentRoute != selectedRoute)
+            ResetStallWatch();
         currentRoute = selectedRoute;
 
         if (navigator != null)
@@ -261,12 +266,17 @@ public class FellowLabmateDirector2D : MonoBehaviour
 
         bool objectiveComplete =
             boundProgression.IsLevelCleared(state.currentLevelId);
+        bool pendingRouteArrival = routeChangedWithinScene ||
+            CurrentMode == FellowLabmateMode.TravelToRoute;
         bool insideRoute = currentRoute.Contains(transform.position);
+        if (pendingRouteArrival &&
+            !ReachedCompanionEntry(currentRoute, transform.position))
+            insideRoute = false;
 
         ApplyMode(ResolveMode(
             objectiveComplete,
             insideRoute,
-            routeChangedWithinScene,
+            pendingRouteArrival,
             (currentRoute.RoomId != "room3" &&
              currentRoute.RoomId != "room4") ||
             (player != null &&
@@ -317,6 +327,15 @@ public class FellowLabmateDirector2D : MonoBehaviour
         }
 
         return FellowLabmateMode.Roam;
+    }
+
+    private static bool ReachedCompanionEntry(
+        FellowLabmateRoute2D route, Vector3 position)
+    {
+        return route != null && route.CompanionEntry != null &&
+            route.Contains(position) &&
+            Vector2.SqrMagnitude((Vector2)position -
+                (Vector2)route.CompanionEntry.position) <= 0.35f * 0.35f;
     }
 
     public static bool PlayerInObjectiveSpan(
@@ -413,6 +432,8 @@ public class FellowLabmateDirector2D : MonoBehaviour
     {
         bool movementModeChanged = CurrentMode != mode;
         CurrentMode = mode;
+        if (movementModeChanged)
+            ResetStallWatch();
 
         if (follower != null)
         {
@@ -453,6 +474,195 @@ public class FellowLabmateDirector2D : MonoBehaviour
             navigator.SetMovementEnabled(
                 usePathfinding &&
                 (follower == null || !follower.IsPausedForOwnDialogue));
+        }
+    }
+
+    private void ResetStallWatch()
+    {
+        stallAnchor = transform.position;
+        stallDuration = 0f;
+        stallWatchStarted = false;
+    }
+
+    private void RecoverIfStalled()
+    {
+        if (CurrentMode == FellowLabmateMode.Hold || currentRoute == null ||
+            currentRoute.gameObject.scene != SceneManager.GetActiveScene() ||
+            follower == null || follower.IsPausedForOwnDialogue ||
+            (InkDialogueController.Instance != null &&
+             InkDialogueController.Instance.IsDialogueActive) ||
+            (SceneFlowManager.Instance != null &&
+             SceneFlowManager.Instance.IsTransitioning))
+        {
+            ResetStallWatch();
+            return;
+        }
+
+        Vector2 position = transform.position;
+        Vector2 goal;
+        if (CurrentMode == FellowLabmateMode.Roam)
+        {
+            if (patrol == null || !patrol.enabled || !patrol.HasWaypoint)
+            {
+                ResetStallWatch();
+                return;
+            }
+            goal = patrol.CurrentWaypoint;
+        }
+        else if (CurrentMode == FellowLabmateMode.TravelToRoute)
+        {
+            if (currentRoute.CompanionEntry == null)
+            {
+                ResetStallWatch();
+                return;
+            }
+            goal = currentRoute.CompanionEntry.position;
+        }
+        else
+        {
+            if (player == null || follower.RecordedPositionCount == 0)
+            {
+                ResetStallWatch();
+                return;
+            }
+            goal = follower.SelectCurrentTrailTarget();
+        }
+
+        // A labmate already at its stop point is waiting intentionally.
+        if (CurrentMode != FellowLabmateMode.Roam &&
+            Vector2.Distance(position, goal) < 0.85f)
+        {
+            ResetStallWatch();
+            return;
+        }
+
+        // Patrol detours are intentional movement, and an actor in the
+        // immediate path must never trigger the wall-stall relocation.
+        if (CurrentMode == FellowLabmateMode.Roam && patrol != null &&
+            (patrol.IsAvoidingActor ||
+             patrol.IsCurrentMoveBlockedByActor))
+        {
+            ResetStallWatch();
+            return;
+        }
+
+        float distanceToGoal = Vector2.Distance(position, goal);
+        Vector2 npcTravel = position - stallAnchor;
+        Vector2 goalTravel = goal - stallGoal;
+        bool goalChangedAfterWaypoint =
+            CurrentMode == FellowLabmateMode.Roam &&
+            goalTravel.sqrMagnitude > 0.25f;
+        bool madeGoalProgress = stallWatchStarted &&
+            distanceToGoal < stallReferenceDistance - 0.7f;
+        bool trackedMovingPlayer = stallWatchStarted &&
+            CurrentMode == FellowLabmateMode.Follow &&
+            npcTravel.sqrMagnitude > 0.64f &&
+            goalTravel.sqrMagnitude > 0.64f &&
+            Vector2.Dot(npcTravel.normalized, goalTravel.normalized) > 0.7f &&
+            distanceToGoal <= stallReferenceDistance + 0.5f;
+        if (!stallWatchStarted || goalChangedAfterWaypoint ||
+            madeGoalProgress || trackedMovingPlayer)
+        {
+            stallAnchor = position;
+            stallGoal = goal;
+            stallReferenceDistance = distanceToGoal;
+            stallDuration = 0f;
+            stallWatchStarted = true;
+            return;
+        }
+
+        stallDuration += Time.fixedDeltaTime;
+        if (stallDuration < Mathf.Max(0.5f, stalledRecoveryDelay))
+            return;
+
+        TryRecoverNearGoal(position, goal);
+        ResetStallWatch();
+    }
+
+    private bool TryRecoverNearGoal(Vector2 position, Vector2 goal)
+    {
+        Collider2D solid = GetComponent<Collider2D>();
+        if (solid == null)
+            return false;
+
+        Bounds allowed = currentRoute.RoamingBounds != null
+            ? currentRoute.RoamingBounds.bounds
+            : new Bounds(position, Vector3.zero);
+        if (CurrentMode == FellowLabmateMode.Follow)
+        {
+            foreach (FellowLabmateNavigationArea2D area in
+                FindObjectsByType<FellowLabmateNavigationArea2D>(
+                    FindObjectsInactive.Include))
+            {
+                if (area != null &&
+                    area.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    allowed = area.Bounds;
+                    break;
+                }
+            }
+        }
+
+        Physics2D.SyncTransforms();
+        Vector2 heading = (goal - position).normalized;
+        Vector2 side = new Vector2(-heading.y, heading.x);
+        Vector2 best = position;
+        float bestScore = float.PositiveInfinity;
+        float originalDistance = Vector2.Distance(position, goal);
+        float[] steps = { 1.25f, 2.5f, 3.75f, 5f, 6.5f, 8f };
+        float[] lateral = { 0f, -1.25f, 1.25f, -2.5f, 2.5f };
+        foreach (float step in steps)
+        {
+            foreach (float shift in lateral)
+            {
+                Vector2 candidate = position + heading * step +
+                    side * shift;
+                ConsiderRecoveryCandidate(candidate, position, goal,
+                    originalDistance, allowed, solid, ref best,
+                    ref bestScore);
+            }
+        }
+        ConsiderRecoveryCandidate(goal, position, goal,
+            originalDistance, allowed, solid, ref best, ref bestScore);
+
+        if (float.IsPositiveInfinity(bestScore))
+            return false;
+
+        follower.TeleportTo(best);
+        if (CurrentMode == FellowLabmateMode.Roam && patrol != null)
+            patrol.ResetAfterRelocation();
+        else if (CurrentMode == FellowLabmateMode.Follow)
+            follower.ResetTraversalProgress();
+        return true;
+    }
+
+    private void ConsiderRecoveryCandidate(Vector2 candidate,
+        Vector2 position, Vector2 goal, float originalDistance,
+        Bounds allowed, Collider2D solid, ref Vector2 best,
+        ref float bestScore)
+    {
+        Vector2 halfSize = solid.bounds.extents;
+        if (candidate.x - halfSize.x < allowed.min.x ||
+            candidate.x + halfSize.x > allowed.max.x ||
+            candidate.y - halfSize.y < allowed.min.y ||
+            candidate.y + halfSize.y > allowed.max.y ||
+            Vector2.Distance(candidate, goal) > originalDistance - 0.9f)
+            return;
+
+        foreach (Collider2D overlap in Physics2D.OverlapBoxAll(candidate,
+            (Vector2)solid.bounds.size + Vector2.one * 0.06f, 0f))
+        {
+            if (overlap != null && !overlap.isTrigger &&
+                !overlap.transform.IsChildOf(transform))
+                return;
+        }
+
+        float score = Vector2.Distance(position, candidate) +
+            0.1f * Vector2.Distance(candidate, goal);
+        if (score < bestScore)
+        {
+            best = candidate;
+            bestScore = score;
         }
     }
 

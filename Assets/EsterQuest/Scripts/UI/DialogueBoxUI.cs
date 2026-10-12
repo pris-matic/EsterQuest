@@ -10,6 +10,7 @@ public class DialogueBoxUI : MonoBehaviour
     private const float PortraitWidth = 160f;
     private const float PortraitGap = 12f;
     private const float ArrowStep = 32f;
+    private const float WheelDeltaPerStep = 120f;
     private const float HeldArrowSpeed = 120f;
     private const float TextHorizontalInset = 8f;
 
@@ -71,54 +72,74 @@ public class DialogueBoxUI : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOpen || Time.frameCount == openedFrame)
+        {
+            return;
+        }
+
         Keyboard keyboard = Keyboard.current;
-        if (!IsOpen || keyboard == null || Time.frameCount == openedFrame)
+        if (keyboard != null)
         {
-            return;
-        }
-
-        if (keyboard.escapeKey.wasPressedThisFrame)
-        {
-            HideDialogue();
-            return;
-        }
-
-        if (IsInkControlled)
-        {
-            int selectedChoice = GetPressedChoiceIndex();
-            if (selectedChoice >= 0)
+            if (keyboard.escapeKey.wasPressedThisFrame)
             {
-                ChoiceSelected?.Invoke(selectedChoice);
+                HideDialogue();
+                return;
+            }
+
+            if (IsInkControlled)
+            {
+                int selectedChoice = GetPressedChoiceIndex();
+                if (selectedChoice >= 0)
+                {
+                    ChoiceSelected?.Invoke(selectedChoice);
+                }
+                else if (keyboard.eKey.wasPressedThisFrame)
+                {
+                    AdvanceRequested?.Invoke();
+                }
             }
             else if (keyboard.eKey.wasPressedThisFrame)
             {
-                AdvanceRequested?.Invoke();
+                HideDialogue();
+                return;
+            }
+
+            if (!IsOpen || Time.frameCount == openedFrame)
+            {
+                return;
+            }
+
+            if (keyboard.upArrowKey.wasPressedThisFrame)
+            {
+                SetScrollOffset(scrollOffset - ArrowStep);
+            }
+            else if (keyboard.upArrowKey.isPressed)
+            {
+                SetScrollOffset(
+                    scrollOffset - HeldArrowSpeed * Time.unscaledDeltaTime);
+            }
+
+            if (keyboard.downArrowKey.wasPressedThisFrame)
+            {
+                SetScrollOffset(scrollOffset + ArrowStep);
+            }
+            else if (keyboard.downArrowKey.isPressed)
+            {
+                SetScrollOffset(
+                    scrollOffset + HeldArrowSpeed * Time.unscaledDeltaTime);
             }
         }
-        else if (keyboard.eKey.wasPressedThisFrame)
-        {
-            HideDialogue();
-            return;
-        }
 
-        if (keyboard.upArrowKey.wasPressedThisFrame)
+        Mouse mouse = Mouse.current;
+        if (IsOpen && mouse != null)
         {
-            SetScrollOffset(scrollOffset - ArrowStep);
-        }
-        else if (keyboard.upArrowKey.isPressed)
-        {
-            SetScrollOffset(
-                scrollOffset - HeldArrowSpeed * Time.unscaledDeltaTime);
-        }
-
-        if (keyboard.downArrowKey.wasPressedThisFrame)
-        {
-            SetScrollOffset(scrollOffset + ArrowStep);
-        }
-        else if (keyboard.downArrowKey.isPressed)
-        {
-            SetScrollOffset(
-                scrollOffset + HeldArrowSpeed * Time.unscaledDeltaTime);
+            float wheelY = mouse.scroll.ReadValue().y;
+            if (wheelY != 0f)
+            {
+                float wheelSteps = Mathf.Sign(wheelY) *
+                    Mathf.Max(1f, Mathf.Abs(wheelY) / WheelDeltaPerStep);
+                SetScrollOffset(scrollOffset - wheelSteps * ArrowStep);
+            }
         }
     }
 
@@ -282,7 +303,7 @@ public class DialogueBoxUI : MonoBehaviour
         SetScrollOffset(0f);
 
         dialogueHint.text = maxScroll > 0f
-            ? $"Up/Down scroll | {currentActionHint}"
+            ? $"Up/Down or Wheel scroll | {currentActionHint}"
             : currentActionHint;
     }
 

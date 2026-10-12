@@ -17,13 +17,13 @@ public sealed class Room4EntranceObjectiveState : MonoBehaviour,
         "Explore the Reaction Setup Wing.";
     [TextArea(2, 4)]
     [SerializeField] private string firstStationObjective =
-        "Compare butyl ethanoate formation with and without water collection.";
+        "Test the proposed ester setup against the ethyl benzoate target.";
     [TextArea(2, 4)]
     [SerializeField] private string secondStationObjective =
-        "Set up the reaction for benzyl butanoate and collect its water.";
+        "Compare the materials with the aspirin target, complete the setup, and run the model.";
     [TextArea(2, 4)]
     [SerializeField] private string completedWingObjective =
-        "Proceed to the Purification Lab.";
+        "Take the collected crude sample to the Purification Lab.";
 
     public void Configure(
         MonoBehaviour firstStation, MonoBehaviour secondStation)
@@ -59,10 +59,19 @@ public sealed class Room4EntranceObjectiveState : MonoBehaviour,
         string effectiveLevelId = GetLevelIdOnEntry();
         if (effectiveLevelId == SecondLevelId)
         {
-            bool isComplete = LevelProgressionManager.Instance != null &&
-                LevelProgressionManager.Instance.IsLevelCleared(SecondLevelId);
+            LevelProgressionManager progress = LevelProgressionManager.Instance;
+            bool isComplete = progress != null && progress.IsLevelCleared(SecondLevelId);
+            string fallback = isComplete
+                ? progress.State.room4CrudeState == Room4CrudeState.Carried
+                    ? completedWingObjective
+                    : progress.State.room4CrudeState == Room4CrudeState.Delivered
+                        ? "Crude sample delivered to the Purification Lab."
+                        : "Proceed to the Purification Lab."
+                : progress != null && progress.State.room4CrudeState == Room4CrudeState.ReadyForPickup
+                    ? "Collect the crude aspirin sample from the output shelf."
+                    : secondStationObjective;
             return ObjectiveFrom(secondStationObjectiveSource,
-                isComplete ? completedWingObjective : secondStationObjective);
+                fallback);
         }
 
         if (effectiveLevelId == FirstLevelId)

@@ -13,24 +13,24 @@ MonoBehaviour:
   m_Name: Room4Level2
   m_EditorClassIdentifier: Assembly-CSharp::ReactionSetupDefinition
   levelId: room4_level2
-  objective: Set up the reaction for benzyl butanoate and collect its water.
-  completionObjective: Proceed to the Purification Lab.
-  targetAcidId: butanoic_acid
-  targetAlcoholId: benzyl_alcohol
-  targetEsterName: Benzyl butanoate
-  carrierName: Toluene (preconfigured carrier)
-  scentNote: peach/plum-like reference scent
+  taskMode: 0
+  objective: Compare the materials with the aspirin target, complete the setup, and run the model.
+  completionObjective: Collect the crude aspirin sample from the output shelf.
+  targetStartingMaterialId: salicylic_acid
+  targetSecondReactantId: ethanoic_anhydride
+  targetCatalystId: phosphoric_acid
+  acceptedCatalystIds:
+  - phosphoric_acid
+  - sulfuric_acid
+  startingMaterialOptions:
+  - salicylic_acid
+  - benzoic_acid
+  secondReactantOptions:
+  - ethanoic_anhydride
+  - ethanoic_acid
+  initialStartingMaterialId: benzoic_acid
+  startingMaterialLocked: 0
+  initialSecondReactantId: 
+  initialBathPlaced: 0
+  initialVesselPrepared: 0
   runDurationSeconds: 6
-  productRules:
-  - acidId: butanoic_acid
-    alcoholId: benzyl_alcohol
-    esterName: Benzyl butanoate
-  - acidId: propanoic_acid
-    alcoholId: benzyl_alcohol
-    esterName: Benzyl propanoate
-  - acidId: butanoic_acid
-    alcoholId: phenethyl_alcohol
-    esterName: Phenethyl butanoate
-  - acidId: propanoic_acid
-    alcoholId: phenethyl_alcohol
-    esterName: Phenethyl propanoate

@@ -15,9 +15,13 @@ public static class EsterificationChambersSceneSetup
         "Assets/EsterQuest/Scenes/Rooms/IntroductionHub.unity";
     private const string RootName = "Room3-Esterification_Chambers";
     private const float EntranceWidth = 6f;
-    private const float FirstChamberWidth = 18f;
-    private const float ChamberWidth = 24f;
-    private const float HalfHeight = 10f;
+    private const float FirstChamberWidth = 23f;
+    private const float ChamberWidth = 29f;
+    private const float NorthEdge = 5f;
+    private const float SouthEdge = -17.75f;
+    private const float PuzzleContentShiftY = -6f;
+    private const float FloorDepth = NorthEdge - SouthEdge;
+    private const float FloorCenterY = (NorthEdge + SouthEdge) / 2f;
     private const float TotalWidth = EntranceWidth + FirstChamberWidth +
         2f * ChamberWidth;
     private static readonly Vector2 GateSize = new Vector2(1f, 2f);
@@ -59,6 +63,7 @@ public static class EsterificationChambersSceneSetup
             BuildProgression(root, puzzles);
             BuildRoutes(root);
             BuildNavigation(root);
+            RoomCameraZoneSceneSetup.ConfigureScene(room);
             Physics2D.SyncTransforms();
             Validate(room);
             EditorSceneManager.MarkSceneDirty(room);
@@ -148,19 +153,24 @@ public static class EsterificationChambersSceneSetup
     private static void BuildEnvironment(Transform root)
     {
         Transform environment = Child(root, "Environment");
-        Box(environment, "Floor", new Vector2(TotalWidth / 2f, 0f),
-            new Vector2(TotalWidth, HalfHeight * 2f),
+        Box(environment, "Floor", new Vector2(TotalWidth / 2f, FloorCenterY),
+            new Vector2(TotalWidth, FloorDepth),
             new Color(0.95f, 0.96f, 0.94f), -20, false);
         Color wall = new Color(0.25f, 0.35f, 0.43f);
-        Box(environment, "Wall_West", new Vector2(0f, 0f),
-            new Vector2(1f, HalfHeight * 2f + 1f), wall, 2, true);
-        Box(environment, "Wall_East_North", new Vector2(TotalWidth, 5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_East_South", new Vector2(TotalWidth, -5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_North", new Vector2(TotalWidth / 2f, HalfHeight),
+        Box(environment, "Wall_West", new Vector2(0f, FloorCenterY),
+            new Vector2(1f, FloorDepth + 1f), wall, 2, true);
+        float upperWallCenter = (NorthEdge + 1f) / 2f;
+        float upperWallDepth = NorthEdge - 1f;
+        Box(environment, "Wall_East_North",
+            new Vector2(TotalWidth, upperWallCenter),
+            new Vector2(1f, upperWallDepth), wall, 2, true);
+        float lowerWallCenter = (SouthEdge - 1f) / 2f;
+        float lowerWallDepth = -1f - SouthEdge;
+        Box(environment, "Wall_East_South", new Vector2(TotalWidth, lowerWallCenter),
+            new Vector2(1f, lowerWallDepth), wall, 2, true);
+        Box(environment, "Wall_North", new Vector2(TotalWidth / 2f, NorthEdge),
             new Vector2(TotalWidth + 1f, 1f), wall, 2, true);
-        Box(environment, "Wall_South", new Vector2(TotalWidth / 2f, -HalfHeight),
+        Box(environment, "Wall_South", new Vector2(TotalWidth / 2f, SouthEdge),
             new Vector2(TotalWidth + 1f, 1f), wall, 2, true);
 
         foreach (float x in new[] {
@@ -168,10 +178,11 @@ public static class EsterificationChambersSceneSetup
             EntranceWidth + FirstChamberWidth + ChamberWidth })
         {
             Box(environment, $"Divider_{x}_North",
-                new Vector2(x, 5.5f), new Vector2(1f, 9f),
+                new Vector2(x, upperWallCenter),
+                new Vector2(1f, upperWallDepth),
                 wall, 2, true);
             Box(environment, $"Divider_{x}_South",
-                new Vector2(x, -5.5f), new Vector2(1f, 9f),
+                new Vector2(x, lowerWallCenter), new Vector2(1f, lowerWallDepth),
                 wall, 2, true);
         }
     }
@@ -234,14 +245,15 @@ public static class EsterificationChambersSceneSetup
     {
         float width = level == 1 ? FirstChamberWidth : ChamberWidth;
         float layoutLeft = left - (level == 1 ? 1f : 0f);
-        float layoutRise = level == 1 ? 1f : 0f;
+        float layoutRise = (level == 1 ? 1f : 0f) +
+            PuzzleContentShiftY;
         float center = layoutLeft + width / 2f;
         float workCenter = center + (level == 1 ? 1f : 0f);
         Transform chamber = Child(root, name);
         ConfigureChamber(chamber, definition,
             new Vector2(left + 1.5f, 0f), width);
         ScentHintBoard(chamber,
-            new Vector2(layoutLeft + width - 3f, 8.7f),
+            new Vector2(layoutLeft + width - 3f, NorthEdge),
             level == 1
                 ? "Expected scent: fruity, sometimes solvent-like."
                 : level == 2
@@ -318,7 +330,7 @@ public static class EsterificationChambersSceneSetup
         ActionStation(chamber, controller, ReactionStationAction.Reset,
             new Vector2(layoutLeft + 3f, -5f + layoutRise));
         if (level == 3)
-            BuildMentor(chamber, new Vector2(left + 6f, -2.5f));
+            BuildMentor(chamber, new Vector2(left + 3f, 2.6f));
 
         controller.Configure(definition, Array.Empty<ReactionSlot>(), zone,
             presenter, Array.Empty<ReactionComponentToken>(),
@@ -477,12 +489,12 @@ public static class EsterificationChambersSceneSetup
         Transform firstPath = Child(pathRoot, "ToTable1");
         paths[0] = new ChemistTravelRoute { waypoints =
             new[] {
-                Waypoint(firstPath, "LeaveEntrance", 4.5f, 6.5f),
-                Waypoint(firstPath, "EnterLevel1", 11f, 6.5f),
+                Waypoint(firstPath, "LeaveEntrance", 4.5f, 1.5f),
+                Waypoint(firstPath, "EnterLevel1", 11f, 1.5f),
                 Waypoint(firstPath, "CrossLevel1",
-                    positions[0].position.x - 3f, 6.5f),
+                    positions[0].position.x - 3f, 1.5f),
                 Waypoint(firstPath, "BesideTable",
-                    positions[0].position.x - 3f, 6.5f),
+                    positions[0].position.x - 3f, 1.5f),
                 positions[0]
             } };
         for (int destination = 1; destination < paths.Length; destination++)
@@ -493,13 +505,13 @@ public static class EsterificationChambersSceneSetup
             Transform path = Child(pathRoot, "ToTable" + (destination + 1));
             paths[destination] = new ChemistTravelRoute { waypoints =
                 new[] {
-                    Waypoint(path, "LeaveTable", divider - 1.125f, 3.5f),
+                    Waypoint(path, "LeaveTable", divider - 1.125f, 1.5f),
                     Waypoint(path, "Approach", divider - 1.125f, 0f),
                     Waypoint(path, "Door", divider, 0f),
                     Waypoint(path, "BeyondDoor", divider + 1.5f, 0f),
-                    Waypoint(path, "ClearInputs", divider + 1.5f, 5.5f),
-                    Waypoint(path, "TableApproach", targetX - 3f, 5.5f),
-                    Waypoint(path, "BesideTable", targetX - 3f, 5.5f),
+                    Waypoint(path, "ClearInputs", divider + 1.5f, 1.5f),
+                    Waypoint(path, "TableApproach", targetX - 3f, 1.5f),
+                    Waypoint(path, "BesideTable", targetX - 3f, 1.5f),
                     positions[destination]
                 } };
         }
@@ -530,12 +542,11 @@ public static class EsterificationChambersSceneSetup
         board.position = position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(board.gameObject);
         solid.isTrigger = false;
-        solid.size = new Vector2(2f, 1.2f);
+        solid.size = new Vector2(1.2f, 0.7f);
         Visual(board, "Box", solid.size,
             new Color(0.28f, 0.56f, 0.68f), 4);
-        Label(board, "Title", "SCENT NOTE",
-            position + new Vector2(0f, -1.4f), 1.1f,
-            new Vector2(4f, 1f));
+        Label(board, "Title", "S",
+            position, 0.65f, new Vector2(1.2f, 0.7f));
         InteractableObject interactable = GetOrAdd<InteractableObject>(
             board.gameObject);
         SetString(interactable, "promptText", "Press E to read scent note");
@@ -572,10 +583,10 @@ public static class EsterificationChambersSceneSetup
         string displayObjective)
     {
         Transform entry = Child(chamber, name);
-        entry.position = position;
+        entry.position = new Vector2(position.x, FloorCenterY);
         BoxCollider2D collider = GetOrAdd<BoxCollider2D>(entry.gameObject);
         collider.isTrigger = true;
-        collider.size = new Vector2(1f, HalfHeight * 2f);
+        collider.size = new Vector2(1f, FloorDepth);
         LevelEntryTrigger trigger =
             GetOrAdd<LevelEntryTrigger>(entry.gameObject);
         SetString(trigger, "roomId", "room3");
@@ -802,7 +813,7 @@ public static class EsterificationChambersSceneSetup
     private static void BuildRoutes(Transform root)
     {
         Transform routes = Child(root, "Stage3_FellowLabmate_Routes");
-        Route(routes, "room3_level0", 2f, -7.5f,
+        Route(routes, "room3_level0", 2f, -5.5f,
             EntranceWidth - 1.5f);
         for (int level = 1; level <= 3; level++)
         {
@@ -814,9 +825,9 @@ public static class EsterificationChambersSceneSetup
             float chamberWidth = level == 1 ? FirstChamberWidth :
                 ChamberWidth;
             Route(routes, $"room3_level{level}",
-                chamberLeft + 2f,
-                level == 1 ? -6.5f : -7.5f,
-                chamberLeft + chamberWidth - 2f);
+                chamberLeft + 2.5f,
+                -14.25f,
+                chamberLeft + chamberWidth - 2.5f);
         }
     }
 
@@ -847,12 +858,12 @@ public static class EsterificationChambersSceneSetup
     {
         Transform areaObject = Child(root,
             "Stage3_FellowLabmate_NavigationArea");
-        areaObject.position = new Vector3(TotalWidth / 2f, 0f, 0f);
+        areaObject.position = new Vector3(TotalWidth / 2f, FloorCenterY, 0f);
         BoxCollider2D bounds =
             GetOrAdd<BoxCollider2D>(areaObject.gameObject);
         bounds.isTrigger = true;
         bounds.size = new Vector2(TotalWidth - 2f,
-            HalfHeight * 2f - 2f);
+            FloorDepth - 2f);
         GetOrAdd<FellowLabmateNavigationArea2D>(
             areaObject.gameObject).Configure(
                 bounds, 0.5f, (1 << 0) | (1 << 3));

@@ -1,13 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-public enum ReactionSetupComparisonStage
-{
-    AwaitBaseline,
-    AwaitCollection,
-    AwaitComparison,
-    Complete
-}
+public enum ReactionSetupStage { AwaitSetup, Heating, Complete }
 
 public sealed class ReactionSetupController : MonoBehaviour, ILevelObjectiveState
 {
@@ -15,378 +10,188 @@ public sealed class ReactionSetupController : MonoBehaviour, ILevelObjectiveStat
     [SerializeField] private LevelProgressionManager progression;
     [SerializeField] private LabmateMistakeTracker mistakeTracker;
     [SerializeField] private JournalManager journalManager;
-
     private ReactionSetupConfiguration configuration;
-    private ReactionSetupRouteSnapshot acceptedRoute;
-    private ReactionSetupRunKind acceptedRunKind;
     private float heatingElapsedSeconds;
     private float acceptedDurationSeconds;
-    private float pairDurationSeconds;
-    private bool productNoteUnlocked;
-
+    private readonly Dictionary<string, int> mistakeCounts = new Dictionary<string, int>();
     public ReactionSetupDefinition Definition => definition;
     public ReactionSetupConfiguration Configuration => configuration;
     public ReactionSetupValidation LastValidation { get; private set; }
-    public ReactionSetupOutcome BaselineOutcome { get; private set; }
-    public ReactionSetupOutcome CollectionOutcome { get; private set; }
-    public ReactionSetupOutcome LatestOutcome => CollectionOutcome ?? BaselineOutcome;
-    public int FreshChargesRemaining { get; private set; }
-    public bool IsHeating { get; private set; }
-    public bool NeedsFreshChargeReset { get; private set; }
-    public ReactionSetupComparisonStage Stage { get; private set; }
+    public ReactionSetupOutcome LatestOutcome { get; private set; }
+    public ReactionSetupStage Stage { get; private set; }
+    public bool StartingMaterialLocked => definition != null && definition.startingMaterialLocked;
+    public bool ReactantsLocked => StartingMaterialLocked;
+    public bool AuditVerifiedThisSession => LatestOutcome != null && LatestOutcome.targetMatched &&
+        definition != null && definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis;
+    public bool IsHeating => Stage == ReactionSetupStage.Heating;
     public float HeatingElapsedSeconds => heatingElapsedSeconds;
-    public float HeatProgress01 => IsHeating && acceptedDurationSeconds > 0f
-        ? Mathf.Clamp01(heatingElapsedSeconds / acceptedDurationSeconds) : 0f;
-
+    public float HeatProgress01 => IsHeating && acceptedDurationSeconds > 0f ? Mathf.Clamp01(heatingElapsedSeconds / acceptedDurationSeconds) : 0f;
     public event Action<ReactionSetupOutcome> RunCompleted;
     public event Action<bool> HeatingChanged;
     public event Action StationCompleted;
-
-    private void Awake()
-    {
-        if (definition != null)
-            Initialize(definition);
-    }
-
-    private void Start()
-    {
-        RestoreCompletedProgress();
-    }
-
-    private void Update()
-    {
-        if (IsHeating)
-            TickHeat(Time.deltaTime);
-    }
-
-    public void BindServices(LevelProgressionManager progress,
-        LabmateMistakeTracker mistakes, JournalManager journal = null)
-    {
-        progression = progress;
-        mistakeTracker = mistakes;
-        journalManager = journal;
-        RestoreCompletedProgress();
-    }
-
+    public event Action AttemptReset;
+    public event Action ConfigurationChanged;
+    private void Awake() { if (definition != null) Configure(definition); }
+    private void Start() { RestoreCompletedProgress(); }
+    private void Update() { if (IsHeating) TickHeat(Time.deltaTime); }
+    public void BindServices(LevelProgressionManager progress, LabmateMistakeTracker mistakes, JournalManager journal = null)
+    { progression = progress; mistakeTracker = mistakes; journalManager = journal; RestoreCompletedProgress(); }
     public void Configure(ReactionSetupDefinition stationDefinition)
+    { StopHeat(); definition = stationDefinition; RestoreAuthoredSetup(); RestoreCompletedProgress(); ConfigurationChanged?.Invoke(); }
+    public bool SetStartingMaterial(string id)
     {
-        Initialize(stationDefinition);
+        if (!CanEdit() || StartingMaterialLocked || string.IsNullOrWhiteSpace(id)) return false;
+        configuration.startingMaterialId = id.Trim(); Changed(); return true;
     }
-
-    public bool SetAcid(string id)
+    public bool SetSecondReactant(string id)
     {
-        if (!CanReplaceReagents() || string.IsNullOrWhiteSpace(id))
-            return false;
-        configuration.acidId = id.Trim();
-        return true;
+        if (!CanEdit() || string.IsNullOrWhiteSpace(id)) return false;
+        configuration.secondReactantId = id.Trim(); Changed(); return true;
     }
-
-    public bool SetAlcohol(string id)
+    public bool SetAcetylDonor(string id) => SetSecondReactant(id);
+    public bool SetMarkedSite(ReactionSetupSite site) => false;
+    public bool SetCatalyst(string id)
     {
-        if (!CanReplaceReagents() || string.IsNullOrWhiteSpace(id))
-            return false;
-        configuration.alcoholId = id.Trim();
-        return true;
+        if (!CanEdit() || string.IsNullOrWhiteSpace(id)) return false;
+        configuration.catalystId = id.Trim(); Changed(); return true;
     }
-
-    public void SetHeaterMode(ReactionSetupHeaterMode mode)
+    public void SetVesselPrepared(bool prepared)
     {
-        if (Stage == ReactionSetupComparisonStage.Complete)
-            return;
-        if (IsHeating)
-        {
-            if (mode != ReactionSetupHeaterMode.Electric)
-                StopHeat();
-            return;
-        }
-        configuration.heaterMode = mode;
+        if (Stage == ReactionSetupStage.Complete) return;
+        if (prepared && !configuration.bathPlaced) return;
+        if (IsHeating) { if (!prepared) StopHeat(); else return; }
+        configuration.vesselPrepared = prepared; Changed();
     }
-
-    public void SetCondenserOpen(bool open)
+    public void SetBathPlaced(bool placed)
     {
-        if (!IsHeating && Stage != ReactionSetupComparisonStage.Complete)
-            configuration.condenserOpen = open;
+        if (Stage == ReactionSetupStage.Complete) return;
+        if (IsHeating) { if (!placed) StopHeat(); else return; }
+        configuration.bathPlaced = placed;
+        if (!placed) configuration.vesselPrepared = false;
+        Changed();
     }
-
-    public void SetRoute(ReactionSetupRouteSnapshot route)
+    public void SetHeaterDocked(bool docked)
     {
-        if (Stage != ReactionSetupComparisonStage.Complete)
-            configuration.route = route;
+        if (Stage == ReactionSetupStage.Complete) return;
+        if (IsHeating) { if (!docked) StopHeat(); else return; }
+        if (configuration.heaterDocked == docked) return;
+        configuration.heaterDocked = docked; Changed();
     }
-
     public ReactionSetupValidation TryRun()
     {
-        if (definition == null)
-            return StoreRejection("This station has no reaction definition.");
-        if (Stage == ReactionSetupComparisonStage.Complete)
-            return StoreRejection("This station's comparison is complete.");
-        if (IsHeating)
-            return StoreRejection("The current fresh charge is still heating.");
-        if (NeedsFreshChargeReset)
-            return StoreRejection("That charge was interrupted. Reset for two fresh charges.");
-        if (Stage == ReactionSetupComparisonStage.AwaitComparison)
-            return StoreRejection("Compare the two finished mixtures at the stand.");
-        if (FreshChargesRemaining <= 0)
-            return StoreRejection("Reset for two fresh charges before another run.");
-        if (Stage == ReactionSetupComparisonStage.AwaitCollection &&
-            !Mathf.Approximately(definition.runDurationSeconds, pairDurationSeconds))
-            return StoreRejection("The paired trials need the same model heating time. Reset first.");
-
-        ReactionSetupRunKind requested = Stage ==
-            ReactionSetupComparisonStage.AwaitBaseline
-            ? ReactionSetupRunKind.Baseline : ReactionSetupRunKind.CollectWater;
-        LastValidation = ReactionSetupEvaluator.Evaluate(
-            definition, configuration, requested);
-        if (!LastValidation.canRun)
-        {
-            RecordMistake(LastValidation.mistakeKey);
-            return LastValidation;
-        }
-
-        if (requested == ReactionSetupRunKind.Baseline)
-            pairDurationSeconds = definition.runDurationSeconds;
-        acceptedRoute = configuration.route;
-        acceptedRunKind = requested;
-        acceptedDurationSeconds = pairDurationSeconds;
-        heatingElapsedSeconds = 0f;
-        FreshChargesRemaining--;
-        IsHeating = true;
-        HeatingChanged?.Invoke(true);
-        return LastValidation;
+        RestoreCompletedProgress();
+        if (Stage == ReactionSetupStage.Complete) return Reject("This station is complete. Review the result in your journal.");
+        if (IsHeating) return Reject("The modeled run is already warming.");
+        LastValidation = ReactionSetupEvaluator.Evaluate(definition, configuration);
+        if (!LastValidation.canRun) { RecordMistake(LastValidation.mistakeKey); return LastValidation; }
+        LatestOutcome = null;
+        acceptedDurationSeconds = definition.runDurationSeconds;
+        heatingElapsedSeconds = 0f; Stage = ReactionSetupStage.Heating;
+        HeatingChanged?.Invoke(true); return LastValidation;
     }
-
     public void TickHeat(float deltaSeconds)
     {
-        if (!IsHeating || deltaSeconds <= 0f)
-            return;
-        heatingElapsedSeconds = Mathf.Min(acceptedDurationSeconds,
-            heatingElapsedSeconds + deltaSeconds);
-        if (heatingElapsedSeconds < acceptedDurationSeconds)
-            return;
-
-        IsHeating = false;
-        HeatingChanged?.Invoke(false);
-        ReactionSetupOutcome outcome = ReactionSetupEvaluator.Simulate(
-            definition, acceptedRoute, acceptedDurationSeconds);
-        acceptedRoute = null;
-        if (acceptedRunKind == ReactionSetupRunKind.Baseline)
+        if (!IsHeating || deltaSeconds <= 0f || float.IsNaN(deltaSeconds) || float.IsInfinity(deltaSeconds)) return;
+        heatingElapsedSeconds = Mathf.Min(acceptedDurationSeconds, heatingElapsedSeconds + deltaSeconds);
+        if (heatingElapsedSeconds < acceptedDurationSeconds) return;
+        LatestOutcome = ReactionSetupEvaluator.Simulate(definition, configuration);
+        Stage = LatestOutcome.targetMatched ? ReactionSetupStage.Complete : ReactionSetupStage.AwaitSetup;
+        HeatingChanged?.Invoke(false); RunCompleted?.Invoke(LatestOutcome);
+        if (!LatestOutcome.targetMatched)
         {
-            BaselineOutcome = outcome;
-            Stage = ReactionSetupComparisonStage.AwaitCollection;
+            RecordMistake(LatestOutcome.mistakeKey);
+            DialogueBoxUI.Instance?.ShowPlayerMonologue(LatestOutcome.feedbackMessage);
+            return;
+        }
+        var journal = journalManager != null ? journalManager : JournalManager.Instance;
+        var progress = progression != null ? progression : LevelProgressionManager.Instance;
+        if (definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis)
+        {
+            journal?.AddDiscovery("progress_room4_level1_audit");
+            progress?.CompleteLevel(definition.levelId);
+            journal?.SetObjective(definition.completionObjective);
+            DialogueBoxUI.Instance?.ShowPlayerMonologue("The corrected model formed ethyl benzoate and water. The alcohol choice controls which ester forms; acid catalysis and warming help the setup proceed.");
         }
         else
         {
-            CollectionOutcome = outcome;
-            Stage = ReactionSetupComparisonStage.AwaitComparison;
+            journal?.AddDiscovery("note_room4_aspirin_crude");
+            progress?.SetRoom4CrudeState(Room4CrudeState.ReadyForPickup);
+            journal?.SetObjective(definition.completionObjective);
+            DialogueBoxUI.Instance?.ShowPlayerMonologue("Crude aspirin and ethanoic acid formed. Collect the crude sample from the output shelf. The ring oxygen stays attached while its H is replaced by an acetyl group; the COOH group remains.");
         }
-
-        UnlockProductNoteOnce();
-        RunCompleted?.Invoke(outcome);
-        ShowTrialThought(outcome, acceptedRunKind);
+        StationCompleted?.Invoke();
     }
-
     public void StopHeat()
     {
-        if (!IsHeating)
-            return;
-        IsHeating = false;
-        acceptedRoute = null;
-        heatingElapsedSeconds = 0f;
-        NeedsFreshChargeReset = true;
+        if (!IsHeating) return;
+        Stage = ReactionSetupStage.AwaitSetup; heatingElapsedSeconds = 0f; acceptedDurationSeconds = 0f;
         HeatingChanged?.Invoke(false);
     }
-
-    public bool CompareResults()
-    {
-        if (Stage != ReactionSetupComparisonStage.AwaitComparison ||
-            IsHeating || NeedsFreshChargeReset ||
-            BaselineOutcome == null || CollectionOutcome == null ||
-            BaselineOutcome.esterLevel != ReactionSetupEsterAmount.Some ||
-            CollectionOutcome.esterLevel != ReactionSetupEsterAmount.More ||
-            !BaselineOutcome.reactantsRemain ||
-            !CollectionOutcome.reactantsRemain ||
-            !Mathf.Approximately(BaselineOutcome.durationSeconds,
-                CollectionOutcome.durationSeconds) ||
-            BaselineOutcome.productName != CollectionOutcome.productName)
-            return false;
-
-        Stage = ReactionSetupComparisonStage.Complete;
-        LevelProgressionManager progress = progression != null
-            ? progression : LevelProgressionManager.Instance;
-        progress?.CompleteLevel(definition.levelId);
-        JournalManager journal = journalManager != null
-            ? journalManager : JournalManager.Instance;
-        if (!string.IsNullOrWhiteSpace(definition.completionObjective))
-            journal?.SetObjective(definition.completionObjective);
-        DialogueBoxUI.Instance?.ShowPlayerMonologue(
-            "Both fresh charges used the same model heating time. Ordinary reflux " +
-            "returned water to the flask. In the second run, the connected trap " +
-            "held water outside while the upper organic liquid returned. The " +
-            "display shows more ester, but this is still a crude mixture with " +
-            "reactants remaining. It needs purification.");
-        StationCompleted?.Invoke();
-        return true;
-    }
-
-    public bool DryLatestSample()
-    {
-        if (IsHeating || LatestOutcome == null ||
-            LatestOutcome.sampleWaterReducedByDrying)
-            return false;
-
-        if (CollectionOutcome != null)
-            CollectionOutcome = CollectionOutcome.WithDriedSample();
-        else
-            BaselineOutcome = BaselineOutcome.WithDriedSample();
-        RecordMistake("after_run_drying");
-        DialogueBoxUI.Instance?.ShowPlayerMonologue(
-            "The finished sample holds less water now. Its recorded ester " +
-            "amount did not change; drying happened after the reaction.");
-        return true;
-    }
-
     public void ResetAttempt()
     {
-        if (Stage == ReactionSetupComparisonStage.Complete ||
-            IsClearedInProgression())
-            return;
-        if (IsHeating)
-            StopHeat();
-        Stage = ReactionSetupComparisonStage.AwaitBaseline;
-        FreshChargesRemaining = 2;
-        NeedsFreshChargeReset = false;
-        BaselineOutcome = null;
-        CollectionOutcome = null;
-        acceptedRoute = null;
-        pairDurationSeconds = 0f;
-        acceptedDurationSeconds = 0f;
-        heatingElapsedSeconds = 0f;
-        configuration.route = null;
-        LastValidation = null;
+        RestoreCompletedProgress(); if (Stage == ReactionSetupStage.Complete) return;
+        StopHeat(); RestoreAuthoredSetup(); Changed(); AttemptReset?.Invoke();
     }
-
     public string GetObjectiveOnEntry()
     {
-        if (definition == null)
-            return string.Empty;
-        return Stage == ReactionSetupComparisonStage.Complete ||
-            IsClearedInProgression()
-            ? definition.completionObjective : definition.objective;
-    }
-
-    private void Initialize(ReactionSetupDefinition stationDefinition)
-    {
-        if (IsHeating)
+        if (definition == null) return "";
+        if (definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis)
+            return Stage == ReactionSetupStage.Complete ? definition.completionObjective : definition.objective;
+        var progress = progression != null ? progression : LevelProgressionManager.Instance;
+        if (progress != null)
         {
-            IsHeating = false;
-            HeatingChanged?.Invoke(false);
+            if (progress.State.room4CrudeState == Room4CrudeState.ReadyForPickup) return definition.completionObjective;
+            if (progress.State.room4CrudeState == Room4CrudeState.Carried) return "Take the collected crude sample to the Purification Lab.";
+            if (progress.State.room4CrudeState == Room4CrudeState.Delivered) return "Crude sample delivered to the Purification Lab.";
+            if (progress.IsLevelCleared(definition.levelId)) return "Proceed to the Purification Lab.";
         }
-        definition = stationDefinition;
-        configuration = default;
-        configuration.condenserOpen = true;
-        acceptedRoute = null;
-        acceptedDurationSeconds = 0f;
-        pairDurationSeconds = 0f;
-        heatingElapsedSeconds = 0f;
-        BaselineOutcome = null;
-        CollectionOutcome = null;
-        LastValidation = null;
-        FreshChargesRemaining = 2;
-        NeedsFreshChargeReset = false;
-        productNoteUnlocked = false;
-        Stage = ReactionSetupComparisonStage.AwaitBaseline;
-        RestoreCompletedProgress();
+        return definition.objective;
     }
-
-    private bool CanReplaceReagents()
+    private void RestoreAuthoredSetup()
     {
-        return definition != null &&
-            Stage == ReactionSetupComparisonStage.AwaitBaseline &&
-            !IsHeating && !NeedsFreshChargeReset &&
-            FreshChargesRemaining == 2;
+        configuration = new ReactionSetupConfiguration {
+            startingMaterialId = definition != null ? definition.initialStartingMaterialId : "",
+            secondReactantId = definition != null ? definition.initialSecondReactantId : "",
+            catalystId = "", bathPlaced = definition != null && definition.initialBathPlaced,
+            vesselPrepared = definition != null && definition.initialVesselPrepared,
+            heaterDocked = false
+        };
+        Stage = ReactionSetupStage.AwaitSetup; LatestOutcome = null; LastValidation = null;
+        heatingElapsedSeconds = 0f; acceptedDurationSeconds = 0f;
     }
-
-    private ReactionSetupValidation StoreRejection(string message)
+    private void Changed() { LastValidation = null; LatestOutcome = null; ConfigurationChanged?.Invoke(); }
+    private bool CanEdit() => definition != null && Stage == ReactionSetupStage.AwaitSetup && !IsClearedInProgression();
+    private ReactionSetupValidation Reject(string message)
+    { LastValidation = new ReactionSetupValidation(false, "", message, ""); return LastValidation; }
+    private void RecordMistake(string key)
     {
-        LastValidation = new ReactionSetupValidation(false, string.Empty,
-            message, string.Empty);
-        return LastValidation;
+        if (definition == null || string.IsNullOrWhiteSpace(key)) return;
+        if (key == "empty_second_reactant") key = definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis ? "empty_alcohol" : "empty_acetyl_donor";
+        else if (key == "wrong_second_reactant") key = definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis ? "wrong_alcohol" : "wrong_acetyl_donor";
+        mistakeCounts.TryGetValue(key, out int count); mistakeCounts[key] = ++count;
+        var tracker = mistakeTracker != null ? mistakeTracker : LabmateMistakeTracker.Instance;
+        tracker?.RecordMistake(definition.levelId, definition.levelId + ":" + key);
+        var journal = journalManager != null ? journalManager : JournalManager.Instance;
+        journal?.AddHint("hint_room4_" + key);
     }
-
-    private void RecordMistake(string suffix)
-    {
-        if (definition == null || string.IsNullOrWhiteSpace(definition.levelId) ||
-            string.IsNullOrWhiteSpace(suffix))
-            return;
-
-        LabmateMistakeTracker tracker = mistakeTracker != null
-            ? mistakeTracker : LabmateMistakeTracker.Instance;
-        tracker?.RecordMistake(definition.levelId,
-            definition.levelId + ":" + suffix);
-
-        string entryId = "hint_room4_" + suffix;
-        JournalManager journal = journalManager != null
-            ? journalManager : JournalManager.Instance;
-        journal?.AddHint(entryId);
-    }
-
-    private void UnlockProductNoteOnce()
-    {
-        if (productNoteUnlocked || definition == null)
-            return;
-        string entryId = definition.levelId == "room4_level1"
-            ? "note_room4_butyl_ethanoate"
-            : definition.levelId == "room4_level2"
-                ? "note_room4_benzyl_butanoate" : string.Empty;
-        if (string.IsNullOrEmpty(entryId))
-            return;
-        JournalManager journal = journalManager != null
-            ? journalManager : JournalManager.Instance;
-        if (journal == null) return;
-        journal.AddDiscovery(entryId);
-        productNoteUnlocked = true;
-    }
-
-    private void ShowTrialThought(ReactionSetupOutcome outcome,
-        ReactionSetupRunKind kind)
-    {
-        if (DialogueBoxUI.Instance == null)
-            return;
-        string product = string.IsNullOrEmpty(outcome.productName)
-            ? "ester" : char.ToLowerInvariant(outcome.productName[0]) +
-                outcome.productName.Substring(1);
-        if (kind == ReactionSetupRunKind.Baseline)
-        {
-            string scent = string.IsNullOrWhiteSpace(definition.scentNote)
-                ? string.Empty
-                : " The reference note describes a " +
-                    definition.scentNote.Trim().TrimEnd('.') + ".";
-            DialogueBoxUI.Instance.ShowPlayerMonologue(
-                "The ordinary reflux run made some " + product +
-                ", and acid and alcohol still remain." + scent +
-                " The scent is a reference, not proof of what is in this mixture.");
-        }
-        else
-        {
-            DialogueBoxUI.Instance.ShowPlayerMonologue(
-                "The trap held water outside the flask during this run, " +
-                "while upper organic liquid returned. The display shows more " +
-                product +
-                ", with reactants still present. It needs purification.");
-        }
-    }
-
     private void RestoreCompletedProgress()
     {
-        if (definition != null && IsClearedInProgression())
-            Stage = ReactionSetupComparisonStage.Complete;
+        var progress = progression != null ? progression : LevelProgressionManager.Instance;
+        bool pendingSample = definition != null &&
+            definition.taskMode == ReactionSetupTaskMode.AspirinSynthesis && progress != null &&
+            progress.State.room4CrudeState != Room4CrudeState.NotProduced;
+        if (!IsClearedInProgression() && !pendingSample) return;
+        bool stageChanged = Stage != ReactionSetupStage.Complete;
+        StopHeat(); Stage = ReactionSetupStage.Complete;
+        if (LatestOutcome != null && !LatestOutcome.targetMatched) LatestOutcome = null;
+        configuration.bathPlaced = true;
+        configuration.vesselPrepared = true;
+        configuration.heaterDocked = true;
+        if (stageChanged) ConfigurationChanged?.Invoke();
     }
-
     private bool IsClearedInProgression()
     {
-        LevelProgressionManager progress = progression != null
-            ? progression : LevelProgressionManager.Instance;
-        return definition != null && progress != null &&
-            progress.IsLevelCleared(definition.levelId);
+        var progress = progression != null ? progression : LevelProgressionManager.Instance;
+        return definition != null && progress != null && progress.IsLevelCleared(definition.levelId);
     }
 }

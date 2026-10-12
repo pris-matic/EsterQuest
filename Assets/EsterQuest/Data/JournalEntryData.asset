@@ -337,110 +337,128 @@ MonoBehaviour:
     unlockType: 2
     unlockId: hint_room3_level3_compare_inputs
   - entryId: disc_room4_intro
-    title: Reaction Setup Wing
-    body: "Reflux condenses vapor and returns liquid to the flask, including produced water. Esterification is reversible, so water remaining during the run can limit how ester-rich the crude mixture becomes. Compare equal fresh charges with equal heating to see what changes when water stays outside the flask."
+    title: "Ethyl Benzoate Setup"
+    body: "The guided repair targets ethyl benzoate. Benzoic acid is fixed in the acid port; the alcohol choice is unverified. The outer water bath and inner reaction vessel are already in place. Compare the alcohol-derived group with the target, then check the separate catalyst and warming conditions."
     section: 3
     unlockType: 1
     unlockId: disc_room4_intro
   - entryId: hint_room4_level1_wall
-    title: 'Reaction Setup Board: Reflux and Collection'
-    body: "Reflux brings condensed liquid back to the flask. A water trap holds the lower water layer while the upper liquid can return. Compare equal starting mixtures and equal heating. Drying a finished sample happens after the reaction."
+    title: "Guided Ester Repair"
+    body: "The target is ethyl benzoate. Compare the alcohol-derived part of the target with the bottle structures. The bath and vessel are already arranged. Add an acid catalyst, warm the setup, then compare the product with the target."
     section: 4
     unlockType: 1
     unlockId: hint_room4_level1_wall
   - entryId: hint_room4_level2_wall
-    title: 'Reaction Setup Board: Reagents and Return'
-    body: "The acid supplies the -oate part of an ester name; the alcohol supplies its first part. Trace the whole path: condensate reaches the trap, water stays there, and the other liquid has a way back. Keep the heated apparatus open."
+    title: "Aspirin Setup"
+    body: "Compare the target's ring groups and the group supplied by the second reactant. Put the proposed mixture in a vessel and arrange controlled warming before testing it. Cooling has a different role after the reaction."
     section: 4
     unlockType: 1
     unlockId: hint_room4_level2_wall
-  - entryId: note_room4_butyl_ethanoate
-    title: Butyl Ethanoate Reference Note
-    body: "Ethanoic acid and butan-1-ol can form butyl ethanoate and water. A fruity reference scent is associated with this ester, but scent is not proof of identity, yield, purity, or safety. The trial leaves a crude mixture with some starting material."
+  - entryId: note_room4_aspirin_crude
+    title: "Crude Aspirin Mixture"
+    body: "The model forms crude aspirin (acetylsalicylic acid) and ethanoic acid. This is a crude reaction mixture, not a pure sample or a measured yield. Purification follows. This simplified teaching model is not a laboratory protocol."
     section: 2
     unlockType: 1
-    unlockId: note_room4_butyl_ethanoate
-  - entryId: note_room4_benzyl_butanoate
-    title: Benzyl Butanoate Reference Note
-    body: "Butanoic acid and benzyl alcohol can form benzyl butanoate and water. A peach/plum-like reference scent is associated with this ester, but scent is not proof of identity, yield, purity, or safety. The trial leaves a crude mixture with some starting material."
+    unlockId: note_room4_aspirin_crude
+  - entryId: note_room4_aspirin_reagents
+    title: "Aspirin Structure Change"
+    body: "Salicylic acid and ethanoic anhydride form crude aspirin and ethanoic acid in this model. Before: ring-OH and ring-COOH. After: ring-O-C(=O)CH3 and ring-COOH. The ring oxygen remains attached; its hydrogen is replaced by an acetyl group, forming an ester linkage. COOH remains. Room 3 and the first Room 4 bay paired a carboxylic acid with an alcohol and gave water; this aspirin route uses an acid anhydride and gives ethanoic acid."
     section: 2
-    unlockType: 1
-    unlockId: note_room4_benzyl_butanoate
-  - entryId: hint_room4_after_run_drying
-    title: 'Labmate Hint: Drying After a Run'
-    body: "That dries the sample after it forms. Would it change the reaction while it was running?"
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_after_run_drying
-  - entryId: hint_room4_open_flame
-    title: 'Labmate Hint: Open Flame'
-    body: "Let's use the controlled heater. Those vapors shouldn't meet a flame."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_open_flame
-  - entryId: hint_room4_propanoic_acid
-    title: 'Labmate Hint: Propanoic Acid'
-    body: "That acid chain looks a little short for butanoate."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_propanoic_acid
-  - entryId: hint_room4_phenethyl_alcohol
-    title: 'Labmate Hint: Phenethyl Alcohol'
-    body: "This one has an extra carbon between the ring and its OH. Compare the other label."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_phenethyl_alcohol
-  - entryId: hint_room4_closed_condenser
-    title: 'Labmate Hint: Closed Condenser'
-    body: "The top needs to stay open while we heat it."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_closed_condenser
-  - entryId: hint_room4_missing_water_collector
-    title: 'Labmate Hint: Water Returns'
-    body: "That still brings the water back to the flask. Could it stay outside while the reaction runs?"
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_missing_water_collector
-  - entryId: hint_room4_missing_organic_return
-    title: 'Labmate Hint: Organic Return'
-    body: "The trap is there, but the upper liquid has no way back yet."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_missing_organic_return
-  - entryId: hint_room4_unjoined_route
-    title: 'Labmate Hint: Unjoined Channel'
-    body: "Follow the line to the gap. Both ends of that piece need to meet the next ports."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_unjoined_route
-  - entryId: hint_room4_material_loss
-    title: 'Labmate Hint: Material Loss'
-    body: "We're losing the useful liquid too. We want to keep the water out and bring the rest back."
-    section: 4
-    unlockType: 2
-    unlockId: hint_room4_material_loss
-  - entryId: progress_room4_level1
-    title: Reaction Setup Comparison Complete
-    body: "Compared two equal fresh charges of ethanoic acid and butan-1-ol with equal heating. Ordinary reflux made butyl ethanoate while water returned. The connected trap and organic return held water outside during the second run and left relatively more ester in a crude mixture."
+    unlockType: 0
+    unlockId: room4_level2
+  - entryId: note_room4_aspirin_conditions
+    title: "Aspirin Model Conditions"
+    body: "Phosphoric acid is supplied as the acid catalyst; sulfuric acid also serves this modeled catalyst role. The catalyst is separate from the two main reactants. The inner reaction vessel holds the proposed mixture. The heater warms the outer water bath from below, and bath water stays outside the reaction vessel during this step. Both bays need a suitable setup."
+    section: 2
+    unlockType: 0
+    unlockId: room4_level2
+  - entryId: progress_room4_level1_audit
+    title: "Guided Ester Repair Complete"
+    body: "The model formed ethyl benzoate and water from benzoic acid and ethanol with sulfuric acid catalyst and controlled warming. Methanol could instead form methyl benzoate, a different target. The middle gate opens; compare new starting-material and donor roles for aspirin in the next bay."
     section: 1
-    unlockType: 0
-    unlockId: room4_level1
-  - entryId: note_room4_equilibrium
-    title: Water Collection and Reversible Esterification
-    body: "Carboxylic acid + alcohol <-> ester + water. With equal fresh reactant charges and heating time, collecting produced water during the run can favor a mixture with relatively more ester. The trap holds the water while useful organic condensate returns to the flask. Some reactants remain, and the product still needs purification. Drying afterward cannot change that completed reaction's ester amount."
-    section: 2
-    unlockType: 0
-    unlockId: room4_level1
+    unlockType: 1
+    unlockId: progress_room4_level1_audit
   - entryId: progress_room4_level2
-    title: Independent Reaction Setup Complete
-    body: "Selected butanoic acid and benzyl alcohol for benzyl butanoate, then compared ordinary reflux with a connected water-collection route. Keeping the heated condenser open and returning the upper liquid avoided the loss path. The second crude mixture showed relatively more ester, with reactants remaining."
+    title: "Crude Aspirin Produced"
+    body: "The modeled run formed crude aspirin and ethanoic acid. Collect the crude aspirin sample from the output shelf. The mixture needs the Purification Lab; production alone does not mean the vial was collected."
     section: 1
     unlockType: 0
     unlockId: room4_level2
-  - entryId: note_room4_safe_setup
-    title: Open Apparatus and Selective Return
-    body: "Butanoic acid supplies the butanoate part and benzyl alcohol supplies the benzyl part of benzyl butanoate. In this model the condenser top stays open during heating. The connected trap holds produced water while upper organic liquid returns; sending all condensate to waste loses useful material. Neither result is a pure ester, so purification follows."
-    section: 2
-    unlockType: 0
-    unlockId: room4_level2
+  - entryId: hint_room4_empty_starting_material
+    title: "Labmate Hint: Empty Starting Material"
+    body: "The starting-material port is empty. Compare the candidate structures with the target blueprint before selecting a molecule."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_empty_starting_material
+  - entryId: hint_room4_wrong_starting_material
+    title: "Labmate Hint: Starting Material"
+    body: "The starting structure lacks a group needed for the target change. Compare its ring groups with the target."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_wrong_starting_material
+  - entryId: hint_room4_empty_acetyl_donor
+    title: "Labmate Hint: Empty Acetyl Donor"
+    body: "The acetyl-donor port is empty. This second reactant role supplies the group that will attach. Compare the donor structures before choosing."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_empty_acetyl_donor
+  - entryId: hint_room4_wrong_acetyl_donor
+    title: "Labmate Hint: Acetyl Donor"
+    body: "This donor choice does not support the modeled aspirin route. Compare its structure with the donor role. This is a route-specific mismatch."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_wrong_acetyl_donor
+  - entryId: hint_room4_missing_catalyst
+    title: "Labmate Hint: Catalyst Missing"
+    body: "The catalyst role is empty. An acid catalyst helps the reaction without supplying either main reactant."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_missing_catalyst
+  - entryId: hint_room4_wrong_catalyst
+    title: "Labmate Hint: Catalyst Role"
+    body: "The catalyst role is occupied, but compare that material's purpose with the role this model needs."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_wrong_catalyst
+  - entryId: hint_room4_bath_unplaced
+    title: "Labmate Hint: Bath Missing"
+    body: "The outer warm-water bath is not on its support. Push it toward the marked footprint. Its water stays outside the reaction vessel."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_bath_unplaced
+  - entryId: hint_room4_vessel_unprepared
+    title: "Labmate Hint: Vessel Unprepared"
+    body: "The inner reaction vessel is not seated inside the bath. Push it toward the support once the outer bath is in place."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_vessel_unprepared
+  - entryId: hint_room4_heater_parked
+    title: "Labmate Hint: Heater Parked"
+    body: "The heater is parked. Move it along the rail to the stop under the bath so the outer water warms the inner reaction vessel."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_heater_parked
+  - entryId: hint_room4_empty_alcohol
+    title: "Labmate Hint: Empty Alcohol"
+    body: "The alcohol port is empty. Compare the candidates with the target's alcohol-derived group."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_empty_alcohol
+  - entryId: hint_room4_wrong_alcohol
+    title: "Labmate Hint: Alcohol Target Mismatch"
+    body: "This alcohol can react, but its alcohol-derived group would give a different ester from the target. Compare the candidate structures with the target group."
+    section: 4
+    unlockType: 2
+    unlockId: hint_room4_wrong_alcohol
+  - entryId: progress_room4_sample_collected
+    title: "Crude Aspirin Collected"
+    body: "Collected the crude aspirin vial from the output shelf. Carry the collected crude sample to the Purification Lab. The mixture is not yet pure."
+    section: 1
+    unlockType: 1
+    unlockId: progress_room4_sample_collected
+  - entryId: progress_room4_sample_delivered
+    title: "Crude Aspirin Delivered"
+    body: "The collected crude aspirin sample reached the Purification Lab. It still needs purification before it can be treated as a finished product."
+    section: 1
+    unlockType: 1
+    unlockId: progress_room4_sample_delivered

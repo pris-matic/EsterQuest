@@ -72,6 +72,13 @@ public class LevelProgressionManager : MonoBehaviour
         return State != null && State.IsCleared(levelId);
     }
 
+    public void SetRoom4CrudeState(Room4CrudeState state)
+    {
+        if (State.room4CrudeState == state) return;
+        State.room4CrudeState = state;
+        OnProgressionUpdated?.Invoke();
+    }
+
     public GameProgressionData GetGameProgressionData()
     {
         return gameProgressionData;

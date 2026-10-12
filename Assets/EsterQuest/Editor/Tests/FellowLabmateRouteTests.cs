@@ -13,7 +13,6 @@ public class FellowLabmateRouteTests
     private const BindingFlags PublicStatic =
         BindingFlags.Static | BindingFlags.Public;
 
-    private Scene originalActiveScene;
     private Scene activeRouteScene;
     private Scene otherScene;
     private string activeSceneAssetPath;
@@ -37,7 +36,6 @@ public class FellowLabmateRouteTests
             Is.Not.Null,
             "Stage 2 requires FellowLabmateDirector2D.");
 
-        originalActiveScene = SceneManager.GetActiveScene();
         activeRouteScene = EditorSceneManager.NewScene(
             NewSceneSetup.EmptyScene,
             NewSceneMode.Single);
@@ -57,19 +55,13 @@ public class FellowLabmateRouteTests
     [TearDown]
     public void CloseScenes()
     {
-        if (otherScene.IsValid() && otherScene.isLoaded)
+        if ((otherScene.IsValid() && otherScene.isLoaded) ||
+            (activeRouteScene.IsValid() && activeRouteScene.isLoaded))
         {
-            EditorSceneManager.CloseScene(otherScene, true);
-        }
-
-        if (activeRouteScene.IsValid() && activeRouteScene.isLoaded)
-        {
-            EditorSceneManager.CloseScene(activeRouteScene, true);
-        }
-
-        if (originalActiveScene.IsValid() && originalActiveScene.isLoaded)
-        {
-            SceneManager.SetActiveScene(originalActiveScene);
+            // Switch scenes as a unit. Closing the last loaded test scene
+            // individually leaves Unity with no scene and logs a warning.
+            EditorSceneManager.NewScene(
+                NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
         if (!string.IsNullOrWhiteSpace(activeSceneAssetPath))
@@ -237,6 +229,79 @@ public class FellowLabmateRouteTests
             Assert.That(follower.RecordedPositionCount, Is.EqualTo(1));
             Assert.That(follower.SelectCurrentTrailTarget(),
                 Is.EqualTo(Vector2.zero));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(labmate);
+            UnityEngine.Object.DestroyImmediate(player);
+            UnityEngine.Object.DestroyImmediate(progressionObject);
+        }
+    }
+
+    [Test]
+    public void WiderNextRouteDoesNotEndTravelBeforeCompanionEntry()
+    {
+        var progressionObject = new GameObject("Room 3 progression");
+        var player = new GameObject("Player");
+        var labmate = new GameObject("Fellow labmate");
+        try
+        {
+            SceneManager.MoveGameObjectToScene(progressionObject,
+                activeRouteScene);
+            LevelProgressionManager progression = progressionObject
+                .AddComponent<LevelProgressionManager>();
+            typeof(LevelProgressionManager).GetMethod("Awake",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(progression, null);
+            progression.SetCurrentLocation("room3", "room3_level1");
+
+            CreateValidRoute(activeRouteScene, "Previous chamber",
+                "room3", "room3_level1", new Vector2(0f, -10f));
+            FellowLabmateRoute2D nextRoute = (FellowLabmateRoute2D)
+                CreateValidRoute(activeRouteScene, "Next chamber",
+                    "room3", "room3_level2", new Vector2(4f, -10f));
+            SceneManager.MoveGameObjectToScene(player, activeRouteScene);
+            player.transform.position = new Vector2(4f, 0f);
+            SceneManager.MoveGameObjectToScene(labmate, activeRouteScene);
+            labmate.AddComponent<Rigidbody2D>().bodyType =
+                RigidbodyType2D.Kinematic;
+            NpcPatrol2D patrol = labmate.AddComponent<NpcPatrol2D>();
+            FellowLabmateFollower2D follower =
+                labmate.AddComponent<FellowLabmateFollower2D>();
+            FellowLabmateDirector2D director =
+                labmate.AddComponent<FellowLabmateDirector2D>();
+            director.Configure(player.transform, patrol, follower);
+            Physics2D.SyncTransforms();
+            typeof(FellowLabmateDirector2D).GetMethod("Start",
+                BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(director, null);
+
+            labmate.transform.position = new Vector2(2f, -10f);
+            Physics2D.SyncTransforms();
+            Assert.That(nextRoute.Contains(labmate.transform.position),
+                Is.True, "The widened next route covers the old approach.");
+            Assert.That(Vector2.Distance(labmate.transform.position,
+                nextRoute.CompanionEntry.position), Is.GreaterThan(1f));
+
+            progression.SetCurrentLocation("room3", "room3_level2");
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.TravelToRoute),
+                "The labmate should reach the next chamber's entry before " +
+                "switching to patrol inside its broad roaming bounds.");
+
+            director.RefreshForCurrentLocation(false);
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.TravelToRoute),
+                "Refreshing the same route must not cancel travel before " +
+                "the labmate reaches its entry.");
+
+            labmate.transform.position = nextRoute.CompanionEntry.position;
+            Physics2D.SyncTransforms();
+            director.RefreshForCurrentLocation(false);
+            Assert.That(director.CurrentMode,
+                Is.EqualTo(FellowLabmateMode.Roam),
+                "The labmate should start the new patrol once it reaches " +
+                "the current chamber's entry.");
         }
         finally
         {

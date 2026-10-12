@@ -4,78 +4,64 @@ using UnityEngine;
 public sealed class ReactionSetupReagentPort : InteractableObject
 {
     [SerializeField] private ReactionSetupController controller;
-    [SerializeField] private bool acidPort;
+    [SerializeField] private ReactionSetupReagentKind kind;
+    [SerializeField] private string initialOccupantId;
     [SerializeField] private string occupantId;
     [SerializeField] private TMP_Text occupantLabel;
-
+    [TextArea] [SerializeField] private string structureDescription;
     public string OccupantId => occupantId;
-    public bool IsAcidPort => acidPort;
-
-    private void Start()
+    public ReactionSetupReagentKind Kind => kind;
+    public bool IsLocked => controller != null && kind == ReactionSetupReagentKind.StartingMaterial && controller.StartingMaterialLocked;
+    private string RoleName => kind == ReactionSetupReagentKind.StartingMaterial ? "starting material" :
+        kind == ReactionSetupReagentKind.Catalyst ? "catalyst" :
+        controller != null && controller.Definition != null && controller.Definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis ? "alcohol" : "acetyl donor";
+    private string ShortRole => kind == ReactionSetupReagentKind.StartingMaterial ? "ACID" :
+        kind == ReactionSetupReagentKind.Catalyst ? "CATALYST" :
+        controller != null && controller.Definition != null && controller.Definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis ? "ALCOHOL" : "DONOR";
+    public string InspectionMessage => "The " + RoleName + " port contains " +
+        (string.IsNullOrEmpty(occupantId) ? "nothing" : occupantId.Replace('_', ' ') +
+            (IsLocked ? "" : " (unverified candidate)")) + "." +
+        (string.IsNullOrWhiteSpace(structureDescription) ? "" : " Structure: " + structureDescription + ".");
+    private void Start() { Subscribe(); Refresh(); }
+    private void OnDestroy() { Unsubscribe(); }
+    public void Configure(ReactionSetupController owner, ReactionSetupReagentKind role, string initialOccupant, TMP_Text label)
+    { Configure(owner, role, initialOccupant, label, ""); }
+    public void Configure(ReactionSetupController owner, ReactionSetupReagentKind role, string initialOccupant, TMP_Text label, string description)
     {
-        // Editor-time Configure runs before scene serialization; the model's
-        // transient configuration is rebuilt from these visible filled ports.
-        if (controller == null || string.IsNullOrWhiteSpace(occupantId)) return;
-        if (acidPort) controller.SetAcid(occupantId);
-        else controller.SetAlcohol(occupantId);
-        RefreshLabel();
+        Unsubscribe(); controller = owner; kind = role; initialOccupantId = initialOccupant ?? "";
+        occupantLabel = label; structureDescription = description ?? "";
+        promptText = "Press E to inspect " + RoleName;
+        Subscribe(); Refresh();
     }
-
-    public void Configure(ReactionSetupController owner, bool isAcid,
-        string initialOccupant, TMP_Text label)
+    private void Subscribe()
     {
-        controller = owner;
-        acidPort = isAcid;
-        occupantId = initialOccupant ?? string.Empty;
-        occupantLabel = label;
-        promptText = isAcid ? "Press E to place acid" :
-            "Press E to place alcohol";
-        RefreshLabel();
+        if (controller == null) return;
+        controller.ConfigurationChanged -= Refresh; controller.ConfigurationChanged += Refresh;
+        controller.AttemptReset -= Refresh; controller.AttemptReset += Refresh;
     }
-
+    private void Unsubscribe()
+    {
+        if (controller == null) return;
+        controller.ConfigurationChanged -= Refresh; controller.AttemptReset -= Refresh;
+    }
+    private void Refresh()
+    {
+        if (controller == null) occupantId = initialOccupantId;
+        else occupantId = kind == ReactionSetupReagentKind.StartingMaterial ? controller.Configuration.startingMaterialId :
+            kind == ReactionSetupReagentKind.Catalyst ? controller.Configuration.catalystId : controller.Configuration.secondReactantId;
+        if (occupantLabel != null) occupantLabel.text = ShortRole + "\n" +
+            (string.IsNullOrEmpty(occupantId) ? "EMPTY" : occupantId.Replace('_', ' '));
+    }
     public override void Interact(InteractionUI interactionUI)
     {
-        ReactionSetupReagent reagent = PuzzleSelectionManager.Instance?.SelectedObject
-            as ReactionSetupReagent;
-        if (reagent == null)
-        {
-            ReactionSetupReagent.Show(interactionUI,
-                string.IsNullOrEmpty(occupantId)
-                    ? "Select a reagent from the shelf first."
-                    : "This port currently contains " + occupantId +
-                      ". Select a reagent to replace it.");
-            return;
-        }
-
-        if (controller == null)
-        {
-            ReactionSetupReagent.Show(interactionUI, "The model is unavailable.");
-            return;
-        }
-
-        bool accepted = acidPort
-            ? controller.SetAcid(reagent.ReagentId)
-            : controller.SetAlcohol(reagent.ReagentId);
-        if (!accepted)
-        {
-            ReactionSetupReagent.Show(interactionUI,
-                "The pair is fixed for these two trials. Reset with fresh charges to change reagents.");
-            return;
-        }
-
-        occupantId = reagent.ReagentId;
-        PuzzleSelectionManager.Instance.ClearSelection();
-        RefreshLabel();
-        ReactionSetupReagent.Show(interactionUI,
-            "Placed " + reagent.DisplayName + " in the " +
-            (acidPort ? "acid" : "alcohol") + " port.");
-    }
-
-    private void RefreshLabel()
-    {
-        if (occupantLabel != null)
-            occupantLabel.text = string.IsNullOrEmpty(occupantId)
-                ? (acidPort ? "ACID — EMPTY" : "ALCOHOL — EMPTY")
-                : (acidPort ? "ACID: " : "ALCOHOL: ") + occupantId.Replace('_', ' ');
+        if (IsLocked) { ReactionSetupReagent.Show(interactionUI, InspectionMessage); return; }
+        var reagent = PuzzleSelectionManager.Instance?.SelectedObject as ReactionSetupReagent;
+        if (reagent == null) { ReactionSetupReagent.Show(interactionUI, InspectionMessage + " Select a bottle to replace it."); return; }
+        if (controller == null) { ReactionSetupReagent.Show(interactionUI, "The model is unavailable."); return; }
+        bool placed = kind == ReactionSetupReagentKind.StartingMaterial ? controller.SetStartingMaterial(reagent.ReagentId) :
+            kind == ReactionSetupReagentKind.Catalyst ? controller.SetCatalyst(reagent.ReagentId) : controller.SetSecondReactant(reagent.ReagentId);
+        if (!placed) { ReactionSetupReagent.Show(interactionUI, "Materials cannot change during warming or after completion."); return; }
+        PuzzleSelectionManager.Instance?.ClearSelection(); Refresh();
+        ReactionSetupReagent.Show(interactionUI, "Placed " + reagent.DisplayName + " in the " + RoleName + " position.");
     }
 }

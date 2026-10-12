@@ -18,6 +18,7 @@ public class PushableObject : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 pushInput;
+    public bool IsBeingPushed => pushInput != Vector2.zero;
 
     private enum AxisLock
     {

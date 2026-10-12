@@ -17,6 +17,19 @@ public class NpcPatrol2D : MonoBehaviour
     private Vector2 recoveryTarget;
     private Vector2 recoveryHeading;
     private int recoveryStage; // 0: patrol, 1: retreat, 2: sidestep, 3: pass
+    private bool avoidingActor;
+
+    public bool HasWaypoint => waypoints != null &&
+        waypoints.Length > 0 &&
+        targetWaypointIndex < waypoints.Length &&
+        waypoints[targetWaypointIndex] != null;
+    public Vector2 CurrentWaypoint => HasWaypoint
+        ? (Vector2)waypoints[targetWaypointIndex].position
+        : (Vector2)transform.position;
+    public bool IsAvoidingActor => recoveryStage != 0 && avoidingActor;
+    public bool IsCurrentMoveBlockedByActor => HasWaypoint && body != null &&
+        IsActorBlockingMove(recoveryStage != 0
+            ? recoveryTarget : CurrentWaypoint);
 
     private void Awake()
     {
@@ -38,8 +51,20 @@ public class NpcPatrol2D : MonoBehaviour
         targetWaypointIndex = 0;
         stalledTime = 0f;
         recoveryStage = 0;
+        avoidingActor = false;
         recoveryHeading = Vector2.zero;
         lastPosition = transform.position;
+    }
+
+    public void ResetAfterRelocation()
+    {
+        // Keep targetWaypointIndex: relocation solves the obstruction,
+        // not the player's current objective for this patrol leg.
+        stalledTime = 0f;
+        recoveryStage = 0;
+        avoidingActor = false;
+        recoveryHeading = Vector2.zero;
+        lastPosition = body != null ? body.position : (Vector2)transform.position;
     }
 
     private void FixedUpdate()
@@ -67,7 +92,9 @@ public class NpcPatrol2D : MonoBehaviour
             return;
         }
 
-        if (IsActorBlockingMove(targetWaypoint.position))
+        if (recoveryStage == 0 &&
+            IsActorBlockingMove(targetWaypoint.position) &&
+            !TryStartRecovery(targetWaypoint.position, true))
         {
             stalledTime = 0f;
             lastPosition = body.position;
@@ -89,10 +116,13 @@ public class NpcPatrol2D : MonoBehaviour
                 !TryStartRecovery(targetWaypoint.position))
             {
                 // A fixed room obstacle can make this waypoint unreachable.
-                // Continue the patrol toward the other point.
+                // The labmate director will choose a collision-free recovery
+                // spot. Keep its destination so it cannot loop between this
+                // wall and the previous waypoint forever.
                 recoveryStage = 0;
-                targetWaypointIndex =
-                    (targetWaypointIndex + 1) % waypoints.Length;
+                if (GetComponent<FellowLabmateDirector2D>() == null)
+                    targetWaypointIndex =
+                        (targetWaypointIndex + 1) % waypoints.Length;
             }
             stalledTime = 0f;
         }
@@ -164,7 +194,8 @@ public class NpcPatrol2D : MonoBehaviour
     private void ResumeAtOtherWaypoint()
     {
         recoveryStage = 0;
-        targetWaypointIndex = (targetWaypointIndex + 1) % waypoints.Length;
+        if (GetComponent<FellowLabmateDirector2D>() == null)
+            targetWaypointIndex = (targetWaypointIndex + 1) % waypoints.Length;
     }
 
     private bool IsActorBlockingMove(Vector2 target)
@@ -203,7 +234,8 @@ public class NpcPatrol2D : MonoBehaviour
              nearest.GetComponentInParent<FellowLabmateFollower2D>() != null);
     }
 
-    private bool TryStartRecovery(Vector2 waypoint)
+    private bool TryStartRecovery(Vector2 waypoint,
+        bool actorObstacle = false)
     {
         if (collisionSafeMover == null || routeBounds == null)
         {
@@ -231,6 +263,7 @@ public class NpcPatrol2D : MonoBehaviour
         recoveryTarget = retreat;
         recoveryHeading = toward.normalized;
         recoveryStage = 1;
+        avoidingActor = actorObstacle;
         return true;
     }
 

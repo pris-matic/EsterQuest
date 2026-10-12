@@ -18,8 +18,11 @@ public static class ReactionSetupWingSceneSetup
         "Assets/EsterQuest/Scenes/Rooms/IntroductionHub.unity";
     private const float West = -10f;
     private const float Divider = 18f;
-    private const float East = 42f;
-    private const float HalfHeight = 10f;
+    private const float East = 46f;
+    private const float North = 12f;
+    private const float South = -15f;
+    private const float FloorCenterY = (North + South) / 2f;
+    private const float FloorDepth = North - South;
     private static Sprite square;
     private static Material material;
 
@@ -32,11 +35,10 @@ public static class ReactionSetupWingSceneSetup
         try
         {
             Scene wing = Open(WingPath, opened);
-            Scene landing = Open(LandingPath, opened);
             Scene hub = Open(HubPath, opened);
-            if (wing.isDirty || landing.isDirty)
+            if (wing.isDirty)
                 throw new InvalidOperationException(
-                    "Save the Room 4 and Purification scenes before rebuilding them.");
+                    "Save Room 4 before rebuilding it.");
 
             GameObject squareSource = Find(hub, "SampleCrate_Alcohol");
             SpriteRenderer reference = squareSource != null
@@ -50,15 +52,13 @@ public static class ReactionSetupWingSceneSetup
             ReactionSetupDefinition level1 = Load("Room4Level1");
             ReactionSetupDefinition level2 = Load("Room4Level2");
             BuildWing(wing, level1, level2);
-            BuildLanding(landing);
+            RoomCameraZoneSceneSetup.ConfigureScene(wing);
             Physics2D.SyncTransforms();
-            Validate(wing, landing);
+            Validate(wing);
             EditorSceneManager.MarkSceneDirty(wing);
             EditorSceneManager.SaveScene(wing);
-            EditorSceneManager.MarkSceneDirty(landing);
-            EditorSceneManager.SaveScene(landing);
-            Debug.Log("Room 4 setup complete: two routed stations, NPCs, " +
-                "progression, companion routes, and Purification landing.");
+            Debug.Log("Room 4 setup complete: ethyl benzoate and aspirin synthesis, NPCs, " +
+                "progression, and companion routes.");
         }
         finally
         {
@@ -113,11 +113,14 @@ public static class ReactionSetupWingSceneSetup
         ReactionSetupController firstController = BuildBay(root,
             "Room4_Level1", first, -4f, 22f, true);
         ReactionSetupController secondController = BuildBay(root,
-            "Room4_Level2", second, Divider, 24f, false);
+            "Room4_Level2", second, Divider, 28f, false);
 
         Room4EntranceObjectiveState arrival =
             GetOrAdd<Room4EntranceObjectiveState>(entrance.gameObject);
         arrival.Configure(firstController, secondController);
+        SetString(arrival, "firstStationObjective", first.objective);
+        SetString(arrival, "secondStationObjective", second.objective);
+        SetString(arrival, "completedWingObjective", second.completionObjective);
         LevelManager entryManager = GetOrAdd<LevelManager>(entrance.gameObject);
         ConfigureManager(entryManager, "room4", "room4_level0",
             "Explore the Reaction Setup Wing.", true, spawn, arrival);
@@ -139,7 +142,8 @@ public static class ReactionSetupWingSceneSetup
         SetString(transition, "targetSceneName", "PurificationLab");
         SetString(transition, "requiredLevelId", "room4_level2");
         Label(exit, "ExitLabel", "TO PURIFICATION LAB",
-            new Vector2(East - 3f, 3f), 1.2f, new Vector2(7f, 1f));
+            new Vector2(East - 4f, -7.5f), 1.2f,
+            new Vector2(7f, 1f));
 
         BuildNpc(entrance, "SeniorChemistC", "Senior Chemist C",
             "senior_chemist_c_room4_arrival", "room4_level0",
@@ -154,26 +158,26 @@ public static class ReactionSetupWingSceneSetup
     private static void BuildWingEnvironment(Transform root)
     {
         Transform environment = Child(root, "Environment");
-        Box(environment, "Floor", new Vector2((West + East) / 2f, 0f),
-            new Vector2(East - West, HalfHeight * 2f),
+        Box(environment, "Floor", new Vector2((West + East) / 2f, FloorCenterY),
+            new Vector2(East - West, FloorDepth),
             new Color(0.95f, 0.96f, 0.94f), -20, false);
         Color wall = new Color(0.25f, 0.35f, 0.43f);
-        Box(environment, "Wall_West_North", new Vector2(West, 5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_West_South", new Vector2(West, -5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_East_North", new Vector2(East, 5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_East_South", new Vector2(East, -5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Wall_North", new Vector2(16f, HalfHeight),
+        Box(environment, "Wall_West_North", new Vector2(West, 6.5f),
+            new Vector2(1f, 11f), wall, 2, true);
+        Box(environment, "Wall_West_South", new Vector2(West, (South - 1f) / 2f),
+            new Vector2(1f, -1f - South), wall, 2, true);
+        Box(environment, "Wall_East_North", new Vector2(East, 6.5f),
+            new Vector2(1f, 11f), wall, 2, true);
+        Box(environment, "Wall_East_South", new Vector2(East, (South - 1f) / 2f),
+            new Vector2(1f, -1f - South), wall, 2, true);
+        Box(environment, "Wall_North", new Vector2((West + East) / 2f, North),
             new Vector2(East - West + 1f, 1f), wall, 2, true);
-        Box(environment, "Wall_South", new Vector2(16f, -HalfHeight),
+        Box(environment, "Wall_South", new Vector2((West + East) / 2f, South),
             new Vector2(East - West + 1f, 1f), wall, 2, true);
-        Box(environment, "Divider_North", new Vector2(Divider, 5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
-        Box(environment, "Divider_South", new Vector2(Divider, -5.5f),
-            new Vector2(1f, 9f), wall, 2, true);
+        Box(environment, "Divider_North", new Vector2(Divider, 6.5f),
+            new Vector2(1f, 11f), wall, 2, true);
+        Box(environment, "Divider_South", new Vector2(Divider, (South - 1f) / 2f),
+            new Vector2(1f, -1f - South), wall, 2, true);
     }
 
     private static ReactionSetupController BuildBay(Transform root,
@@ -186,13 +190,6 @@ public static class ReactionSetupWingSceneSetup
         ReactionSetupController controller =
             GetOrAdd<ReactionSetupController>(model.gameObject);
         controller.Configure(definition);
-        controller.SetCondenserOpen(true);
-        controller.SetHeaterMode(ReactionSetupHeaterMode.Off);
-        if (guided)
-        {
-            controller.SetAcid("ethanoic_acid");
-            controller.SetAlcohol("butan_1_ol");
-        }
 
         LevelManager manager = GetOrAdd<LevelManager>(bay.gameObject);
         ConfigureManager(manager, "room4", definition.levelId,
@@ -209,7 +206,9 @@ public static class ReactionSetupWingSceneSetup
         WallHint(bay, center + 6f, guided,
             guided ? "hint_room4_level1_wall" : "hint_room4_level2_wall");
         BuildRig(bay, controller, center, guided);
+        if (!guided) BuildPushApparatus(bay, controller, center);
         BuildReagents(bay, controller, center, guided);
+        if (!guided) BuildCrudeShelf(bay, center);
         return controller;
     }
 
@@ -217,311 +216,296 @@ public static class ReactionSetupWingSceneSetup
         ReactionSetupController controller, float center, bool guided)
     {
         Transform rig = Child(bay, "ReactionRig");
-        Box(rig, "Condenser", new Vector2(center - 5f, 5f),
-            new Vector2(1.5f, 1.7f), new Color(0.33f, 0.62f, 0.75f), 4, true);
-        Label(rig, "CondenserLabel", "OPEN CONDENSER",
-            new Vector2(center - 5f, 6.35f), 0.9f, new Vector2(5f, 1f));
-        Box(rig, "ReactionFlask", new Vector2(center - 1.6f, 5.1f),
-            new Vector2(1.6f, 1.5f), new Color(0.68f, 0.74f, 0.79f), 4, true);
-        Label(rig, "FlaskLabel",
-            "REACTION FLASK\nACID + ALCOHOL -> ESTER + WATER\n" +
-            "ESTER + WATER -> ACID + ALCOHOL",
-            new Vector2(center - 1.6f, 7f), 0.62f,
-            new Vector2(9f, 2f));
-        Box(rig, "WaterTrap", new Vector2(center + 0.5f, 5.1f),
-            new Vector2(1.5f, 1.5f), new Color(0.29f, 0.7f, 0.84f), 4, true);
-        Label(rig, "TrapLabel", "WATER TRAP\nLOWER: WATER / UPPER: RETURN",
-            new Vector2(center + 1.2f, 7f), 0.8f,
-            new Vector2(8f, 1.4f));
-        Label(rig, "CarrierLabel", guided
-                ? "CYCLOHEXANE CARRIER + CATALYST PREPARED"
-                : "TOLUENE CARRIER + CATALYST PREPARED",
-            new Vector2(center - 0.5f, 8.5f), 0.8f,
-            new Vector2(10f, 0.8f));
+        Vector2 dock = new Vector2(center + 1f, 2f);
+        Vector2 parked = new Vector2(center - 3f, 2f);
+        Vector2 supportPosition = new Vector2(dock.x, 4.7f);
+        Box(rig, "ApparatusSupport", supportPosition, new Vector2(2.8f, 1.85f),
+            new Color(0.42f, 0.49f, 0.53f), 3, true);
+        Transform support = rig.Find("ApparatusSupport");
+        // A solid support would stop the loose bath before it reaches this footprint.
+        support.GetComponent<BoxCollider2D>().isTrigger = true;
+        Transform installedBath = Child(support, "InstalledBath");
+        installedBath.position = supportPosition;
+        Visual(installedBath, "OuterRim", new Vector2(2.5f, 1.5f),
+            new Color(0.28f, 0.43f, 0.55f), 4);
+        Visual(installedBath, "BathWater", new Vector2(2.1f, 1.1f),
+            new Color(0.58f, 0.8f, 0.91f), 5);
+        Transform emptyBath = Child(support, "EmptyBathOutline");
+        emptyBath.position = supportPosition;
+        Visual(emptyBath, "Outline", new Vector2(2.4f, 1.4f),
+            new Color(0.68f, 0.74f, 0.76f), 4);
+        Transform installedVessel = Child(support, "InstalledVessel");
+        installedVessel.position = supportPosition;
+        Visual(installedVessel, "GlassBody", new Vector2(1.08f, 0.95f),
+            new Color(0.91f, 0.9f, 0.73f), 6);
+        Visual(installedVessel, "GlassLip", new Vector2(1.32f, 0.15f),
+            new Color(0.27f, 0.51f, 0.62f), 7)
+            .transform.localPosition = new Vector3(0, 0.5f);
+        Transform emptyVessel = Child(support, "EmptyVesselOutline");
+        emptyVessel.position = supportPosition;
+        Visual(emptyVessel, "Outline", new Vector2(1.1f, 0.9f),
+            new Color(0.79f, 0.84f, 0.85f), 6);
 
-        Transform networkObject = Child(rig, "PhysicalFlowNetwork");
-        ReactionSetupFlowNetwork2D network =
-            GetOrAdd<ReactionSetupFlowNetwork2D>(networkObject.gameObject);
-        Transform anchors = Child(networkObject, "FixedPorts");
-        var fixedPorts = new[]
-        {
-            Port(anchors, "condenser_out", "condenser",
-                ReactionSetupPortRole.CondenserSource,
-                new Vector2(center - 5f, 2f), true, Vector2.right),
-            Port(anchors, "direct_return", "flask_direct",
-                ReactionSetupPortRole.FlaskReturn,
-                new Vector2(center - 1.6f, 2f), false, Vector2.left),
-            Port(anchors, "trap_in", "trap",
-                ReactionSetupPortRole.TrapInlet,
-                new Vector2(center + 0.4f, 2f), false, Vector2.left),
-            Port(anchors, "trap_water", "trap",
-                ReactionSetupPortRole.TrapWaterStore,
-                new Vector2(center + 0.4f, 0.6f), true, Vector2.down),
-            Port(anchors, "trap_organic", "trap",
-                ReactionSetupPortRole.TrapOrganicOverflow,
-                new Vector2(center + 0.6f, 0f), true, Vector2.right),
-            Port(anchors, "organic_return", "flask_organic",
-                ReactionSetupPortRole.FlaskReturn,
-                new Vector2(center + 4.4f, 0f), false, Vector2.left),
-            Port(anchors, "waste_terminal", "waste",
-                ReactionSetupPortRole.Waste,
-                new Vector2(center + 5.4f, 0f), false, Vector2.left)
-        };
-        Label(rig, "DirectReturnLabel", "DIRECT RETURN",
-            new Vector2(center - 1.6f, 3f), 0.8f, new Vector2(4f, 0.7f));
-        Label(rig, "TrapFeedLabel", "TRAP FEED",
-            new Vector2(center + 0.4f, 3f), 0.8f, new Vector2(3f, 0.7f));
-        Label(rig, "OrganicReturnLabel", "ORGANIC RETURN",
-            new Vector2(center + 4.4f, -1f), 0.8f,
-            new Vector2(4f, 0.7f));
-        Label(rig, "WasteLabel", "WASTE / LOSS",
-            new Vector2(center + 5.4f, 1f), 0.8f,
-            new Vector2(3f, 0.7f));
+        Transform bathSocket = Child(rig, "BathSocket");
+        bathSocket.position = supportPosition + Vector2.left * 2.65f;
+        BoxCollider2D bathArea = GetOrAdd<BoxCollider2D>(bathSocket.gameObject);
+        bathArea.isTrigger = true; bathArea.size = new Vector2(1.15f, 1.15f);
+        Visual(bathSocket, "SocketMarker", new Vector2(0.7f, 0.7f),
+            new Color(0.39f, 0.7f, 0.83f), 4);
+        GetOrAdd<ReactionSetupBath2D>(bathSocket.gameObject)
+            .Configure(controller, installedBath.gameObject, emptyBath.gameObject);
+        Label(rig, "BathSocketLabel", "BATH", bathSocket.position + Vector3.up * 1.12f,
+            0.76f, new Vector2(2.4f, 0.6f), 1f);
 
-        ReactionSetupFlowBridge2D condensate = Bridge(rig, controller,
-            "CondensateBridge", new Vector2(center + (guided ? -2f : -3f), 2f),
-            new Vector2(center - 1.5f, 2f), new Vector2(3.8f, 1.2f));
-        ReactionSetupFlowBridge2D organic = Bridge(rig, controller,
-            "OrganicReturnBridge", new Vector2(center + 2f, 0f),
-            new Vector2(center + 3.5f, 0f), new Vector2(4.2f, 1.2f));
-        Transform resultObject = Child(rig, "RouteAndResults");
-        ReactionSetupResultPresenter presenter =
-            GetOrAdd<ReactionSetupResultPresenter>(resultObject.gameObject);
-        TextMeshPro route = Label(resultObject, "RouteStatus", "COLD PREVIEW OFF",
-            new Vector2(center, -2.1f), 1.0f, new Vector2(15f, 0.8f));
-        TextMeshPro water = Label(resultObject, "TrapStatus",
-            "TRAP: NO WATER COLLECTED", new Vector2(center + 4f, 4f),
-            0.75f, new Vector2(6f, 0.8f));
-        TextMeshPro baseline = Label(resultObject, "BaselineVessel",
-            "BASELINE\nAwaiting trial", new Vector2(center - 4.2f, -3.65f),
-            0.85f, new Vector2(7f, 1.8f));
-        TextMeshPro collected = Label(resultObject, "CollectionVessel",
-            "WATER COLLECTED\nAwaiting trial",
-            new Vector2(center + 3f, -3.65f), 0.85f,
-            new Vector2(7f, 1.8f));
-        LineRenderer condensatePreview = Line(resultObject, "CondensatePreview",
-            new Color(0.25f, 0.65f, 0.95f));
-        LineRenderer waterPreview = Line(resultObject, "WaterPreview",
-            new Color(0.25f, 0.5f, 0.95f));
-        LineRenderer organicPreview = Line(resultObject, "OrganicPreview",
-            new Color(0.95f, 0.6f, 0.2f));
-        presenter.Configure(route, baseline, collected, water,
-            condensatePreview, waterPreview, organicPreview);
-        Transform heaterEffect = Child(resultObject, "HeaterGlow");
-        heaterEffect.position = new Vector3(center - 1.6f, 4.05f);
-        SpriteRenderer glow = Visual(heaterEffect, "Box",
-            new Vector2(1.3f, 0.35f),
-            new Color(1f, 0.5f, 0.15f, 0.7f), 5);
-        Transform bubbleEffect = Child(resultObject, "FlaskBubbles");
-        bubbleEffect.position = new Vector3(center - 1.6f, 5.1f);
-        SpriteRenderer bubbles = Visual(bubbleEffect, "Box",
-            new Vector2(0.3f, 0.3f),
-            new Color(0.65f, 0.88f, 0.98f, 0.6f), 6);
-        Transform collectedWater = Child(resultObject, "TrapFill");
-        collectedWater.position = new Vector3(center + 0.5f, 4.65f);
-        SpriteRenderer fill = Visual(collectedWater, "Box",
-            new Vector2(0.95f, 0.55f),
-            new Color(0.23f, 0.54f, 0.98f, 0.8f), 6);
-        Transform waterMarker = Child(resultObject, "GhostWaterMarker");
-        Visual(waterMarker, "Box", new Vector2(0.22f, 0.22f),
-            new Color(0.25f, 0.52f, 1f), 8);
-        TextMeshPro waterMarkerLabel = Label(waterMarker,
-            "NameLabel", "water", Vector2.zero,
-            0.65f, new Vector2(2f, 0.6f));
-        waterMarkerLabel.transform.localPosition = new Vector3(0f, -0.5f);
-        Transform organicMarker = Child(resultObject, "GhostOrganicMarker");
-        Visual(organicMarker, "Box", new Vector2(0.22f, 0.22f),
-            new Color(0.98f, 0.68f, 0.22f), 8);
-        TextMeshPro organicMarkerLabel = Label(organicMarker,
-            "NameLabel", "organic condensate", Vector2.zero,
-            0.65f, new Vector2(2f, 0.6f));
-        organicMarkerLabel.transform.localPosition = new Vector3(0f, -0.5f);
-        presenter.ConfigureEffects(glow, bubbles, fill,
-            waterMarker, organicMarker);
-        var links = new[]
-        {
-            new ReactionSetupFlowLink("condenser_out", "CondensateBridge_in"),
-            new ReactionSetupFlowLink("trap_organic", "OrganicReturnBridge_in")
-        };
-        LineRenderer[] tethers =
-        {
-            Line(resultObject, "CondenserFlexibleLink", Color.gray),
-            Line(resultObject, "TrapUpperFlexibleLink", Color.gray)
-        };
-        network.Configure(controller, presenter, fixedPorts,
-            new[] { condensate, organic }, links, tethers);
-
-        Control(rig, controller, network, "ElectricHeater",
-            ReactionSetupControlAction.ElectricHeater,
-            new Vector2(center - 6.6f, -5.4f), "ELECTRIC HEATER");
-        Control(rig, controller, network, "ColdPreview",
-            ReactionSetupControlAction.ColdPreview,
-            new Vector2(center - 3.7f, -5.4f), "COLD PREVIEW");
-        Control(rig, controller, network, "ResetFreshCharges",
-            ReactionSetupControlAction.Reset,
-            new Vector2(center - 0.8f, -5.4f), "FRESH CHARGES / RESET");
-        Control(rig, controller, network, "ComparisonStand",
-            ReactionSetupControlAction.Compare,
-            new Vector2(center + 5.6f, -5.4f), "COMPARE MIXTURES");
-        if (guided)
-        {
-            Control(rig, controller, network, "AfterRunDryingJar",
-                ReactionSetupControlAction.DryingJar,
-                new Vector2(center + 2.4f, -5.4f), "DRY FINISHED SAMPLE");
-            Control(rig, controller, network, "OpenFlameBurner",
-                ReactionSetupControlAction.OpenFlameDecoy,
-                new Vector2(center + 8.3f, -5.4f), "OPEN FLAME?");
-        }
-        else
-        {
-            Control(rig, controller, network, "CondenserStopper",
-                ReactionSetupControlAction.CondenserStopper,
-                new Vector2(center + 2.4f, -5.4f), "CONDENSER STOPPER?");
-        }
-    }
-
-    private static ReactionSetupFlowPortAnchor2D Port(Transform parent,
-        string id, string node, ReactionSetupPortRole role,
-        Vector2 position, bool output, Vector2 normal)
-    {
-        Transform port = Child(parent, "Port_" + id);
-        port.position = position;
-        Visual(port, "Marker", new Vector2(0.22f, 0.22f),
-            output ? new Color(0.2f, 0.7f, 0.9f) :
-                new Color(0.92f, 0.57f, 0.25f), 7);
-        ReactionSetupFlowPortAnchor2D component =
-            GetOrAdd<ReactionSetupFlowPortAnchor2D>(port.gameObject);
-        component.Configure(id, node, role, output, normal);
-        return component;
-    }
-
-    private static ReactionSetupFlowBridge2D Bridge(Transform parent,
-        ReactionSetupController controller, string name, Vector2 home,
-        Vector2 railCenter, Vector2 railSize)
-    {
-        Transform rail = Child(parent, name + "Rail");
-        rail.position = railCenter;
-        BoxCollider2D bounds = GetOrAdd<BoxCollider2D>(rail.gameObject);
-        bounds.isTrigger = true;
-        bounds.size = railSize;
-        Visual(rail, "RailVisual", railSize,
-            new Color(0.34f, 0.43f, 0.48f, 0.3f), 1);
-        Transform objectTransform = Child(parent, name);
-        objectTransform.position = home;
-        objectTransform.gameObject.layer = 3;
-        BoxCollider2D solid = GetOrAdd<BoxCollider2D>(objectTransform.gameObject);
-        solid.isTrigger = false;
-        solid.size = new Vector2(0.8f, 0.8f);
-        Rigidbody2D body = GetOrAdd<Rigidbody2D>(objectTransform.gameObject);
-        body.bodyType = RigidbodyType2D.Kinematic;
-        body.gravityScale = 0f;
-        body.useFullKinematicContacts = true;
-        body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-        Visual(objectTransform, "ChannelBox", new Vector2(0.8f, 0.8f),
-            new Color(0.45f, 0.42f, 0.86f), 6);
-        Transform inlet = Child(objectTransform, "Inlet");
-        inlet.localPosition = new Vector3(-0.4f, 0f);
-        inlet.localRotation = Quaternion.Euler(0f, 0f, 180f);
-        Transform outlet = Child(objectTransform, "Outlet");
-        outlet.localPosition = new Vector3(0.4f, 0f);
-        Visual(inlet, "PortMarker", new Vector2(0.15f, 0.15f), Color.cyan, 8);
-        Visual(outlet, "PortMarker", new Vector2(0.15f, 0.15f), Color.yellow, 8);
-        GetOrAdd<PushableObject>(objectTransform.gameObject);
-        ReactionSetupFlowBridge2D bridge =
-            GetOrAdd<ReactionSetupFlowBridge2D>(objectTransform.gameObject);
-        bridge.Configure(name, inlet, outlet, bounds, controller);
-        Label(parent, name + "Label", name == "CondensateBridge"
-                ? "PUSH: CONDENSATE ROUTE" : "PUSH: UPPER ORGANIC RETURN",
-            home + Vector2.up * 1.2f, 0.75f, new Vector2(6.8f, 0.8f));
-        return bridge;
-    }
-
-    private static LineRenderer Line(Transform parent, string name, Color color)
-    {
-        Transform lineObject = Child(parent, name);
-        LineRenderer line = GetOrAdd<LineRenderer>(lineObject.gameObject);
-        line.useWorldSpace = true;
-        line.sharedMaterial = material;
-        line.startColor = line.endColor = color;
-        line.sortingOrder = 8;
-        line.positionCount = 0;
-        return line;
+        Transform vesselSocket = Child(rig, "SupportedVessel");
+        vesselSocket.position = supportPosition + Vector2.right * 2.65f;
+        BoxCollider2D vesselArea = GetOrAdd<BoxCollider2D>(vesselSocket.gameObject);
+        vesselArea.isTrigger = true; vesselArea.size = new Vector2(1.15f, 1.15f);
+        Visual(vesselSocket, "SocketMarker", new Vector2(0.7f, 0.7f),
+            new Color(0.78f, 0.73f, 0.53f), 4);
+        GetOrAdd<ReactionSetupVessel2D>(vesselSocket.gameObject)
+            .Configure(controller, installedVessel.gameObject, emptyVessel.gameObject);
+        Label(rig, "VesselSocketLabel", "VESSEL", vesselSocket.position + Vector3.up * 1.12f,
+            0.76f, new Vector2(2.4f, 0.6f), 1f);
+        var bounds = GetOrAdd<BoxCollider2D>(Child(rig, "HeaterRail").gameObject);
+        bounds.transform.position = new Vector2(center - 1f, 2f);
+        bounds.isTrigger = true; bounds.size = new Vector2(5.8f, 1.4f);
+        Visual(bounds.transform, "RailTrack", new Vector2(5.8f, 0.12f), Color.gray, 1);
+        Box(rig, "ParkedStop", parked, new Vector2(1.8f, 1.4f), new Color(0.7f, 0.7f, 0.7f, 0.3f), 2, false);
+        Box(rig, "UnderVesselStop", dock, new Vector2(1.8f, 1.4f), new Color(0.35f, 0.7f, 0.45f, 0.3f), 2, false);
+        Label(rig, "ParkedLabel", "PARKED", parked + Vector2.down * 1.3f, 0.85f, new Vector2(3f, 0.7f));
+        Label(rig, "DockLabel", "UNDER BATH", dock + Vector2.down * 1.3f, 0.85f, new Vector2(4f, 0.7f));
+        Box(rig, "HeaterCarriage", parked, new Vector2(1.8f, 1.2f), new Color(0.82f, 0.5f, 0.25f), 5, true);
+        Transform heaterShape = rig.Find("HeaterCarriage");
+        Visual(heaterShape, "BurnerTop", new Vector2(1.25f, 0.18f),
+            new Color(0.28f, 0.32f, 0.37f), 6).transform.localPosition = new Vector3(0, 0.52f);
+        var carriage = GetOrAdd<ReactionSetupHeaterCarriage2D>(rig.Find("HeaterCarriage").gameObject);
+        carriage.Configure(controller, bounds, parked, dock);
+        var presenter = GetOrAdd<ReactionSetupResultPresenter>(Child(rig, "SetupDisplay").gameObject);
+        var status = Label(presenter.transform, "Status", "SETUP INCOMPLETE", new Vector2(center, 10.35f), 0.7f,
+            new Vector2(18f, 1.5f), 1f);
+        Box(rig, "ResultPanel", new Vector2(center, 8f), new Vector2(16f, 3.2f),
+            new Color(0.84f, 0.9f, 0.92f), 3, false);
+        var result = Label(presenter.transform, "Result", "CHECK TARGET + SETUP",
+            new Vector2(center, 8f), 0.65f, new Vector2(15.5f, 3f), 1f);
+        // Detailed conditions are available by E; permanent world text stays short.
+        presenter.Configure(status, result);
+        SpriteRenderer glow = Box(rig, "HeaterGlow", dock, new Vector2(1.5f, 0.8f), new Color(1f, 0.5f, 0.1f, 0.6f), 6, false);
+        SpriteRenderer bubblesLeft = Box(rig, "BathBubblesLeft", new Vector2(dock.x - 0.92f, 4.7f),
+            new Vector2(0.22f, 0.22f), Color.white, 7, false);
+        SpriteRenderer bubblesRight = Box(rig, "BathBubblesRight", new Vector2(dock.x + 0.92f, 4.55f),
+            new Vector2(0.18f, 0.18f), Color.white, 7, false);
+        presenter.ConfigureEffects(glow, bubblesLeft, bubblesRight); presenter.ConfigureOwner(controller);
+        Control(rig, controller, "Run", ReactionSetupControlAction.Run, new Vector2(center - 2f, -8f), "RUN");
+        Control(rig, controller, "Reset", ReactionSetupControlAction.Reset, new Vector2(center + 3f, -8f), "RESET");
+        BuildTargetBlueprint(rig, center, guided);
     }
 
     private static void BuildReagents(Transform bay,
         ReactionSetupController controller, float center, bool guided)
     {
         Transform shelf = Child(bay, "ReagentShelf");
-        if (guided)
-        {
-            Reagent(shelf, "EthanoicAcid", "ethanoic_acid",
-                "Ethanoic acid", "CH3-COOH",
-                new Vector2(center - 8.2f, -1.6f));
-            Reagent(shelf, "Butan1Ol", "butan_1_ol",
-                "Butan-1-ol", "CH3-CH2-CH2-CH2-OH",
-                new Vector2(center - 3.7f, -1.6f));
+        if (guided) {
+            Reagent(shelf, "Ethanol", "ethanol", "Ethanol", "C2H5OH",
+                new Vector2(center - 5.5f, -2.2f), ReactionSetupReagentKind.SecondReactant, 5f,
+                "CH3-CH2-OH; two carbons", "");
+            Reagent(shelf, "Methanol", "methanol", "Methanol", "CH3OH",
+                new Vector2(center - 5.5f, -5.4f), ReactionSetupReagentKind.SecondReactant, 5f,
+                "CH3-OH; one carbon", "");
+            Reagent(shelf, "SulfuricAcid", "sulfuric_acid", "Sulfuric acid", "H2SO4",
+                new Vector2(center - 1f, -4f), ReactionSetupReagentKind.Catalyst, 6f,
+                "Acid catalyst; not consumed by the modeled reaction", "");
+        } else {
+            Reagent(shelf, "SalicylicAcid", "salicylic_acid", "Salicylic acid", "C7H6O3",
+                new Vector2(center - 7f, -2f), ReactionSetupReagentKind.StartingMaterial, 5f,
+                "C6H4(OH)-COOH; ring OH beside COOH", "");
+            Reagent(shelf, "BenzoicAcid", "benzoic_acid", "Benzoic acid", "C7H6O2",
+                new Vector2(center - 7f, -5f), ReactionSetupReagentKind.StartingMaterial, 5f,
+                "C6H5-COOH; ring has no OH", "");
+            Reagent(shelf, "EthanoicAnhydride", "ethanoic_anhydride", "Ethanoic anhydride", "C4H6O3",
+                new Vector2(center - 1.5f, -2f), ReactionSetupReagentKind.SecondReactant, 5.2f,
+                "CH3-C(=O)-O-C(=O)-CH3", "");
+            Reagent(shelf, "EthanoicAcid", "ethanoic_acid", "Ethanoic acid", "C2H4O2",
+                new Vector2(center - 1.5f, -5f), ReactionSetupReagentKind.SecondReactant, 5.2f,
+                "CH3-C(=O)-OH", "");
+            Reagent(shelf, "PhosphoricAcid", "phosphoric_acid", "Phosphoric acid", "H3PO4",
+                new Vector2(center - 7.5f, -8f), ReactionSetupReagentKind.Catalyst, 6f,
+                "O=P(OH)3; acid catalyst", "");
         }
-        else
-        {
-            Reagent(shelf, "ButanoicAcid", "butanoic_acid",
-                "Butanoic acid", "CH3-CH2-CH2-COOH",
-                new Vector2(center - 9f, -1.6f));
-            Reagent(shelf, "PropanoicAcid", "propanoic_acid",
-                "Propanoic acid", "CH3-CH2-COOH",
-                new Vector2(center - 4.5f, -1.6f));
-            Reagent(shelf, "BenzylAlcohol", "benzyl_alcohol",
-                "Benzyl alcohol", "C6H5-CH2-OH",
-                new Vector2(center, -1.6f));
-            Reagent(shelf, "PhenethylAlcohol", "phenethyl_alcohol",
-                "2-Phenylethan-1-ol", "C6H5-CH2-CH2-OH",
-                new Vector2(center + 4.5f, -1.6f));
-        }
-        ReagentPort(shelf, controller, "AcidPort", true,
-            guided ? "ethanoic_acid" : "",
-            new Vector2(center - 8.2f, -4f));
-        ReagentPort(shelf, controller, "AlcoholPort", false,
-            guided ? "butan_1_ol" : "",
-            new Vector2(center - 5.5f, -4f));
+        ReagentPort(shelf, controller, "StartingMaterialPort", ReactionSetupReagentKind.StartingMaterial,
+            "benzoic_acid", new Vector2(center - (guided ? 7f : 5.5f), 4.7f), false, 6f,
+            guided ? "C6H5-COOH; ring with COOH" : "Compare the ring groups with the aspirin target.",
+            guided ? "C6H5-COOH" : "");
+        ReagentPort(shelf, controller, "SecondReactantPort", ReactionSetupReagentKind.SecondReactant,
+            guided ? "methanol" : "", new Vector2(center + 7f, 4.7f), false, 6f,
+            guided ? "CH3-OH; one carbon" : "Compare the donor structure with the aspirin target.",
+            guided ? "CH3-OH" : "");
+        ReagentPort(shelf, controller, "CatalystPort", ReactionSetupReagentKind.Catalyst,
+            "", new Vector2(center + 6f, -2f), false, 6f);
+    }
+
+    private static void BuildPushApparatus(Transform bay,
+        ReactionSetupController controller, float center)
+    {
+        Transform loose = Child(bay, "LooseApparatus");
+        Transform boundsObject = Child(loose, "MovementBounds");
+        boundsObject.position = new Vector2(center, FloorCenterY);
+        BoxCollider2D bounds = GetOrAdd<BoxCollider2D>(boundsObject.gameObject);
+        bounds.isTrigger = true;
+        bounds.size = new Vector2(25f, 24f);
+        Transform support = bay.Find("ReactionRig/ApparatusSupport");
+        if (support == null) throw new InvalidOperationException("Room 4-2 apparatus support is missing.");
+
+        PushApparatus(loose, controller, "LooseWarmBath", ReactionSetupApparatusKind.Bath,
+            new Vector2(center - 9f, 0f), new Vector2(1.8f, 1.5f),
+            new Color(0.25f, 0.43f, 0.55f), "BATH", support, bounds);
+        PushApparatus(loose, controller, "LooseReactionVessel", ReactionSetupApparatusKind.Vessel,
+            new Vector2(center + 9f, -2f), new Vector2(1.4f, 1.3f),
+            new Color(0.91f, 0.9f, 0.73f), "VESSEL", support, bounds);
+        PushApparatus(loose, controller, "LooseIceBath", ReactionSetupApparatusKind.IceBath,
+            new Vector2(center + 9f, -5f), new Vector2(1.8f, 1.5f),
+            new Color(0.69f, 0.85f, 0.94f), "ICE BATH", support, bounds);
+    }
+
+    private static void PushApparatus(Transform parent, ReactionSetupController controller,
+        string name, ReactionSetupApparatusKind kind, Vector2 position, Vector2 size,
+        Color color, string label, Transform support, Collider2D bounds)
+    {
+        Transform item = Child(parent, name);
+        item.position = position;
+        BoxCollider2D solid = GetOrAdd<BoxCollider2D>(item.gameObject);
+        solid.isTrigger = false; solid.size = size;
+        Transform art = Child(item, kind == ReactionSetupApparatusKind.Vessel
+            ? "VesselArt" : "BathArt");
+        art.position = position;
+        Visual(art, kind == ReactionSetupApparatusKind.Vessel
+            ? "GlassBody" : "OuterRim", size, color, 5);
+        Color inset = kind == ReactionSetupApparatusKind.Vessel
+            ? new Color(0.76f, 0.9f, 0.94f)
+            : kind == ReactionSetupApparatusKind.IceBath
+                ? new Color(0.9f, 0.97f, 1f)
+                : new Color(0.59f, 0.81f, 0.92f);
+        Visual(art, kind == ReactionSetupApparatusKind.Vessel
+            ? "GlassLip" : "Water",
+            kind == ReactionSetupApparatusKind.Vessel
+                ? new Vector2(size.x * 0.85f, 0.18f) : size * 0.68f,
+            inset, 6).transform.localPosition = kind == ReactionSetupApparatusKind.Vessel
+                ? new Vector3(0f, 0.52f) : Vector3.zero;
+        Label(art, kind == ReactionSetupApparatusKind.Vessel
+            ? "VesselLabel" : "BathLabel", label, position + Vector2.down * 1.12f,
+            0.8f, new Vector2(3f, 0.6f), 1f);
+        GetOrAdd<ReactionSetupPushApparatus2D>(item.gameObject).Configure(
+            controller, kind, support, bounds, 0.65f);
+    }
+
+    private static void BuildTargetBlueprint(Transform rig, float center, bool guided)
+    {
+        Transform blueprint = Child(rig, "TargetBlueprint");
+        blueprint.position = new Vector2(center, -11.5f);
+        Visual(blueprint, "Panel", new Vector2(16f, 4.5f),
+            new Color(0.86f, 0.9f, 0.9f), 2);
+        Label(blueprint, "Prompt", guided ? "ETHYL BENZOATE TARGET — INSPECT" : "ASPIRIN TARGET — INSPECT",
+            new Vector2(center, -9.95f), 0.7f, new Vector2(14f, 0.5f), 1f);
+        Label(blueprint, "TargetStructure",
+            guided ? "C6H5-C(=O)-O-CH2CH3" :
+                "START: C6H4(OH)-COOH\nTARGET: C6H4(OC(=O)CH3)-COOH",
+            new Vector2(center, -11.1f), 0.62f, new Vector2(14f, 1.3f), 1f);
+        BoxCollider2D inspect = GetOrAdd<BoxCollider2D>(blueprint.gameObject);
+        inspect.isTrigger = true;
+        inspect.size = new Vector2(2f, 1f);
+        InteractableObject card = GetOrAdd<InteractableObject>(blueprint.gameObject);
+        SetString(card, "promptText", "Press E to inspect target structure");
+        SetString(card, "interactionMessage", guided
+            ? "Target: ethyl benzoate, C6H5-C(=O)-O-CH2-CH3. The alcohol-derived part attached to oxygen has two carbons. Compare this with the currently placed alcohol and shelf candidates; Run checks your proposal."
+            : "Aspirin target: salicylic-acid ring oxygen becomes ring-O-C(=O)-CH3. The ring oxygen stays attached and the carboxylic acid group, COOH, remains. Compare the candidate starting structures and acetyl donors before Run.");
+    }
+
+    private static void BuildCrudeShelf(Transform bay, float center)
+    {
+        Transform shelf = Child(bay, "OutputShelf");
+        Box(shelf, "Shelf", new Vector2(center + 9f, -8f), new Vector2(3f, 0.4f),
+            new Color(0.4f, 0.5f, 0.56f), 3, false);
+        Label(shelf, "ShelfLabel", "OUTPUT", new Vector2(center + 9f, -9f), 0.75f,
+            new Vector2(3.5f, 0.7f));
+        Transform vial = Child(shelf, "CrudeAspirinVial");
+        vial.position = new Vector2(center + 9f, -7.15f);
+        BoxCollider2D collider = GetOrAdd<BoxCollider2D>(vial.gameObject);
+        collider.size = new Vector2(0.85f, 1.1f);
+        SpriteRenderer visual = Visual(vial, "VialVisual", collider.size,
+            new Color(0.86f, 0.73f, 0.32f), 7);
+        Visual(vial, "VialCap", new Vector2(0.55f, 0.18f),
+            new Color(0.3f, 0.34f, 0.38f), 8).transform.localPosition = new Vector3(0, 0.62f);
+        GetOrAdd<Room4CrudeSample2D>(vial.gameObject).Configure(visual, collider);
     }
 
     private static void Reagent(Transform parent, string name,
-        string id, string label, string formula, Vector2 position)
+        string id, string label, string formula, Vector2 position,
+        ReactionSetupReagentKind kind, float labelWidth = 4.2f,
+        string structureDescription = null, string structureFormula = null)
     {
         Transform item = Child(parent, name);
         item.position = position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(item.gameObject);
         solid.isTrigger = false;
-        solid.size = new Vector2(0.85f, 0.85f);
-        Visual(item, "BottleBox", solid.size,
-            new Color(0.82f, 0.48f, 0.29f), 5);
-        Label(item, "ReagentLabel", label + "\n" + formula,
-            position + Vector2.up * 1.25f, 0.66f,
-            new Vector2(4.2f, 1.3f));
-        GetOrAdd<ReactionSetupReagent>(item.gameObject).Configure(id, label);
+        solid.size = new Vector2(1.15f, 1.15f);
+        Color glass = kind == ReactionSetupReagentKind.Catalyst
+            ? new Color(0.65f, 0.48f, 0.76f)
+            : kind == ReactionSetupReagentKind.StartingMaterial
+                ? new Color(0.35f, 0.62f, 0.85f)
+                : id == "methanol" || id == "ethanoic_acid"
+                    ? new Color(0.91f, 0.62f, 0.35f)
+                    : new Color(0.38f, 0.72f, 0.59f);
+        Visual(item, "BottleBox", new Vector2(0.85f, 0.85f), glass, 5)
+            .transform.localPosition = new Vector3(0, -0.13f);
+        Visual(item, "BottleNeck", new Vector2(0.36f, 0.32f), glass, 5)
+            .transform.localPosition = new Vector3(0, 0.46f);
+        Visual(item, "BottleCap", new Vector2(0.48f, 0.16f),
+            new Color(0.25f, 0.31f, 0.35f), 6).transform.localPosition = new Vector3(0, 0.63f);
+        Label(item, "ReagentLabel", label,
+            position + Vector2.up * 1.25f, 0.95f,
+            new Vector2(labelWidth, 1.1f), 1.25f);
+        if (!string.IsNullOrWhiteSpace(structureFormula))
+            Label(item, "StructureLabel", structureFormula,
+                position + Vector2.right *
+                    (kind == ReactionSetupReagentKind.StartingMaterial ? -3.8f : 3.8f),
+                1.05f, new Vector2(4.5f, 1.2f), 1f);
+        GetOrAdd<ReactionSetupReagent>(item.gameObject)
+            .Configure(id, label, kind, formula, structureDescription);
     }
 
     private static void ReagentPort(Transform parent,
-        ReactionSetupController controller, string name, bool acid,
-        string initial, Vector2 position)
+        ReactionSetupController controller, string name,
+        ReactionSetupReagentKind kind, string initial, Vector2 position,
+        bool labelAbove = false, float labelWidth = 4.5f,
+        string structureDescription = null, string structureFormula = null)
     {
         Transform item = Child(parent, name);
         item.position = position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(item.gameObject);
         solid.isTrigger = false;
-        solid.size = new Vector2(1.2f, 0.8f);
+        solid.size = new Vector2(1.45f, 1f);
         Visual(item, "PortBox", solid.size,
-            acid ? new Color(0.35f, 0.62f, 0.85f) :
-                new Color(0.87f, 0.64f, 0.31f), 5);
+            kind == ReactionSetupReagentKind.StartingMaterial
+                ? new Color(0.35f, 0.62f, 0.85f)
+                : kind == ReactionSetupReagentKind.SecondReactant
+                    ? new Color(0.38f, 0.72f, 0.59f)
+                    : kind == ReactionSetupReagentKind.Catalyst
+                        ? new Color(0.65f, 0.48f, 0.76f)
+                        : new Color(0.87f, 0.64f, 0.31f), 5);
         TextMeshPro nameLabel = Label(item, "PortLabel", "",
-            position + Vector2.down * 1f, 0.75f,
-            new Vector2(4.5f, 0.8f));
+            position + (labelAbove ? Vector2.up : Vector2.down) * 1f,
+            0.9f, new Vector2(labelWidth, 0.8f), 1.25f);
         GetOrAdd<ReactionSetupReagentPort>(item.gameObject)
-            .Configure(controller, acid, initial, nameLabel);
+            .Configure(controller, kind, initial, nameLabel, structureDescription);
+        if (!string.IsNullOrWhiteSpace(structureFormula))
+            Label(item, "StructureLabel", structureFormula,
+                position + Vector2.down * 2.25f, 1.05f,
+                new Vector2(labelWidth - 0.7f, 1.4f), 1f);
     }
 
     private static void Control(Transform parent,
         ReactionSetupController controller,
-        ReactionSetupFlowNetwork2D network, string name,
+        string name,
         ReactionSetupControlAction action, Vector2 position,
         string label)
     {
@@ -529,35 +513,35 @@ public static class ReactionSetupWingSceneSetup
         item.position = position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(item.gameObject);
         solid.isTrigger = false;
-        solid.size = new Vector2(1.05f, 0.9f);
+        solid.size = new Vector2(1.3f, 1.1f);
         Visual(item, "ControlBox", solid.size,
-            action == ReactionSetupControlAction.ElectricHeater
+            action == ReactionSetupControlAction.Run
                 ? new Color(0.88f, 0.48f, 0.28f)
                 : new Color(0.45f, 0.56f, 0.64f), 5);
         Label(item, "ControlLabel", label,
-            position + Vector2.down * 1.15f, 0.7f,
-            new Vector2(5f, 0.9f));
+            position + Vector2.down * 1.15f, 0.95f,
+            new Vector2(2.7f, 0.9f));
         GetOrAdd<ReactionSetupControl>(item.gameObject)
-            .Configure(controller, network, action);
+            .Configure(controller, action);
     }
 
     private static void WallHint(Transform bay, float x,
         bool guided, string entryId)
     {
         Transform board = Child(bay, "WallHintBoard");
-        board.position = new Vector3(x, 8.4f);
+        board.position = new Vector3(x, North);
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(board.gameObject);
         solid.isTrigger = false;
-        solid.size = new Vector2(2f, 0.9f);
+        solid.size = new Vector2(2.3f, 1.1f);
         Visual(board, "BoardBox", solid.size,
             new Color(0.24f, 0.53f, 0.66f), 5);
-        Label(board, "BoardLabel", "REACTION NOTE",
-            new Vector2(x, 7.4f), 0.85f, new Vector2(4f, 0.7f));
+        Label(board, "BoardLabel", "HINT",
+            new Vector2(x, North), 0.7f, new Vector2(2f, 0.7f));
         InteractableObject note = GetOrAdd<InteractableObject>(board.gameObject);
         SetString(note, "promptText", "Press E to read reaction note");
         SetString(note, "interactionMessage", guided
-            ? "Reflux brings condensed liquid back to the flask. A water trap holds the lower water layer while the upper liquid can return. Compare equal starting mixtures and equal heating. Drying a finished sample happens after the reaction."
-            : "The acid supplies the -oate part of an ester name; the alcohol supplies its first part. Trace the whole path: condensate reaches the trap, water stays there, and the other liquid has a way back. Keep the heated apparatus open.");
+            ? "The target is ethyl benzoate. Compare the alcohol-derived part of the target with the bottle structures. The bath and vessel are already arranged. Add an acid catalyst, warm the setup, then compare the product with the target."
+            : "Compare the target's ring groups and the group supplied by the second reactant. Put the proposed mixture in a vessel and arrange controlled warming before testing it. Cooling has a different role after the reaction.");
         SetString(note, "journalEntryId", entryId);
     }
 
@@ -597,8 +581,8 @@ public static class ReactionSetupWingSceneSetup
     {
         Transform routes = Child(root, "Room4_FellowLabmate_Routes");
         Route(routes, "room4_level0", -7.4f, -4.5f, -1.5f);
-        Route(routes, "room4_level1", -1.5f, 15.5f, -8f);
-        Route(routes, "room4_level2", 20.5f, 39.5f, -8f);
+        Route(routes, "room4_level1", -1.5f, 15.5f, -12.1f);
+        Route(routes, "room4_level2", 20.5f, 43.5f, -12.1f);
     }
 
     private static void Route(Transform root, string levelId,
@@ -612,7 +596,7 @@ public static class ReactionSetupWingSceneSetup
         BoxCollider2D bounds = GetOrAdd<BoxCollider2D>(area.gameObject);
         bounds.isTrigger = true;
         bounds.size = new Vector2(right - left + 2f,
-            levelId == "room4_level0" ? 4f : 3.2f);
+            4f);
         Transform one = Child(item, "Waypoint_1");
         Transform two = Child(item, "Waypoint_2");
         one.position = new Vector3(left + 0.4f, y);
@@ -625,67 +609,12 @@ public static class ReactionSetupWingSceneSetup
     private static void BuildNavigation(Transform root)
     {
         Transform area = Child(root, "Room4_FellowLabmate_NavigationArea");
-        area.position = new Vector3((West + East) / 2f, 0f);
+        area.position = new Vector3((West + East) / 2f, FloorCenterY);
         BoxCollider2D bounds = GetOrAdd<BoxCollider2D>(area.gameObject);
         bounds.isTrigger = true;
-        bounds.size = new Vector2(East - West - 2f, HalfHeight * 2f - 2f);
+        bounds.size = new Vector2(East - West - 2f, FloorDepth - 2f);
         GetOrAdd<FellowLabmateNavigationArea2D>(area.gameObject)
             .Configure(bounds, 0.5f, (1 << 0) | (1 << 3));
-    }
-
-    private static void BuildLanding(Scene landing)
-    {
-        foreach (GameObject root in landing.GetRootGameObjects())
-            UnityEngine.Object.DestroyImmediate(root);
-        var rootObject = new GameObject("Room5-Purification_Lab");
-        SceneManager.MoveGameObjectToScene(rootObject, landing);
-        Transform rootTransform = rootObject.transform;
-        Box(rootTransform, "Floor", Vector2.zero, new Vector2(20f, 14f),
-            new Color(0.95f, 0.96f, 0.94f), -20, false);
-        Color wall = new Color(0.25f, 0.35f, 0.43f);
-        Box(rootTransform, "Wall_West_North", new Vector2(-10f, 4f),
-            new Vector2(1f, 6f), wall, 2, true);
-        Box(rootTransform, "Wall_West_South", new Vector2(-10f, -4f),
-            new Vector2(1f, 6f), wall, 2, true);
-        Box(rootTransform, "Wall_East", new Vector2(10f, 0f),
-            new Vector2(1f, 15f), wall, 2, true);
-        Box(rootTransform, "Wall_North", new Vector2(0f, 7f),
-            new Vector2(21f, 1f), wall, 2, true);
-        Box(rootTransform, "Wall_South", new Vector2(0f, -7f),
-            new Vector2(21f, 1f), wall, 2, true);
-        Transform spawn = Child(rootTransform, "PlayerSpawn");
-        spawn.position = new Vector3(-7f, 0f);
-        spawn.gameObject.tag = "PlayerSpawn";
-        LevelManager manager = GetOrAdd<LevelManager>(rootObject);
-        ConfigureManager(manager, "room5", "room5_level0",
-            "Explore the Purification Lab.", true, spawn, null);
-        Entry(rootTransform, "ArrivalTrigger", new Vector2(-7f, 0f),
-            new Vector2(3f, 4f), "room5", "room5_level0",
-            "Explore the Purification Lab.", null);
-        Label(rootTransform, "AreaLabel", "PURIFICATION LAB",
-            new Vector2(0f, 5f), 1.3f, new Vector2(8f, 1f));
-        Transform route = Child(rootTransform, "Route_room5_level0");
-        Transform entry = Child(route, "CompanionEntry");
-        entry.position = new Vector3(-6.3f, -1.6f);
-        Transform area = Child(route, "RoamingBounds");
-        area.position = new Vector3(0f, -2f);
-        BoxCollider2D roam = GetOrAdd<BoxCollider2D>(area.gameObject);
-        roam.isTrigger = true;
-        roam.size = new Vector2(18f, 8f);
-        Transform first = Child(route, "Waypoint_1");
-        Transform second = Child(route, "Waypoint_2");
-        first.position = new Vector3(-6f, -2f);
-        second.position = new Vector3(6f, -2f);
-        GetOrAdd<FellowLabmateRoute2D>(route.gameObject)
-            .Configure("room5", "room5_level0", entry, roam,
-                new[] { first, second });
-        Transform navigation = Child(rootTransform, "Room5_NavigationArea");
-        BoxCollider2D navBounds =
-            GetOrAdd<BoxCollider2D>(navigation.gameObject);
-        navBounds.isTrigger = true;
-        navBounds.size = new Vector2(18f, 12f);
-        GetOrAdd<FellowLabmateNavigationArea2D>(navigation.gameObject)
-            .Configure(navBounds, 0.5f, (1 << 0) | (1 << 3));
     }
 
     private static void Gate(Transform root, string name,
@@ -738,20 +667,41 @@ public static class ReactionSetupWingSceneSetup
         manager.ConfigureStartInitialization(initialize);
     }
 
-    private static void Validate(Scene wing, Scene landing)
+    private static void Validate(Scene wing)
     {
         Transform spawn = Find(wing, "PlayerSpawn")?.transform;
         if (spawn == null || Vector2.Distance(spawn.position,
             new Vector2(-7f, 0f)) > 0.001f)
             throw new InvalidOperationException("Room 4 spawn changed.");
         if (Count<ReactionSetupController>(wing) != 2 ||
-            Count<ReactionSetupFlowBridge2D>(wing) != 4 ||
-            Count<FellowLabmateRoute2D>(wing) != 3 ||
-            Count<LevelGate>(wing) != 2 ||
-            Count<ReactionSetupFlowPortAnchor2D>(wing) != 14 ||
-            Count<FellowLabmateRoute2D>(landing) != 1)
-            throw new InvalidOperationException(
-                "Room 4 or Purification landing is missing required fixtures.");
+            Count<ReactionSetupHeaterCarriage2D>(wing) != 2 ||
+            Count<ReactionSetupBath2D>(wing) != 2 ||
+            Count<ReactionSetupVessel2D>(wing) != 2 ||
+            Count<ReactionSetupPushApparatus2D>(wing) != 3 ||
+            Count<ReactionSetupReagentPort>(wing) != 6 ||
+            Count<ReactionSetupControl>(wing) != 4 ||
+            Count<Room4CrudeSample2D>(wing) != 1 ||
+            Count<ReactionSetupSiteMarker2D>(wing) != 0 ||
+            Count<FellowLabmateRoute2D>(wing) != 3 || Count<LevelGate>(wing) != 2)
+            throw new InvalidOperationException("Room 4 is missing required aspirin fixtures.");
+
+        GameObject guidedBay = Find(wing, "Room4_Level1");
+        GameObject aspirinBay = Find(wing, "Room4_Level2");
+        if (guidedBay == null || aspirinBay == null ||
+            guidedBay.GetComponentsInChildren<ReactionSetupPushApparatus2D>(true).Length != 0)
+            throw new InvalidOperationException("Loose apparatus belongs only in Room 4-2.");
+        Transform loose = aspirinBay.transform.Find("LooseApparatus");
+        ReactionSetupController aspirinController =
+            aspirinBay.GetComponentInChildren<ReactionSetupController>(true);
+        ReactionSetupPushApparatus2D[] pieces =
+            aspirinBay.GetComponentsInChildren<ReactionSetupPushApparatus2D>(true);
+        if (loose == null || aspirinController == null || pieces.Length != 3 ||
+            Array.Exists(pieces, piece => piece.Owner != aspirinController ||
+                !piece.transform.IsChildOf(loose)) ||
+            Array.FindAll(pieces, piece => piece.Kind == ReactionSetupApparatusKind.Bath).Length != 1 ||
+            Array.FindAll(pieces, piece => piece.Kind == ReactionSetupApparatusKind.Vessel).Length != 1 ||
+            Array.FindAll(pieces, piece => piece.Kind == ReactionSetupApparatusKind.IceBath).Length != 1)
+            throw new InvalidOperationException("Room 4-2 needs separated pushable bath, vessel, and ice bath.");
     }
 
     private static int Count<T>(Scene scene) where T : Component
@@ -824,14 +774,16 @@ public static class ReactionSetupWingSceneSetup
     }
 
     private static TextMeshPro Label(Transform parent, string name,
-        string text, Vector2 position, float size, Vector2 bounds)
+        string text, Vector2 position, float size, Vector2 bounds,
+        float fontScale = 2.5f)
     {
         Transform item = Child(parent, name, true);
         item.position = position;
         item.localScale = Vector3.one;
         TextMeshPro label = GetOrAdd<TextMeshPro>(item.gameObject);
         label.text = text;
-        label.fontSize = size * 2f;
+        label.fontSize = Mathf.Max(3f, size * fontScale);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
         label.alignment = TextAlignmentOptions.Center;
         label.color = new Color(0.1f, 0.16f, 0.2f);
         label.rectTransform.sizeDelta = bounds;

@@ -1,22 +1,9 @@
 using System;
 
-public enum ReactionSetupEsterAmount
-{
-    Some,
-    More
-}
-
 public sealed class ReactionSetupValidation
 {
-    internal ReactionSetupValidation(bool canRun, string mistakeKey,
-        string message, string productName)
-    {
-        this.canRun = canRun;
-        this.mistakeKey = mistakeKey ?? string.Empty;
-        this.message = message ?? string.Empty;
-        this.productName = productName ?? string.Empty;
-    }
-
+    internal ReactionSetupValidation(bool canRun, string mistakeKey, string message, string productName)
+    { this.canRun = canRun; this.mistakeKey = mistakeKey ?? ""; this.message = message ?? ""; this.productName = productName ?? ""; }
     public bool canRun { get; }
     public string mistakeKey { get; }
     public string message { get; }
@@ -25,171 +12,93 @@ public sealed class ReactionSetupValidation
 
 public sealed class ReactionSetupOutcome
 {
-    internal ReactionSetupOutcome(ReactionSetupEsterAmount esterLevel,
-        bool waterInReaction, bool waterCollected, bool reactantsRemain,
-        string productName, float durationSeconds,
-        bool sampleWaterReducedByDrying = false)
+    internal ReactionSetupOutcome(string product, string coproduct, bool crude, float seconds,
+        bool matched, string mistake, string feedback)
     {
-        this.esterLevel = esterLevel;
-        this.waterInReaction = waterInReaction;
-        this.waterCollected = waterCollected;
-        this.reactantsRemain = reactantsRemain;
-        this.productName = productName ?? string.Empty;
-        this.durationSeconds = durationSeconds;
-        this.sampleWaterReducedByDrying = sampleWaterReducedByDrying;
+        productName = product ?? ""; coProductName = coproduct ?? "";
+        isCrude = crude; durationSeconds = seconds; targetMatched = matched;
+        mistakeKey = mistake ?? ""; feedbackMessage = feedback ?? "";
     }
-
-    public ReactionSetupEsterAmount esterLevel { get; }
-    public bool waterInReaction { get; }
-    public bool waterCollected { get; }
-    public bool reactantsRemain { get; }
     public string productName { get; }
+    public string coProductName { get; }
+    public bool isCrude { get; }
     public float durationSeconds { get; }
-    public bool sampleWaterReducedByDrying { get; }
-
-    internal ReactionSetupOutcome WithDriedSample()
-    {
-        return new ReactionSetupOutcome(esterLevel, waterInReaction,
-            waterCollected, reactantsRemain, productName, durationSeconds, true);
-    }
+    public bool targetMatched { get; }
+    public string mistakeKey { get; }
+    public string feedbackMessage { get; }
 }
 
 public static class ReactionSetupEvaluator
 {
-    public static ReactionSetupValidation Evaluate(
-        ReactionSetupDefinition definition,
-        ReactionSetupConfiguration configuration,
-        ReactionSetupRunKind runKind)
+    public static ReactionSetupValidation Evaluate(ReactionSetupDefinition definition, ReactionSetupConfiguration setup)
     {
-        if (definition == null)
-            return Reject("This station has no reaction definition.");
-        if (definition.runDurationSeconds <= 0f)
-            return Reject("This station has no valid model heating time.");
-        if (configuration.heaterMode == ReactionSetupHeaterMode.OpenFlame)
-            return Reject("Use the controlled electric heater; vapors must not meet a flame.",
-                "open_flame");
-        if (!configuration.condenserOpen)
-            return Reject("Keep the condenser top open while the model heats.",
-                "closed_condenser");
-        if (configuration.heaterMode != ReactionSetupHeaterMode.Electric)
-            return Reject("Turn on the controlled electric heater to begin a run.");
+        if (!Valid(definition)) return Reject("invalid_definition", "This station model is incomplete.");
+        if (string.IsNullOrWhiteSpace(setup.startingMaterialId))
+            return Reject("empty_starting_material", "Setup check failed — starting material: this port is empty.");
+        if (Array.IndexOf(definition.startingMaterialOptions, setup.startingMaterialId) < 0)
+            return Reject("wrong_starting_material", "Setup check failed — starting material: this item does not serve an available starting-material role here.");
+        string role = definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis ? "alcohol" : "acetyl donor";
+        if (string.IsNullOrWhiteSpace(setup.secondReactantId))
+            return Reject("empty_second_reactant", "Setup check failed — " + role + ": this port is empty.");
+        if (Array.IndexOf(definition.secondReactantOptions, setup.secondReactantId) < 0)
+            return Reject("wrong_second_reactant", "Setup check failed — " + role + ": this item does not serve an available " + role + " role here.");
+        if (string.IsNullOrWhiteSpace(setup.catalystId))
+            return Reject("missing_catalyst", "Setup check failed — catalyst: no acid catalyst is set.");
+        if (Array.IndexOf(definition.acceptedCatalystIds, setup.catalystId) < 0)
+            return Reject("wrong_catalyst", "Setup check failed — catalyst: this material does not serve the acid catalyst role.");
+        if (!setup.bathPlaced) return Reject("bath_unplaced", "Setup check failed — bath: the warming bath is not on the support.");
+        if (!setup.vesselPrepared) return Reject("vessel_unprepared", "Setup check failed — vessel: the reaction vessel is not seated in the bath.");
+        if (!setup.heaterDocked) return Reject("heater_parked", "Setup check failed — warming: the heater is parked away from the bath.");
+        return new ReactionSetupValidation(true, "", "Apparatus and occupied roles are ready to test. The warm run will reveal whether the product matches the target.", "");
+    }
 
-        if (string.IsNullOrWhiteSpace(configuration.acidId) ||
-            string.IsNullOrWhiteSpace(configuration.alcoholId))
-            return Reject("Choose an acid and an alcohol for the fresh charge.");
-
-        definition.TryGetProductName(configuration.acidId,
-            configuration.alcoholId, out string productName);
-        if (!string.Equals(configuration.acidId, definition.targetAcidId,
-                StringComparison.Ordinal))
+    public static ReactionSetupOutcome Simulate(ReactionSetupDefinition definition, ReactionSetupConfiguration setup)
+    {
+        if (!Evaluate(definition, setup).canRun)
+            throw new ArgumentException("A complete modeled setup is required.", nameof(setup));
+        if (definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis)
         {
-            string key = configuration.acidId == "propanoic_acid"
-                ? "propanoic_acid" : string.Empty;
-            return Reject(WrongProductMessage("acid", productName),
-                key, productName);
+            if (setup.secondReactantId == "ethanol")
+                return new ReactionSetupOutcome("Ethyl benzoate", "Water", false,
+                    definition.runDurationSeconds, true, "",
+                    "Ethyl benzoate and water formed. The alcohol-derived group matches the target.");
+            return new ReactionSetupOutcome("Methyl benzoate", "Water", false,
+                definition.runDurationSeconds, false, "wrong_second_reactant",
+                "The warm run formed methyl benzoate and water. An ester formed, but its alcohol-derived group has one carbon while the ethyl benzoate target has two. Compare the structures and retry.");
         }
-        if (!string.Equals(configuration.alcoholId, definition.targetAlcoholId,
-                StringComparison.Ordinal))
+        if (setup.startingMaterialId != definition.targetStartingMaterialId)
+            return new ReactionSetupOutcome("", "", false, definition.runDurationSeconds,
+                false, "wrong_starting_material",
+                "The modeled warm run did not produce the aspirin target. Compare the starting material's ring-attached OH with the target change, then retry.");
+        if (setup.secondReactantId != definition.targetSecondReactantId)
+            return new ReactionSetupOutcome("", "", false, definition.runDurationSeconds,
+                false, "wrong_second_reactant",
+                "The modeled warm run did not produce the aspirin target. Compare the second reactant's acetyl-transfer ability with the target change, then retry.");
+        return new ReactionSetupOutcome("Aspirin", "Ethanoic acid", true,
+            definition.runDurationSeconds, true, "",
+            "Crude aspirin and ethanoic acid formed. Collect the crude sample from the output shelf.");
+    }
+
+    private static bool Valid(ReactionSetupDefinition d)
+    {
+        if (d == null || string.IsNullOrWhiteSpace(d.levelId) || d.runDurationSeconds <= 0f ||
+            float.IsNaN(d.runDurationSeconds) || float.IsInfinity(d.runDurationSeconds) ||
+            d.acceptedCatalystIds == null || d.startingMaterialOptions == null ||
+            d.secondReactantOptions == null)
+            return false;
+        bool aspirin = d.taskMode == ReactionSetupTaskMode.AspirinSynthesis;
+        if (d.taskMode != ReactionSetupTaskMode.GuidedEsterSynthesis && !aspirin) return false;
+        if (d.targetStartingMaterialId != (aspirin ? "salicylic_acid" : "benzoic_acid") ||
+            d.targetSecondReactantId != (aspirin ? "ethanoic_anhydride" : "ethanol")) return false;
+        if (Array.IndexOf(d.startingMaterialOptions, d.targetStartingMaterialId) < 0 ||
+            Array.IndexOf(d.secondReactantOptions, d.targetSecondReactantId) < 0) return false;
+        bool hasExpected = false;
+        foreach (string id in d.acceptedCatalystIds)
         {
-            string key = configuration.alcoholId == "phenethyl_alcohol"
-                ? "phenethyl_alcohol" : string.Empty;
-            return Reject(WrongProductMessage("alcohol", productName),
-                key, productName);
+            if (id != "phosphoric_acid" && id != "sulfuric_acid") return false;
+            if (id == (aspirin ? "phosphoric_acid" : "sulfuric_acid")) hasExpected = true;
         }
-        if (string.IsNullOrEmpty(productName))
-            return Reject("This station has no product rule for its target pair.");
-
-        ReactionSetupRouteSnapshot route = configuration.route;
-        if (route == null)
-            return Reject("Join the flow channels before running the model.",
-                "unjoined_route", productName);
-        if (route.kind == ReactionSetupRouteKind.Invalid)
-            return Reject(string.IsNullOrWhiteSpace(route.diagnostic)
-                ? "The flow layout is ambiguous or loops back on itself."
-                : route.diagnostic, string.Empty, productName);
-        if (route.kind == ReactionSetupRouteKind.LosesMaterial)
-            return Reject("Useful condensed liquid reaches waste instead of the flask.",
-                "material_loss", productName);
-        if (route.kind == ReactionSetupRouteKind.Disconnected)
-        {
-            string key = route.mistakeKey == "missing_organic_return"
-                ? "missing_organic_return" : "unjoined_route";
-            return Reject(route.diagnostic, key, productName);
-        }
-
-        if (runKind == ReactionSetupRunKind.Baseline)
-        {
-            if (route.kind != ReactionSetupRouteKind.ReturnAll)
-                return Reject("First run the ordinary reflux circuit for comparison.",
-                    string.Empty, productName);
-            return Accept("The ordinary reflux route is ready for one fresh charge.",
-                productName);
-        }
-        if (runKind == ReactionSetupRunKind.CollectWater)
-        {
-            if (route.kind == ReactionSetupRouteKind.ReturnAll ||
-                !route.waterRetained)
-                return Reject("The water still returns to the flask; collect it during the run.",
-                    "missing_water_collector", productName);
-            if (!route.organicReturns ||
-                route.kind != ReactionSetupRouteKind.CollectWaterReturnOrganic)
-                return Reject("The trap's upper organic liquid still needs a return path.",
-                    "missing_organic_return", productName);
-            return Accept("The trap retains water and organic liquid returns to the flask.",
-                productName);
-        }
-
-        return Reject("This comparison stage is unknown.", string.Empty,
-            productName);
+        return hasExpected;
     }
-
-    public static ReactionSetupOutcome Simulate(
-        ReactionSetupDefinition definition,
-        ReactionSetupRouteSnapshot route)
-    {
-        return Simulate(definition, route,
-            definition == null ? 0f : definition.runDurationSeconds);
-    }
-
-    internal static ReactionSetupOutcome Simulate(
-        ReactionSetupDefinition definition,
-        ReactionSetupRouteSnapshot route, float durationSeconds)
-    {
-        if (definition == null)
-            throw new ArgumentNullException(nameof(definition));
-        if (route == null ||
-            (route.kind != ReactionSetupRouteKind.ReturnAll &&
-             route.kind != ReactionSetupRouteKind.CollectWaterReturnOrganic))
-            throw new ArgumentException("A completed, valid flow route is required.",
-                nameof(route));
-        if (durationSeconds <= 0f)
-            throw new ArgumentException("The model heating time must be positive.",
-                nameof(durationSeconds));
-
-        bool collected = route.kind ==
-            ReactionSetupRouteKind.CollectWaterReturnOrganic;
-        return new ReactionSetupOutcome(
-            collected ? ReactionSetupEsterAmount.More : ReactionSetupEsterAmount.Some,
-            !collected, collected, true, definition.targetEsterName,
-            durationSeconds);
-    }
-
-    private static ReactionSetupValidation Accept(string message, string productName)
-    {
-        return new ReactionSetupValidation(true, string.Empty, message, productName);
-    }
-
-    private static ReactionSetupValidation Reject(string message,
-        string mistakeKey = "", string productName = "")
-    {
-        return new ReactionSetupValidation(false, mistakeKey, message, productName);
-    }
-
-    private static string WrongProductMessage(string reagent, string productName)
-    {
-        return string.IsNullOrWhiteSpace(productName)
-            ? "That " + reagent + " does not match this station's target ester."
-            : "That pair could form " + productName +
-                ", a different ester from this station's target.";
-    }
+    private static ReactionSetupValidation Reject(string key, string message) => new ReactionSetupValidation(false, key, message, "");
 }

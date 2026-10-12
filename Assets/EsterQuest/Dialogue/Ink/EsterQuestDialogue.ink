@@ -112,35 +112,46 @@ This is {checked_product}, a by-product. I need the ester sample at this table.
 -> END
 
 === senior_chemist_c_room4_arrival ===
-You already know which ingredients make an ester. Here we'll compare what changes when water stays in the flask or leaves it during a run. # journal_discovery:disc_room4_intro
-The first station has two identical fresh charges and a controlled electric heater. Trace the cold-flow preview before heating either one.
+This guided repair targets ethyl benzoate. Benzoic acid is fixed in the acid port; the alcohol choice is UNVERIFIED. Compare its structure with the target. The water bath and reaction vessel are already in place. No reaction has run. # journal_discovery:disc_room4_intro
+An acid catalyst helps the reaction without being a main reactant. The heater warms the outer bath from below; bath water stays outside the inner reaction vessel. Check the alcohol role and the separate conditions, then use Run to test your repair.
 -> senior_c_room4_menu
 
 = senior_c_room4_menu
-+ [What should I watch?]
-    Follow the condensate through each complete route. Notice where the water goes and whether the upper liquid can return to the flask.
++ [What should I compare?]
+    Inspect the alcohol candidates and the target's alcohol-derived group. Does the proposed group fit this target?
     -> senior_c_room4_menu
-+ [Why use two fresh charges?]
-    Starting with the same mixture and heating time lets you compare the setups fairly.
++ [What do the bath and vessel do?]
+    The inner reaction vessel holds the proposed mixture. The outer water bath surrounds that vessel, and the heater warms the bath from below. Both are already in place here.
     -> senior_c_room4_menu
-+ [I'll begin the comparison.]
-    Good. Look at both results at the comparison stand when the trials are done.
++ [Why does a catalyst matter?]
+    An acid catalyst helps the modeled reaction without supplying either main reactant. Check whether that separate role is set.
+    -> senior_c_room4_menu
++ [What does the warming unit do?]
+    Docking the heater under the outer bath supplies controlled warming when a suitable setup runs. The bath water stays outside the reaction vessel. Inspect the rail and marked stop.
+    -> senior_c_room4_menu
++ [I'll test a repair.]
+    Use Run to test the setup. If the conditions are complete, it warms, then compares the product with the target. A mismatch leaves the arrangement available to revise.
     -> END
 
 === mentor_reaction_setup_final ===
-In this bay, make the ester benzyl butanoate. Choose the acid and alcohol by their names and structures, then set up the apparatus for two comparable runs. The carrier and catalyst are already prepared.
-Trace each connected route before heating. The open condenser and controlled heater let us model the process safely, and the comparison stand will show what changed in the crude mixtures.
+The next target is aspirin. The starting-material choice is UNVERIFIED, and the acetyl-donor and catalyst ports are empty. Compare the candidate structures with the target. The warm bath, vessel, and heater are apart; push them to build a controlled warming setup before testing the proposal.
 -> mentor_reaction_setup_menu
 
 = mentor_reaction_setup_menu
-+ [How do I choose the reagents?]
-    Read both parts of the target ester name. Match the acid and alcohol labels to those parts, then check their structures.
++ [How should I choose a starting molecule?]
+    Compare the groups attached to each candidate ring with the aspirin target. Which starting structure can support the proposed change?
     -> mentor_reaction_setup_menu
-+ [What should I look for in the route?]
-    Watch where the condensed liquids travel. A complete path matters, and losing useful material changes the comparison.
++ [How should I choose a donor?]
+    An acetyl donor supplies the group that attaches to the starting molecule. Compare the donor structures and the role each can serve in this modeled route.
     -> mentor_reaction_setup_menu
-+ [I'll set up the station.]
-    Good. Compare both crude results before you move to the Purification Lab.
++ [What does ready to check mean?]
+    Ready to test means the roles are occupied and the warming equipment is arranged. The mixture goes inside the vessel; bath water stays outside it. Only the result after warming tells you whether the target was made.
+    -> mentor_reaction_setup_menu
++ [What happens after Run?]
+    A suitable setup warms once and forms a crude aspirin mixture. Collect its vial from the output shelf before taking it to the Purification Lab.
+    -> mentor_reaction_setup_menu
++ [I'll assemble the model.]
+    Test your proposal and revise one reported role or condition at a time. Failed checks leave the materials available for another attempt.
     -> END
 
 === senior_chemist_c ===
@@ -175,6 +186,10 @@ Hello. I am reviewing this table before the next group arrives.
         Pear-like and fruity, just like the note said. I'll come with you.
     - objective_complete and current_level == "room3_level3":
         Wintergreen-like! Nice work. I'll follow you to the next area.
+    - objective_complete and current_level == "room4_level1":
+        The model formed ethyl benzoate and water. The alcohol-derived group matches the target. Compare a new starting structure and donor role for aspirin in the next bay.
+    - objective_complete and current_level == "room4_level2":
+        The model formed crude aspirin and ethanoic acid. The ring oxygen remains attached while its hydrogen is replaced by an acetyl group; COOH remains. Collect the vial from the output shelf before taking the collected sample to the Purification Lab.
     - objective_complete:
         We can compare what we learned as we walk onward.
     - mistake_count == 0:
@@ -280,39 +295,55 @@ Hello. I am reviewing this table before the next group arrives.
         }
     - current_level == "room4_level1":
         {
-        - last_mistake == "room4_level1:after_run_drying":
-            That dries the sample after it forms. Would it change the reaction while it was running? # journal_hint:hint_room4_after_run_drying
-        - last_mistake == "room4_level1:open_flame":
-            Let's use the controlled heater. Those vapors shouldn't meet a flame. # journal_hint:hint_room4_open_flame
-        - last_mistake == "room4_level1:missing_water_collector":
-            That still brings the water back to the flask. Could it stay outside while the reaction runs? # journal_hint:hint_room4_missing_water_collector
-        - last_mistake == "room4_level1:missing_organic_return":
-            The trap is there, but the upper liquid has no way back yet. # journal_hint:hint_room4_missing_organic_return
-        - last_mistake == "room4_level1:unjoined_route":
-            Follow the line to the gap. Both ends of that piece need to meet the next ports. # journal_hint:hint_room4_unjoined_route
-        - last_mistake == "room4_level1:material_loss":
-            We're losing the useful liquid too. We want to keep the water out and bring the rest back. # journal_hint:hint_room4_material_loss
+        - last_mistake == "room4_level1:empty_alcohol":
+            The alcohol port is empty. Compare the candidates with the target's alcohol-derived group. # journal_hint:hint_room4_empty_alcohol
+        - last_mistake == "room4_level1:wrong_alcohol":
+            { mistake_count >= 2:
+                Compare the carbon count in the alcohol-derived group of each candidate with the target. # journal_hint:hint_room4_wrong_alcohol
+            - else:
+                The alcohol choice would give a different ester from the target; it can react, but the target group would differ. # journal_hint:hint_room4_wrong_alcohol
+            }
+        - last_mistake == "room4_level1:missing_catalyst":
+            The catalyst role is empty. A catalyst helps the modeled transfer without being either main reactant. # journal_hint:hint_room4_missing_catalyst
+        - last_mistake == "room4_level1:wrong_catalyst":
+            The catalyst role is occupied, but compare that material's purpose with the role this model needs. # journal_hint:hint_room4_wrong_catalyst
+        - last_mistake == "room4_level1:vessel_unprepared":
+            The inner reaction vessel holds the proposed mixture. Check whether it is seated inside the outer bath. # journal_hint:hint_room4_vessel_unprepared
+        - last_mistake == "room4_level1:heater_parked":
+            The heater is parked. Inspect the rail and marked stop under the bath for controlled warming. # journal_hint:hint_room4_heater_parked
         - else:
-            Let's trace the route together from the condenser outlet.
+            Inspect the latest status: which required role or condition is still absent?
         }
     - current_level == "room4_level2":
         {
-        - last_mistake == "room4_level2:propanoic_acid":
-            That acid chain looks a little short for butanoate. # journal_hint:hint_room4_propanoic_acid
-        - last_mistake == "room4_level2:phenethyl_alcohol":
-            This one has an extra carbon between the ring and its OH. Compare the other label. # journal_hint:hint_room4_phenethyl_alcohol
-        - last_mistake == "room4_level2:closed_condenser":
-            The top needs to stay open while we heat it. # journal_hint:hint_room4_closed_condenser
-        - last_mistake == "room4_level2:missing_water_collector":
-            That still brings the water back to the flask. Could it stay outside while the reaction runs? # journal_hint:hint_room4_missing_water_collector
-        - last_mistake == "room4_level2:missing_organic_return":
-            The trap is there, but the upper liquid has no way back yet. # journal_hint:hint_room4_missing_organic_return
-        - last_mistake == "room4_level2:unjoined_route":
-            Follow the line to the gap. Both ends of that piece need to meet the next ports. # journal_hint:hint_room4_unjoined_route
-        - last_mistake == "room4_level2:material_loss":
-            We're losing the useful liquid too. We want to keep the water out and bring the rest back. # journal_hint:hint_room4_material_loss
+        - last_mistake == "room4_level2:empty_starting_material":
+            The starting-material port is empty. Compare the candidate structures with the target blueprint before choosing. # journal_hint:hint_room4_empty_starting_material
+        - last_mistake == "room4_level2:wrong_starting_material":
+            { mistake_count >= 2:
+                Compare the ring-attached OH in the candidate structures with the target's oxygen connection. # journal_hint:hint_room4_wrong_starting_material
+            - else:
+                The starting structure lacks a group needed for the target change. Compare its ring groups with the target. # journal_hint:hint_room4_wrong_starting_material
+            }
+        - last_mistake == "room4_level2:empty_acetyl_donor":
+            The acetyl-donor port is empty. This second reactant role supplies the group that will attach. # journal_hint:hint_room4_empty_acetyl_donor
+        - last_mistake == "room4_level2:wrong_acetyl_donor":
+            { mistake_count >= 2:
+                Compare acetyl-transfer ability: trace the donor's carbonyl groups and connecting oxygen. Which structure supports this modeled route? # journal_hint:hint_room4_wrong_acetyl_donor
+            - else:
+                This donor choice does not support the modeled aspirin route. Compare its structure with the donor role. # journal_hint:hint_room4_wrong_acetyl_donor
+            }
+        - last_mistake == "room4_level2:missing_catalyst":
+            The catalyst role is empty. A catalyst is separate from the two main reactants. # journal_hint:hint_room4_missing_catalyst
+        - last_mistake == "room4_level2:wrong_catalyst":
+            The catalyst role is occupied, but compare that material's purpose with the role this model needs. # journal_hint:hint_room4_wrong_catalyst
+        - last_mistake == "room4_level2:bath_unplaced":
+            The outer warm-water bath is missing. Push it toward the marked support; its water stays outside the reaction vessel. # journal_hint:hint_room4_bath_unplaced
+        - last_mistake == "room4_level2:vessel_unprepared":
+            The bath is in place, but the inner vessel is not seated. Push the vessel toward the support so it rests inside the bath. # journal_hint:hint_room4_vessel_unprepared
+        - last_mistake == "room4_level2:heater_parked":
+            The heater is parked. Move it along the rail to the stop under the bath so it warms the water around the vessel. # journal_hint:hint_room4_heater_parked
         - else:
-            Let's follow the last setup from the condenser outlet.
+            Inspect the latest status: which required role or condition is still absent?
         }
     - else:
         What feature does the current station ask us to compare?

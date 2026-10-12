@@ -25,6 +25,10 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
     private void Awake()
     {
         ResolveComponents();
+        if (seeker != null)
+        {
+            seeker.drawGizmos = false;
+        }
         SetMovementEnabled(false);
     }
 
@@ -229,6 +233,9 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
             SetMovementEnabled(false);
             return false;
         }
+
+        // The graph boundary is drawn even when AstarPath.showNavGraphs is off.
+        grid.drawGizmos = false;
 
         Bounds bounds = area.Bounds;
         grid.is2D = true;
