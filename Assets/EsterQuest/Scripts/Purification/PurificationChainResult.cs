@@ -4,7 +4,8 @@ using System.Collections.Generic;
 public enum PurificationOutcome
 {
     AspirinIsolated, NoCrystalsAtFilter, UnseparatedSlurry, UnseparatedLiquid,
-    FiltrateCollected
+    FiltrateCollected, ThreeFractionsRouted, StrongBaseFirst, WeakBaseTwice,
+    WrongFractionLabels, FilterRetainsNothing, DistillationLeavesMixedResidue
 }
 
 public enum PurificationPhase

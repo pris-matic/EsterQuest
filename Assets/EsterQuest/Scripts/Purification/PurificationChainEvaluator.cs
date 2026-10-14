@@ -8,8 +8,8 @@ public static class PurificationChainEvaluator
         if (route == null) throw new ArgumentNullException(nameof(route));
         if (!PurificationRouteValidator.Validate(route).IsComplete)
             throw new InvalidOperationException("Connect the complete physical route before sending the sample.");
-        if (route.Stage != PurificationChainStage.AspirinIsolation)
-            throw new NotSupportedException("Extraction chemistry is evaluated by the next stage's rules.");
+        if (route.Stage == PurificationChainStage.Extraction)
+            return PurificationExtractionRules.Evaluate(route);
         return EvaluateAspirin(route);
     }
 
