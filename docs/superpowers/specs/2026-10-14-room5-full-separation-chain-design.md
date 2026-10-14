@@ -1,6 +1,6 @@
 # Room 5: full separation chain in two levels
 
-**Status:** Creator-approved core design, with a 2026-10-15 usability revision under review. The [implementation plan](../plans/2026-10-14-room5-full-separation-chain.md) will follow this revision; implementation has not started. This design supersedes the unimplemented [visible-valve redesign](2026-10-14-room5-visible-valve-redesign-design.md) and its implementation plan.
+**Status:** Creator-approved beginner revision, 2026-10-15. The [implementation plan](../plans/2026-10-14-room5-full-separation-chain.md) follows this revision; implementation has not started. This design supersedes the unimplemented [visible-valve redesign](2026-10-14-room5-visible-valve-redesign-design.md) and its implementation plan.
 
 ## Intent and Week 9 scope
 

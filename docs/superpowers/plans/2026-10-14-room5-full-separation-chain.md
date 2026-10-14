@@ -10,7 +10,7 @@
 
 **Spec:** [Room 5 full separation chain design](../specs/2026-10-14-room5-full-separation-chain-design.md).
 
-**Status:** Updated for the creator-approved beginner design on 2026-10-15; this revised implementation plan awaits creator review. The creator previously selected Native execution. No Room 5 game code or scene changes have been made under this plan yet.
+**Status:** Creator-approved beginner implementation plan, 2026-10-15. Native execution was previously selected. No Room 5 game code or scene changes have been made under this plan yet.
 
 ## Global Constraints
 
@@ -178,4 +178,4 @@ Check the XML test count and error count, plus the log tail, after every run. Ke
 
 ## Completion handoff
 
-Report what changed, which Unity test XML files completed with zero failures, what the 640×360 and 1920×1080 views showed, whether Task 0's control gate passed with a new player, and whether the final first-time-player chemistry test occurred. Keep the earlier visible-valve plan as superseded history. Native execution was previously selected; the revised plan needs creator review before implementation.
+Report what changed, which Unity test XML files completed with zero failures, what the 640×360 and 1920×1080 views showed, whether Task 0's control gate passed with a new player, and whether the final first-time-player chemistry test occurred. Keep the earlier visible-valve plan as superseded history. The revised plan is approved for the previously selected Native execution method when implementation resumes.
