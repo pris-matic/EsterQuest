@@ -5,7 +5,7 @@ Use this guide to check the built room, then give the observation sheet at the e
 ## Controls and entry
 
 - Senior Chemist D introduces each bay. The north-wall hint board and D's later conversation provide clues. Open a world bench with `E`; it opens a close-up rather than moving the sample by walking.
-- In the close-up, arrows or WASD move focus, `E` selects an output and then an input, and `Esc` cancels a selection or returns. A focused socket is yellow and a selected output is blue. Choose **Send sample** after the route is complete. The footer names the focused socket and its action. **Terms** explains aqueous, organic, retained solid, and filtrate on demand.
+- In the close-up, arrows or WASD move focus, `E` selects an output and then an input, and `Esc` cancels a selection or returns. A focused socket has a yellow outline and a selected output is blue; both cues remain visible when focus returns to the selected outlet. Choose **Send sample** after the route is complete. The footer names the focused socket and its action. **Terms** explains aqueous, organic, retained solid, and filtrate on demand.
 - To replace a connection, select its output again, then choose a different compatible input. Other links and wash choices remain in place. An incomplete or physically incompatible route must identify the missing or unsuitable connection before Send. A complete but chemically unsuitable route must run and show the material's actual destination.
 - The sample pauses at each meaningful step on its first run; press `E` to continue. Inspect the final result with `E` before closing the panel. The world **RESET** control clears the active bay's trial without using up the Room 4 vial.
 - The 5-2 build view has ten drawn endpoints, of which six fraction sockets take keyboard focus. The four fixed source and inter-pass endpoints show the path but do not ask for extra connections. After the first complete extraction result is viewed, **Other methods** appears in the focus order; cycle it to try the diagnostic filter or distillation route. Return to extraction to recover its edited washes and fraction links.
@@ -27,6 +27,8 @@ Successful route:
 | Filter before cooling | No aspirin crystals are caught at the filter; dissolved aspirin follows the liquid. |
 | Cool, then send directly to the receiver | Crystals form, but remain suspended in an unseparated slurry. |
 | Cool, filter, then collect filtrate | The vessel gets liquid; desired crystals remain on the filter. |
+| Cool, filter, then send liquid to the direct receiver | The receiver gets filtrate, while the crystals remain on the filter; it is not an unseparated slurry. |
+| Cool, filter, then connect both outlets to the product vessel | The crystals and impurity-containing filtrate mix again. This is a complete runnable route, but it cannot clear 5-1. |
 | Send the initial sample straight to the receiver | Dissolved product and impurities remain together. |
 
 After each wrong run, inspect the result, talk to D for a mistake-specific optional explanation, then use RESET and try again. Repeat the same error twice to check that D's optional clue becomes more explicit. No failed run should open the divider or consume the vial.

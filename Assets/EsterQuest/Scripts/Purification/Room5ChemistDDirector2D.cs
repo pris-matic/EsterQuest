@@ -104,6 +104,8 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
                     stem = "senior_d_room5_aspirin_bypass_liquid"; break;
                 case PurificationOutcome.FiltrateCollected:
                     stem = "senior_d_room5_aspirin_filtrate"; break;
+                case PurificationOutcome.MixedProductCollected:
+                    stem = "senior_d_room5_aspirin_mixed_product"; break;
                 default:
                     stem = "senior_d_room5_aspirin_fallback"; break;
             }

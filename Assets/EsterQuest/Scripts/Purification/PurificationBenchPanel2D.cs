@@ -331,10 +331,14 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         if (termsFocus != null) termsFocus.color = IsOpen && focus == controlStart + 1 ? FocusColor : ControlColor;
         if (methodFocus != null) methodFocus.color = IsOpen && focus == controlStart + 2 ? FocusColor : ControlColor;
         foreach (var pair in images)
+        {
             pair.Value.color = selected == pair.Key ? new Color32(45, 102, 219, 255) :
                 IsOpen && FocusedPort == pair.Key ? FocusColor :
                 selected.HasValue && IsCompatible(selected.Value, pair.Key) ? new Color32(66, 150, 124, 255) :
                 sockets.Contains(pair.Key) ? Editable : Fixed;
+            var outline = pair.Value.GetComponent<Outline>();
+            if (outline != null) outline.enabled = IsOpen && FocusedPort == pair.Key;
+        }
         if (lines != null)
         {
             for (int i = lines.childCount - 1; i >= 0; i--) DestroyUi(lines.GetChild(i).gameObject);
@@ -346,7 +350,8 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
                             ? new Color32(172, 188, 195, 255) : new Color32(86, 198, 199, 255));
         }
         SetFooter(!string.IsNullOrEmpty(message) ? message : FocusedPort.HasValue
-            ? Name(FocusedPort.Value) + (selected.HasValue ? " · E connect" : " · E select")
+            ? Name(FocusedPort.Value) + (IsOutput(FocusedPort.Value) ? " · E select" :
+                selected.HasValue ? " · E connect" : " · select an outlet first")
             : FocusedControlName(controlStart));
     }
 
@@ -482,6 +487,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         var graphic = item.GetComponent<Image>();
         if (graphic == null) return;
         images[port] = graphic;
+        if (focusable) EnsureFocusOutline(graphic);
         positions[port] = item.anchoredPosition;
         if (focusable) sockets.Add(port);
     }
@@ -562,9 +568,20 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     private void Socket(PurificationPortId port, string shortName, float x, float y, bool focusable)
     {
         images[port] = Box(build, port.ToString(), x, y, 84, 32, focusable ? Editable : Fixed);
+        if (focusable) EnsureFocusOutline(images[port]);
         positions[port] = new Vector2(x, y);
         if (focusable) sockets.Add(port);
         Label(build, port + "Label", shortName, x, y, 82, 30, 16);
+    }
+
+    private static void EnsureFocusOutline(Image graphic)
+    {
+        var outline = graphic.GetComponent<Outline>();
+        if (outline == null) outline = graphic.gameObject.AddComponent<Outline>();
+        outline.effectColor = FocusColor;
+        outline.effectDistance = new Vector2(3f, -3f);
+        outline.useGraphicAlpha = false;
+        outline.enabled = false;
     }
 
     private void Line(Vector2 start, Vector2 end, Color color)
@@ -660,6 +677,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
             case PurificationOutcome.UnseparatedSlurry: return "Crystals and liquid entered the receiver together.";
             case PurificationOutcome.UnseparatedLiquid: return "Liquid reached the receiver without isolation.";
             case PurificationOutcome.FiltrateCollected: return "Collected liquid is filtrate; crystals stayed on the filter.";
+            case PurificationOutcome.MixedProductCollected: return "Both filter outlets entered the vessel, mixing crystals with filtrate again.";
             case PurificationOutcome.StrongBaseFirst: return "Strong base pulled both acidic compounds into one water fraction.";
             case PurificationOutcome.WeakBaseTwice: return "Phenol stayed with methylbenzene after a second weak wash.";
             case PurificationOutcome.WrongFractionLabels: return "A jar label does not match the actual fraction it received.";
@@ -673,7 +691,11 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     {
         if (!ownsInput) return;
         if (player != null) player.enabled = oldPlayerEnabled;
-        if (interactor != null) interactor.enabled = oldInteractorEnabled;
+        if (interactor != null)
+        {
+            interactor.SuppressInteractionForCurrentFrame();
+            interactor.enabled = oldInteractorEnabled;
+        }
         ownsInput = false;
     }
     private void OnDisable() { RestoreInput(); }

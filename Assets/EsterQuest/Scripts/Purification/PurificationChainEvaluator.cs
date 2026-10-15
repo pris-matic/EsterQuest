@@ -62,6 +62,14 @@ public static class PurificationChainEvaluator
             }
             if (destination == PurificationPortId.DirectReceiverIn)
             {
+                if (filtered && cooled)
+                    return new PurificationChainResult(false, PurificationOutcome.FiltrateCollected,
+                        streams, steps.ToArray(),
+                        "The receiver collected liquid filtrate; aspirin crystals remain on the filter.");
+                if (filtered)
+                    return new PurificationChainResult(false, PurificationOutcome.NoCrystalsAtFilter,
+                        streams, steps.ToArray(),
+                        "The receiver collected filtrate with dissolved aspirin; no crystals formed on the filter.");
                 if (outlet == PurificationPortId.SourceOut || outlet == PurificationPortId.CoolOut)
                 {
                     streams = new [] { new PurificationStream(outlet, destination,
@@ -81,6 +89,13 @@ public static class PurificationChainEvaluator
                 if (!filtered || !cooled)
                     return new PurificationChainResult(false, PurificationOutcome.NoCrystalsAtFilter,
                         streams, steps.ToArray(), "The filter has no crystals: aspirin was still dissolved in the liquid.");
+                if (HasDestination(route, PurificationPortId.FilterSolidOut) &&
+                    Destination(route, PurificationPortId.FilterSolidOut) == PurificationPortId.AspirinProductIn &&
+                    HasDestination(route, PurificationPortId.FilterLiquidOut) &&
+                    Destination(route, PurificationPortId.FilterLiquidOut) == PurificationPortId.AspirinProductIn)
+                    return new PurificationChainResult(false, PurificationOutcome.MixedProductCollected,
+                        streams, steps.ToArray(),
+                        "Both filter outlets entered the product vessel: the crystals mixed with impurity-containing filtrate again.");
                 if (outlet == PurificationPortId.FilterLiquidOut)
                     return new PurificationChainResult(false, PurificationOutcome.FiltrateCollected,
                         streams, steps.ToArray(), "The vessel collected liquid filtrate; aspirin crystals remain on the filter.");

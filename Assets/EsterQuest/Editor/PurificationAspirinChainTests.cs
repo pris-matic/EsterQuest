@@ -106,6 +106,42 @@ public class PurificationAspirinChainTests
     }
 
     [Test]
+    public void SendingBothFilterOutletsToProductVesselCannotIsolateAspirin()
+    {
+        var result = PurificationChainEvaluator.Evaluate(Route(
+            Link(PurificationPortId.SourceOut, PurificationPortId.CoolIn),
+            Link(PurificationPortId.CoolOut, PurificationPortId.FilterIn),
+            Link(PurificationPortId.FilterSolidOut, PurificationPortId.AspirinProductIn),
+            Link(PurificationPortId.FilterLiquidOut, PurificationPortId.AspirinProductIn)));
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Outcome, Is.EqualTo(PurificationOutcome.MixedProductCollected));
+        Assert.That(result.Streams, Has.Some.Matches<PurificationStream>(
+            x => x.Destination == PurificationPortId.AspirinProductIn &&
+                 x.Phase == PurificationPhase.RetainedSolid));
+        Assert.That(result.Streams, Has.Some.Matches<PurificationStream>(
+            x => x.Destination == PurificationPortId.AspirinProductIn &&
+                 x.Phase == PurificationPhase.Filtrate &&
+                 (x.Components & PurificationComponent.SolubleImpurity) != 0));
+        Assert.That(result.Feedback.ToLowerInvariant(), Does.Contain("both"));
+    }
+
+    [Test]
+    public void FilteredLiquidSentToDirectReceiverIsFiltrateNotSlurry()
+    {
+        var result = PurificationChainEvaluator.Evaluate(Route(
+            Link(PurificationPortId.SourceOut, PurificationPortId.CoolIn),
+            Link(PurificationPortId.CoolOut, PurificationPortId.FilterIn),
+            Link(PurificationPortId.FilterLiquidOut, PurificationPortId.DirectReceiverIn)));
+        Assert.That(result.Success, Is.False);
+        Assert.That(result.Outcome, Is.EqualTo(PurificationOutcome.FiltrateCollected));
+        Assert.That(result.Streams, Has.Some.Matches<PurificationStream>(
+            x => x.Destination == PurificationPortId.DirectReceiverIn &&
+                 x.Phase == PurificationPhase.Filtrate &&
+                 (x.Components & PurificationComponent.SolubleImpurity) != 0));
+        Assert.That(result.Feedback.ToLowerInvariant(), Does.Contain("crystals remain on the filter"));
+    }
+
+    [Test]
     public void IncompleteRouteCannotBeEvaluated()
     {
         var route = Route(Link(PurificationPortId.SourceOut, PurificationPortId.CoolIn));

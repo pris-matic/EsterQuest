@@ -207,6 +207,49 @@ public class PurificationBenchPresentationTests
     }
 
     [Test]
+    public void FocusRemainsVisibleWhenItReturnsToTheSelectedOutlet()
+    {
+        panel.Open();
+        Assert.That(panel.Select(PurificationPortId.Extraction1AqueousOut), Is.True);
+        Assert.That(panel.FocusedPort, Is.EqualTo(PurificationPortId.BenzoateJarIn));
+        panel.MoveFocus(-1);
+        Assert.That(panel.FocusedPort, Is.EqualTo(PurificationPortId.Extraction1AqueousOut));
+        var socket = panel.transform.Find("BenchCanvas/BuildView/Extraction1AqueousOut")
+            ?.GetComponent<Image>();
+        Assert.That(socket, Is.Not.Null);
+        Assert.That((Color32)socket.color, Is.EqualTo(new Color32(45, 102, 219, 255)),
+            "The selected outlet should keep its selected fill.");
+        var focusOutline = socket.GetComponent<Outline>();
+        Assert.That(focusOutline, Is.Not.Null);
+        Assert.That(focusOutline.enabled, Is.True,
+            "Keyboard focus needs a visible outline even when the socket is selected.");
+        Assert.That(panel.FooterText.ToLowerInvariant(), Does.Contain("select"));
+        Assert.That(panel.FooterText.ToLowerInvariant(), Does.Not.Contain("connect"));
+        panel.MoveFocus(1);
+        Assert.That(focusOutline.enabled, Is.False);
+    }
+
+    [Test]
+    public void ClosingAfterRecoveryAcknowledgementSuppressesItsEPressForWorldInteraction()
+    {
+        ConnectExtraction();
+        panel.Open();
+        Assert.That(panel.PressSend(), Is.True);
+        while (bench.RunState == PurificationBenchRunState.StepPlayback)
+            Assert.That(panel.AdvanceStep(), Is.True);
+        panel.InspectResult();
+        Assert.That(bench.RunState, Is.EqualTo(PurificationBenchRunState.RecoveryCard));
+        bench.AcknowledgeRecoveryCard();
+        panel.Close();
+        Assert.That(panel.IsOpen, Is.False);
+        Assert.That(interactor.enabled, Is.True);
+        var field = typeof(PlayerInteractor2D).GetField("suppressInteractionFrame",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(field, Is.Not.Null);
+        Assert.That(field.GetValue(interactor), Is.EqualTo(Time.frameCount));
+    }
+
+    [Test]
     public void WashAndSendControlsHaveVisibleKeyboardFocus()
     {
         panel.Open();

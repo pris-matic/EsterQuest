@@ -50,6 +50,7 @@ public sealed class PurificationChainNarrativeTests
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.UnseparatedSlurry, "mixed"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.UnseparatedLiquid, "dissolved"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.FiltrateCollected, "filtrate"),
+            (PurificationChainStage.AspirinIsolation, PurificationOutcome.MixedProductCollected, "both"),
             (PurificationChainStage.Extraction, PurificationOutcome.StrongBaseFirst, "both"),
             (PurificationChainStage.Extraction, PurificationOutcome.WeakBaseTwice, "phenol"),
             (PurificationChainStage.Extraction, PurificationOutcome.WrongFractionLabels, "jar"),

@@ -284,6 +284,14 @@ You collected the filtrate, the liquid that passed through. The aspirin crystals
 The filtrate receiver again lacks the retained aspirin crystals. After the cooled slurry reaches the filter, compare the solid outlet with the liquid outlet and connect the one that contains your product.
 -> END
 
+=== senior_d_room5_aspirin_mixed_product ===
+Both filter outlets feed the product vessel. The crystals and filtrate have mixed again, so the vessel does not contain isolated aspirin.
+-> END
+
+=== senior_d_room5_aspirin_mixed_product_repeat ===
+Both outlets still feed the product vessel. Cooling formed crystals, and filtration separated them from liquid, but sending both streams to the same vessel undoes that separation. Follow only the solid outlet to collect the crystals.
+-> END
+
 === senior_d_room5_aspirin_fallback ===
 This stream still contains more than the fraction you want. Inspect what is dissolved, what is solid, and which outlet receives each part.
 -> END
