@@ -37,6 +37,12 @@ MonoBehaviour:
     section: 4
     unlockType: 1
     unlockId: disc_lesson_note
+  - entryId: disc_room2_intro
+    title: Reading Functional Groups
+    body: Identify a group from its atoms and bonds in the structure. A sample name alone is not evidence; inspect the connections around the group before submitting it.
+    section: 2
+    unlockType: 1
+    unlockId: disc_room2_intro
   - entryId: ResearchNote_CarboxylicAcid
     title: Carboxylic Acid Group
     body: "A carboxylic acid contains the functional group \u2013COOH.\n\nTo identify it, look for a carbon that is:\n\u2022 double-bonded to oxygen, C=O\n\u2022 bonded to \u2013OH\n\nBoth must be connected to the same carbon.\n\nExample:\nCH3\u2013COOH"
@@ -342,6 +348,12 @@ MonoBehaviour:
     section: 3
     unlockType: 1
     unlockId: disc_room4_intro
+  - entryId: disc_room4_inspection
+    title: Inspecting Reaction Outputs
+    body: A completed model run can produce a target, a different identified ester, or an unidentified trial mixture. In 4-1, present the ester to Senior Chemist C; showing the water by-product is optional. In 4-2, present the crude aspirin product, or the trial mixture after an unsuccessful run. Showing the ethanoic acid by-product is optional. Changing the setup invalidates the previous run's jars.
+    section: 2
+    unlockType: 1
+    unlockId: disc_room4_inspection
   - entryId: hint_room4_level1_wall
     title: "Guided Ester Repair"
     body: "The target is ethyl benzoate. Compare the alcohol-derived part of the target with the bottle structures. The bath and vessel are already arranged. Add an acid catalyst, warm the setup, then compare the product with the target."
@@ -462,3 +474,45 @@ MonoBehaviour:
     section: 1
     unlockType: 1
     unlockId: progress_room4_sample_delivered
+  - entryId: note_room5_arrival
+    title: "Purification Starts With a Crude Mixture"
+    body: "The vial delivered from the reaction setup contains crude aspirin in a liquid mixture. Making aspirin and isolating its crystals are different steps."
+    section: 2
+    unlockType: 1
+    unlockId: note_room5_arrival
+  - entryId: hint_room5_aspirin_chain
+    title: "Aspirin Separation Clue"
+    body: "A filter retains a solid, but dissolved aspirin travels with liquid. Look for a visible change in the sample before trying to collect crystals."
+    section: 4
+    unlockType: 1
+    unlockId: hint_room5_aspirin_chain
+  - entryId: hint_room5_extraction_chain
+    title: "Extraction Layers Clue"
+    body: "Benzoic acid and phenol respond differently to a mild base. Track which component enters the aqueous layer and which remains in the organic layer after each wash."
+    section: 4
+    unlockType: 1
+    unlockId: hint_room5_extraction_chain
+  - entryId: note_room5_aspirin_chain
+    title: "Cooling and Filtering Crude Aspirin"
+    body: "Cooling allowed aspirin crystals to form in the crude mixture. Filtration retained the solid crystals while liquid and much soluble material passed through as filtrate. Isolation alone does not establish analytical purity."
+    section: 2
+    unlockType: 0
+    unlockId: room5_level1
+  - entryId: progress_room5_aspirin_isolated
+    title: "Aspirin Crystals Collected"
+    body: "Inspected the result and collected the retained aspirin crystals. The next bench explores a different way to separate a mixture."
+    section: 1
+    unlockType: 0
+    unlockId: room5_level1
+  - entryId: note_room5_extraction_fractions
+    title: "Extraction Fractions and Later Recovery"
+    body: "A bicarbonate wash transferred benzoic acid to the aqueous layer as benzoate. A stronger hydroxide wash transferred phenol as phenoxide. Neutral methylbenzene remained in the organic layer. These jars contain fractions, not recovered pure original compounds. The recovery card shows that later acidification could convert benzoate and phenoxide back to their neutral acids; that recovery is not performed at this bench."
+    section: 2
+    unlockType: 0
+    unlockId: room5_level2
+  - entryId: progress_room5_extraction_routed
+    title: "Three Fractions Routed"
+    body: "Inspected and routed the aqueous benzoate, aqueous phenoxide, and organic methylbenzene fractions to matching jars. The route to the final chamber is open."
+    section: 1
+    unlockType: 0
+    unlockId: room5_level2

@@ -17,15 +17,20 @@ public sealed class PurificationHintBoard2D : InteractableObject
     public override void Interact(InteractionUI interactionUI)
     {
         if (bench == null || !bench.IsActiveBay) return;
-        bool deeper = bench.FailedAttempts >= 2;
-        string message = stage == PurificationChainStage.AspirinIsolation
-            ? deeper
-                ? "If the cooled sample shows crystals, they are the solid. A filter retains that solid while the liquid becomes filtrate."
-                : "A filter separates an existing solid from a liquid. What must happen before a dissolved substance can be retained?"
-            : deeper
-                ? "A strong base can move both acidic compounds into the same water fraction. Compare a milder wash before the stronger one."
-                : "The two acids do not respond equally to a mild base. Water and organic solvent form different layers; follow each layer.";
-        ReactionSetupReagent.Show(interactionUI, message);
+        ReactionSetupReagent.Show(interactionUI,
+            ConceptClueFor(stage, bench.FailedAttempts));
         JournalManager.Instance?.AddDiscovery(entryId);
+    }
+
+    public static string ConceptClueFor(PurificationChainStage stage, int failedAttempts)
+    {
+        if (stage == PurificationChainStage.AspirinIsolation)
+            return failedAttempts >= 2
+                ? "Cooling lets aspirin form visible solid crystals. A filter retains those crystals while liquid becomes filtrate; inspect which fraction holds the aspirin."
+                : "A filter retains a solid, but dissolved material passes through with liquid. What must change before aspirin can be held by the filter?";
+
+        return failedAttempts >= 2
+            ? "Bicarbonate can move benzoic acid into the aqueous layer as benzoate. Hydroxide can move phenol as phenoxide too. Neutral methylbenzene stays organic. Compare what each wash removes."
+            : "Benzoic acid and phenol respond differently to a mild base. Track what moves into the aqueous layer and what remains in the organic layer.";
     }
 }
