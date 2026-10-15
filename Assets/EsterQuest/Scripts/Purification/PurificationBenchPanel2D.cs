@@ -35,8 +35,8 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
 
     public bool IsOpen { get; private set; }
     public PurificationPanelView View => view;
-    public int VisibleEndpointCount => images.Count;
-    public int FocusableSocketCount => sockets.Count;
+    public int VisibleEndpointCount { get { RestoreSavedSockets(); return images.Count; } }
+    public int FocusableSocketCount { get { RestoreSavedSockets(); return sockets.Count; } }
     public PurificationPortId? SelectedOutput => selected;
     public PurificationPortId? FocusedPort => focus < sockets.Count ? sockets[focus] : (PurificationPortId?)null;
     public string FooterText => footer != null ? footer.text : message ?? "";
@@ -382,7 +382,11 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
 
     private void EnsureUi()
     {
-        if (canvas != null && builtStage == owner.Route.Stage) return;
+        if (canvas != null && (owner?.Route == null || builtStage == owner.Route.Stage))
+        {
+            RestoreSavedSockets();
+            return;
+        }
         if (canvas != null)
         {
             DestroyUi(canvas.gameObject);
@@ -409,12 +413,54 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         result = Container(root, "ResultView");
         terms = Container(root, "TermsView");
         recovery = Container(root, "RecoveryView");
-        Box(root, "FooterBacking", 0, -156, 640, 48, Card);
-        footer = Label(root, "FocusedPortFooter", "Arrows/WASD focus · E choose · Esc back", 0, -156, 610, 43, 16);
+        Box(root, "FooterBacking", 0, -162, 640, 36, Card);
+        footer = Label(root, "FocusedPortFooter", "Arrows/WASD focus · E choose · Esc back", 0, -162, 610, 32, 16);
         BuildBuildView(); BuildResultView(); BuildTermsView(); BuildRecoveryView();
         view = PurificationPanelView.Build;
         ApplyView();
         obj.SetActive(false);
+    }
+
+    private void RestoreSavedSockets()
+    {
+        if (canvas == null || images.Count != 0) return;
+        if (build == null) build = canvas.transform.Find("BuildView") as RectTransform;
+        if (build == null) return;
+        if (builtStage == PurificationChainStage.Extraction)
+        {
+            RestoreSocket(PurificationPortId.SourceOut, false);
+            RestoreSocket(PurificationPortId.Extraction1In, false);
+            RestoreSocket(PurificationPortId.Extraction1OrganicOut, false);
+            RestoreSocket(PurificationPortId.Extraction2In, false);
+            RestoreSocket(PurificationPortId.Extraction1AqueousOut, true);
+            RestoreSocket(PurificationPortId.BenzoateJarIn, true);
+            RestoreSocket(PurificationPortId.Extraction2AqueousOut, true);
+            RestoreSocket(PurificationPortId.PhenoxideJarIn, true);
+            RestoreSocket(PurificationPortId.Extraction2OrganicOut, true);
+            RestoreSocket(PurificationPortId.MethylbenzeneJarIn, true);
+        }
+        else
+        {
+            RestoreSocket(PurificationPortId.SourceOut, true);
+            RestoreSocket(PurificationPortId.CoolIn, true);
+            RestoreSocket(PurificationPortId.CoolOut, true);
+            RestoreSocket(PurificationPortId.FilterIn, true);
+            RestoreSocket(PurificationPortId.FilterSolidOut, true);
+            RestoreSocket(PurificationPortId.FilterLiquidOut, true);
+            RestoreSocket(PurificationPortId.DirectReceiverIn, true);
+            RestoreSocket(PurificationPortId.AspirinProductIn, true);
+        }
+    }
+
+    private void RestoreSocket(PurificationPortId port, bool focusable)
+    {
+        var item = build.Find(port.ToString()) as RectTransform;
+        if (item == null) return;
+        var graphic = item.GetComponent<Image>();
+        if (graphic == null) return;
+        images[port] = graphic;
+        positions[port] = item.anchoredPosition;
+        if (focusable) sockets.Add(port);
     }
 
     private void BuildBuildView()
