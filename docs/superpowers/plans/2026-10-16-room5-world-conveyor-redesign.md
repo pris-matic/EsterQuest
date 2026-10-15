@@ -10,6 +10,8 @@
 
 **Spec:** [Approved Room 5 world conveyor design](../specs/2026-10-16-room5-world-conveyor-redesign-design.md), extending the [full separation-chain design](../specs/2026-10-14-room5-full-separation-chain-design.md).
 
+**Status:** Creator-approved plan, 2026-10-16. Native execution was selected for the earlier Room 5 plan and remains the execution method when implementation starts.
+
 ## Global Constraints
 
 - Preserve `room5_level1`, `room5_level2`, `Room4CrudeState.Delivered`, Chemist D, journal unlocks, per-bay cameras, closing divider, and `AspirinApplicationChamber` transition.
