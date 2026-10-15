@@ -1,6 +1,6 @@
 # Room 5 world conveyor redesign
 
-**Status:** Design sections approved 2026-10-16; written spec awaiting creator review. This replaces the Room 5 port-control and world-presentation sections of the [full separation-chain spec](2026-10-14-room5-full-separation-chain-design.md). Its chemistry, learning goals, dialogue, journal, and progression requirements remain in force.
+**Status:** Creator-approved written spec, 2026-10-16. This replaces the Room 5 port-control and world-presentation sections of the [full separation-chain spec](2026-10-14-room5-full-separation-chain-design.md). Its chemistry, learning goals, dialogue, journal, and progression requirements remain in force.
 
 ## Intent
 
