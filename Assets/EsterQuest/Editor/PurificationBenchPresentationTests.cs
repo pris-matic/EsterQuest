@@ -169,7 +169,9 @@ public class PurificationBenchPresentationTests
         presenter.ShowStep(result.Steps[0], () => callbacks++);
         Assert.That(callbacks, Is.EqualTo(1));
         Assert.That(presenter.VisibleStreamLabels, Is.GreaterThanOrEqualTo(2));
-        Assert.That(panel.FooterText, Does.Contain("Pass 1"));
+        Assert.That(panel.transform.Find("BenchCanvas/ResultView/ResultTitle")
+            .GetComponent<TextMeshProUGUI>().text, Does.Contain("Pass 1"));
+        Assert.That(panel.FooterText, Is.EqualTo("E continue to the next step"));
     }
 
     [Test]

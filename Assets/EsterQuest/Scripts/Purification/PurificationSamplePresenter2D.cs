@@ -77,7 +77,7 @@ public sealed class PurificationSamplePresenter2D : MonoBehaviour, IPurification
             label.text = stream.Outlet.ToString();
             label.fontSize = 16;
             label.alignment = TextAlignmentOptions.Center;
-            label.color = Color.white;
+            PurificationBenchPanel2D.StyleBenchLabel(label);
             movingSymbols.Add(obj);
             transforms.Add(rect);
         }

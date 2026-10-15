@@ -32,6 +32,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     private static readonly Color Editable = new Color32(54, 112, 132, 255);
     private static readonly Color FocusColor = new Color32(244, 199, 65, 255);
     private static readonly Color ControlColor = new Color32(68, 91, 106, 255);
+    private static Material lightTextMaterial;
 
     public bool IsOpen { get; private set; }
     public PurificationPanelView View => view;
@@ -189,7 +190,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         resultTitle.text = step.Caption;
         ShowCards(step.StreamsAfterStep);
         resultCause.text = "Follow each labeled stream to its outlet.";
-        SetFooter(step.Caption + " · E continue");
+        SetFooter("E continue to the next step");
     }
 
     public void RenderResult(PurificationChainResult evaluated)
@@ -385,6 +386,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         if (canvas != null && (owner?.Route == null || builtStage == owner.Route.Stage))
         {
             RestoreSavedSockets();
+            EnsureReadableText();
             return;
         }
         if (canvas != null)
@@ -418,7 +420,28 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         BuildBuildView(); BuildResultView(); BuildTermsView(); BuildRecoveryView();
         view = PurificationPanelView.Build;
         ApplyView();
+        EnsureReadableText();
         obj.SetActive(false);
+    }
+
+    private void EnsureReadableText()
+    {
+        if (canvas == null) return;
+        foreach (var label in canvas.GetComponentsInChildren<TextMeshProUGUI>(true))
+            StyleBenchLabel(label);
+    }
+
+    internal static void StyleBenchLabel(TextMeshProUGUI label)
+    {
+        if (label == null) return;
+        if (lightTextMaterial == null)
+        {
+            var source = label.fontSharedMaterial ?? TMP_Settings.defaultFontAsset.material;
+            lightTextMaterial = new Material(source) { name = "Room 5 bench text" };
+            lightTextMaterial.SetColor(ShaderUtilities.ID_FaceColor, Color.white);
+        }
+        label.fontSharedMaterial = lightTextMaterial;
+        label.color = Color.white;
     }
 
     private void RestoreSavedSockets()

@@ -91,6 +91,53 @@ public sealed class CohesionSavedSceneRegressionTests
         }
     }
 
+    [Test]
+    public void RoomFiveCameraZonesAndLabmateRoutesReachBothBenchAreas()
+    {
+        Scene lab = EditorSceneManager.OpenScene(
+            "Assets/EsterQuest/Scenes/Rooms/PurificationLab.unity",
+            OpenSceneMode.Additive);
+        try
+        {
+            Transform first = Find(lab, "Room5_Level1");
+            Transform second = Find(lab, "Room5_Level2");
+            RoomCameraZone2D firstZone = Find(lab, "CameraZone_room5_1")
+                .GetComponent<RoomCameraZone2D>();
+            RoomCameraZone2D secondZone = Find(lab, "CameraZone_room5_2")
+                .GetComponent<RoomCameraZone2D>();
+            Assert.That(firstZone.Contains(first.Find("BenchArtSlot").position), Is.True);
+            Assert.That(firstZone.Contains(second.Find("BenchArtSlot").position), Is.False);
+            Assert.That(secondZone.Contains(second.Find("BenchArtSlot").position), Is.True);
+            Assert.That(secondZone.Contains(first.Find("BenchArtSlot").position), Is.False);
+            Assert.That(firstZone.VisibleWallBounds, Is.Not.Null);
+            Assert.That(secondZone.VisibleWallBounds, Is.Not.Null);
+
+            Transform routes = Find(lab, "Room5_FellowLabmate_Routes");
+            AssertApproach(routes, "room5_level1", first, new Vector2(15f, -10f));
+            AssertApproach(routes, "room5_level2", second, new Vector2(44f, -10f));
+        }
+        finally
+        {
+            EditorSceneManager.CloseScene(lab, true);
+        }
+    }
+
+    private static void AssertApproach(Transform routes, string levelId, Transform bay,
+        Vector2 exitApproach)
+    {
+        FellowLabmateRoute2D route = routes.Find("Route_" + levelId)
+            .GetComponent<FellowLabmateRoute2D>();
+        Assert.That(route.Validate(out string issue), Is.True, issue);
+        Assert.That(route.Contains(bay.Find("BenchArtSlot").position), Is.True);
+        Assert.That(route.Contains(bay.Find("InspectResult").position), Is.True);
+        Vector2 hintApproach = bay.Find("ConceptHintBoard").position +
+            Vector3.down * 1.6f;
+        Assert.That(route.Contains(hintApproach), Is.True,
+            "Labmate must reach a point just below the wall hint.");
+        Assert.That(route.Contains(exitApproach), Is.True,
+            "Labmate must approach the bay exit.");
+    }
+
     private static Transform Find(Scene scene, string name)
     {
         foreach (GameObject root in scene.GetRootGameObjects())
