@@ -5,7 +5,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class PurificationLabSceneTests
 {
@@ -33,9 +32,11 @@ public class PurificationLabSceneTests
             Assert.That(bay, Is.Not.Null, name);
             Assert.That(bay.GetComponent<PurificationBenchController2D>(), Is.Not.Null, name);
             Assert.That(bay.Find("BenchArtSlot"), Is.Not.Null, name);
-            Assert.That(bay.Find("BenchPanel")?.GetComponent<PurificationBenchPanel2D>(), Is.Not.Null, name);
+            Assert.That(bay.Find("BenchPanel"), Is.Null, name);
             Assert.That(bay.Find("SampleArtSlot"), Is.Not.Null, name);
-            Assert.That(bay.Find("InspectResult")?.GetComponent<PurificationSampleWindow2D>(), Is.Not.Null, name);
+            Assert.That(bay.Find("ChemistDInspectionTable")
+                ?.GetComponent<Room5InspectionTable2D>(), Is.Not.Null, name);
+            Assert.That(bay.Find("InspectResult"), Is.Null, name);
             Assert.That(bay.Find("ConceptHintBoard")?.GetComponent<PurificationHintBoard2D>(), Is.Not.Null, name);
             Assert.That(bay.Find("ResetTrial")?.GetComponent<PurificationResetControl2D>(), Is.Not.Null, name);
             Assert.That(bay.Find("ControlTrack"), Is.Null, name);
@@ -44,28 +45,31 @@ public class PurificationLabSceneTests
             Assert.That(bay.Find("ConceptHintBoard").position.y, Is.GreaterThan(10f));
         }
         Assert.That(Find("Room5_Level1").transform.Find("ProductCollectionSlot")
-            ?.GetComponent<PurificationProductCollector2D>(), Is.Not.Null);
+            ?.GetComponent<PurificationResultSample2D>(), Is.Not.Null);
         Transform second = Find("Room5_Level2").transform;
-        Assert.That(second.Find("BenzoateReceiverArtSlot"), Is.Not.Null);
-        Assert.That(second.Find("PhenoxideReceiverArtSlot"), Is.Not.Null);
-        Assert.That(second.Find("OrganicReceiverArtSlot"), Is.Not.Null);
-        Assert.That(second.Find("OtherMethodsControl"), Is.Not.Null);
+        Assert.That(second.Find("WorkupResultShelf")
+            ?.GetComponent<PurificationResultSample2D>(), Is.Not.Null);
+        Assert.That(second.Find("WorkupPreFilter"), Is.Not.Null);
+        Assert.That(second.Find("WorkupFunnel"), Is.Not.Null);
+        Assert.That(second.Find("WorkupDryer"), Is.Not.Null);
+        Assert.That(second.Find("WorkupDistillation"), Is.Not.Null);
         Assert.That(Find("SeniorChemistD")?.GetComponent<Room5ChemistDDirector2D>(), Is.Not.Null);
         Assert.That(Find("CameraZone_room5_1")?.GetComponent<RoomCameraZone2D>(), Is.Not.Null);
         Assert.That(Find("CameraZone_room5_2")?.GetComponent<RoomCameraZone2D>(), Is.Not.Null);
     }
 
     [Test]
-    public void BenchAndInspectionHaveDeliberatelySeparateInteractionPositions()
+    public void PhysicalSourceAndInspectionHaveDeliberatelySeparateInteractionPositions()
     {
         foreach (string bayName in new[] { "Room5_Level1", "Room5_Level2" })
         {
             Transform bay = Find(bayName).transform;
-            Transform bench = bay.Find("BenchArtSlot");
-            Transform inspect = bay.Find("InspectResult");
+            Transform bench = bay.Find("SourceStation");
+            Transform inspect = bay.Find("ChemistDInspectionTable");
             Assert.That(Vector2.Distance(bench.position, inspect.position), Is.GreaterThan(2.5f));
-            Assert.That(bench.GetComponent<PurificationBenchInteractable2D>(), Is.Not.Null);
-            Assert.That(bench.GetComponent<BoxCollider2D>().isTrigger, Is.True);
+            Assert.That(bench.Find("FeedSelector") != null || bayName == "Room5_Level2", Is.True);
+            Assert.That(bay.Find("BenchArtSlot")
+                .GetComponent<PurificationBenchInteractable2D>(), Is.Null);
             Assert.That(inspect.GetComponent<BoxCollider2D>().isTrigger, Is.True);
         }
         Transform first = Find("Room5_Level1").transform;
@@ -78,25 +82,22 @@ public class PurificationLabSceneTests
     }
 
     [Test]
-    public void CloseUpAt640HasReadablePortsCardsAndUnobscuredSend()
+    public void PhysicalResultJarAndCheckingTableReplaceMonitorAndModalCanvas()
     {
-        var panel = Find("Room5_Level2").transform.Find("BenchPanel")
-            .GetComponent<PurificationBenchPanel2D>();
-        Assert.That(panel.VisibleEndpointCount, Is.EqualTo(10));
-        Assert.That(panel.FocusableSocketCount, Is.EqualTo(6));
-        Transform canvas = panel.transform.Find("BenchCanvas");
-        Assert.That(canvas, Is.Not.Null);
-        Assert.That(canvas.GetComponent<CanvasScaler>().referenceResolution,
-            Is.EqualTo(new Vector2(640, 360)));
-        var send = canvas.Find("BuildView/SendSample").GetComponent<RectTransform>();
-        var footer = canvas.Find("FooterBacking").GetComponent<RectTransform>();
-        Assert.That(send.anchoredPosition.y - send.sizeDelta.y / 2,
-            Is.GreaterThan(footer.anchoredPosition.y + footer.sizeDelta.y / 2),
-            "The footer must not cover SEND SAMPLE at 640x360.");
-        for (int i = 0; i < 3; i++)
-            Assert.That(canvas.Find("ResultView/FractionCard" + i), Is.Not.Null);
-        foreach (TMP_Text label in panel.GetComponentsInChildren<TMP_Text>(true))
-            Assert.That(label.fontSize, Is.GreaterThanOrEqualTo(16), label.name);
+        foreach (string bayName in new[] { "Room5_Level1", "Room5_Level2" })
+        {
+            Transform bay = Find(bayName).transform;
+            Assert.That(bay.Find("BenchPanel"), Is.Null);
+            Transform result = bay.Find(bayName == "Room5_Level1"
+                ? "ProductCollectionSlot" : "WorkupResultShelf");
+            Assert.That(result.GetComponent<PurificationResultSample2D>(), Is.Not.Null);
+            Assert.That(result.GetComponent<BoxCollider2D>().isTrigger, Is.True);
+            Assert.That(bay.Find("ChemistDInspectionTable")
+                ?.GetComponent<Room5InspectionTable2D>(), Is.Not.Null);
+            Assert.That(bay.Find("InspectResult"), Is.Null);
+            Assert.That(bay.Find("ObservationCaption")?.GetComponent<TextMeshPro>(),
+                Is.Not.Null);
+        }
     }
 
     [Test]

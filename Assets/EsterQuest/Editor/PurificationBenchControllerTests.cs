@@ -57,13 +57,13 @@ public class PurificationBenchControllerTests
         Assert.That(bench.TryConnect(output, input, out var issue), Is.True, issue);
     }
 
-    void CorrectExtraction()
+    void CorrectWorkup()
     {
-        bench.SetWash(1, PurificationWash.Bicarbonate);
-        bench.SetWash(2, PurificationWash.Hydroxide);
-        Connect(PurificationPortId.Extraction1AqueousOut, PurificationPortId.BenzoateJarIn);
-        Connect(PurificationPortId.Extraction2AqueousOut, PurificationPortId.PhenoxideJarIn);
-        Connect(PurificationPortId.Extraction2OrganicOut, PurificationPortId.MethylbenzeneJarIn);
+        bench.WorkupChoices.SetPreFilter(WorkupUseChoice.Bypass);
+        bench.WorkupChoices.SetWash(WorkupWashChoice.Bicarbonate);
+        bench.WorkupChoices.SetOutlet(WorkupOutletChoice.Organic);
+        bench.WorkupChoices.SetDrying(WorkupUseChoice.Use);
+        bench.WorkupChoices.SetDistillation(WorkupUseChoice.Bypass);
     }
 
     [Test]
@@ -93,7 +93,7 @@ public class PurificationBenchControllerTests
     }
 
     [Test]
-    public void SuccessfulAspirinRunRequiresViewingAndCollectingTheSolid()
+    public void SuccessfulAspirinRunRequiresDToFinishCheckingTheJar()
     {
         Configure(PurificationChainStage.AspirinIsolation);
         progress.SetRoom4CrudeState(Room4CrudeState.Delivered);
@@ -109,9 +109,10 @@ public class PurificationBenchControllerTests
         Assert.That(bench.AdvanceRunStep(), Is.True);
         Assert.That(bench.RunState, Is.EqualTo(PurificationBenchRunState.AwaitingInspection));
         Assert.That(bench.IsCompleted, Is.False);
-        Assert.That(bench.TryCollectAspirin(), Is.False);
-        bench.MarkResultInspected();
-        Assert.That(bench.TryCollectAspirin(), Is.True);
+        Assert.That(bench.TryPickUp(out var sample), Is.True);
+        Assert.That(bench.BeginPresentation(sample.RunVersion), Is.True);
+        Assert.That(bench.IsCompleted, Is.False);
+        Assert.That(bench.FinishPresentation(sample.RunVersion), Is.True);
         Assert.That(bench.IsCompleted, Is.True);
         Assert.That(progress.IsLevelCleared("room5_level1"), Is.True);
     }
@@ -127,87 +128,92 @@ public class PurificationBenchControllerTests
         Assert.That(bench.TrySend(), Is.True);
         Assert.That(bench.AdvanceRunStep(), Is.True);
         Assert.That(observed, Is.EqualTo(PurificationOutcome.UnseparatedLiquid));
+        Assert.That(bench.FailedAttempts, Is.Zero);
+        Assert.That(bench.TryPickUp(out var sample), Is.True);
+        Assert.That(bench.BeginPresentation(sample.RunVersion), Is.True);
+        Assert.That(bench.FinishPresentation(sample.RunVersion), Is.True);
         Assert.That(bench.FailedAttempts, Is.EqualTo(1));
-        bench.MarkResultInspected();
         Assert.That(progress.IsLevelCleared("room5_level1"), Is.False);
         bench.ResetTrial();
         Assert.That(bench.RunState, Is.EqualTo(PurificationBenchRunState.Editing));
     }
 
     [Test]
-    public void IncompleteExtractionDoesNotCountAsAFailedChemistryRun()
+    public void IncompleteWorkupNamesFirstMissingLeverWithoutCountingAFailure()
     {
         Configure(PurificationChainStage.Extraction);
         Assert.That(bench.TrySend(), Is.False);
         Assert.That(bench.FailedAttempts, Is.Zero);
-        bench.SetSourceMethod(PurificationSourceMethod.Filter);
-        Assert.That(bench.Route.SourceMethod, Is.EqualTo(PurificationSourceMethod.Extraction));
+        Assert.That(bench.WorkupChoices.FirstMissing,
+            Is.EqualTo(PurificationEsterControlId.PreFilter));
     }
 
     [Test]
-    public void WrongExtractionResultUnlocksMethodsAndTracksConsecutiveReason()
+    public void WrongWorkupRequiresDCheckAndTracksConsecutiveReason()
     {
         Configure(PurificationChainStage.Extraction);
-        CorrectExtraction();
-        bench.SetWash(1, PurificationWash.Hydroxide);
-        PurificationOutcome observed = PurificationOutcome.ThreeFractionsRouted;
+        CorrectWorkup();
+        bench.WorkupChoices.SetWash(WorkupWashChoice.Water);
+        PurificationOutcome observed = PurificationOutcome.EsterPurified;
         int repeats = 0;
         bench.ResultShown += (outcome, count) => { observed = outcome; repeats = count; };
         Assert.That(bench.TrySend(), Is.True);
-        Assert.That(bench.AdvanceRunStep(), Is.True);
-        Assert.That(bench.AdvanceRunStep(), Is.True);
-        Assert.That(observed, Is.EqualTo(PurificationOutcome.StrongBaseFirst));
+        for (int i = 0; i < 4; i++) Assert.That(bench.AdvanceRunStep(), Is.True);
+        Assert.That(observed, Is.EqualTo(PurificationOutcome.EsterResidualAcid));
         Assert.That(repeats, Is.EqualTo(1));
-        Assert.That(bench.OtherMethodsAvailable, Is.False);
-        bench.MarkResultInspected();
-        Assert.That(bench.OtherMethodsAvailable, Is.True);
-        bench.ResetTrial();
-        CorrectExtraction();
-        bench.SetWash(1, PurificationWash.Hydroxide);
+        Assert.That(bench.FailedAttempts, Is.Zero);
+        Assert.That(bench.TryPickUp(out var sample), Is.True);
+        Assert.That(bench.BeginPresentation(sample.RunVersion), Is.True);
+        Assert.That(bench.FinishPresentation(sample.RunVersion), Is.True);
+        Assert.That(bench.FailedAttempts, Is.EqualTo(1));
         Assert.That(bench.TrySend(), Is.True);
-        bench.AdvanceRunStep(); bench.AdvanceRunStep();
+        for (int i = 0; i < 4; i++) bench.AdvanceRunStep();
         Assert.That(repeats, Is.EqualTo(2));
-        Assert.That(bench.FailedAttempts, Is.EqualTo(2));
-        bench.MarkResultInspected();
-        bench.ResetTrial();
-        CorrectExtraction();
-        bench.SetWash(2, PurificationWash.Bicarbonate);
-        Assert.That(bench.TrySend(), Is.True);
-        bench.AdvanceRunStep(); bench.AdvanceRunStep();
-        Assert.That(observed, Is.EqualTo(PurificationOutcome.WeakBaseTwice));
-        Assert.That(repeats, Is.EqualTo(1));
     }
 
     [Test]
-    public void ReturningFromOtherMethodRetainsEditedExtractionChoices()
+    public void ResetInvalidatesThePreviousResultJar()
     {
         Configure(PurificationChainStage.Extraction);
-        CorrectExtraction();
-        bench.SetWash(1, PurificationWash.Hydroxide);
+        CorrectWorkup();
         Assert.That(bench.TrySend(), Is.True);
-        bench.AdvanceRunStep(); bench.AdvanceRunStep(); bench.MarkResultInspected();
+        for (int i = 0; i < 4; i++) bench.AdvanceRunStep();
+        Assert.That(bench.TryPickUp(out var sample), Is.True);
         bench.ResetTrial();
-        CorrectExtraction();
-        bench.SetSourceMethod(PurificationSourceMethod.Filter);
-        Assert.That(bench.Route.SourceMethod, Is.EqualTo(PurificationSourceMethod.Filter));
-        bench.SetSourceMethod(PurificationSourceMethod.Extraction);
-        Assert.That(bench.Route.FirstWash, Is.EqualTo(PurificationWash.Bicarbonate));
-        Assert.That(bench.Route.SecondWash, Is.EqualTo(PurificationWash.Hydroxide));
-        Assert.That(PurificationRouteValidator.Validate(bench.Route).IsComplete, Is.True);
+        Assert.That(sample.IsCurrent, Is.False);
+        Assert.That(bench.BeginPresentation(sample.RunVersion), Is.False);
+        Assert.That(bench.WorkupChoices.FirstMissing,
+            Is.EqualTo(PurificationEsterControlId.PreFilter));
     }
 
     [Test]
-    public void ThreeFractionsNeedResultInspectionAndRecoveryCardAcknowledgement()
+    public void FreshProjectedRouteReplacesOldLinksWhileEditing()
+    {
+        Configure(PurificationChainStage.AspirinIsolation);
+        var first = new PurificationChainRoute(PurificationChainStage.AspirinIsolation);
+        first.TryConnect(PurificationPortId.SourceOut, PurificationPortId.CoolIn, out _);
+        var second = new PurificationChainRoute(PurificationChainStage.AspirinIsolation);
+        second.TryConnect(PurificationPortId.SourceOut, PurificationPortId.DirectReceiverIn, out _);
+        MethodInfo replace = typeof(PurificationBenchController2D).GetMethod("ReplaceEditingRoute");
+        Assert.That(replace, Is.Not.Null);
+        Assert.That(replace.Invoke(bench, new object[] { first }), Is.EqualTo(true));
+        Assert.That(replace.Invoke(bench, new object[] { second }), Is.EqualTo(true));
+        Assert.That(bench.Route.Links.Count, Is.EqualTo(1));
+        Assert.That(bench.Route.Links[0].Input, Is.EqualTo(PurificationPortId.DirectReceiverIn));
+    }
+
+    [Test]
+    public void CorrectWorkupNeedsOneJarAndDDialogueEnd()
     {
         Configure(PurificationChainStage.Extraction);
-        CorrectExtraction();
+        CorrectWorkup();
         Assert.That(bench.TrySend(), Is.True);
-        bench.AdvanceRunStep(); bench.AdvanceRunStep();
+        for (int i = 0; i < 4; i++) bench.AdvanceRunStep();
         Assert.That(bench.IsCompleted, Is.False);
-        bench.MarkResultInspected();
-        Assert.That(bench.RunState, Is.EqualTo(PurificationBenchRunState.RecoveryCard));
+        Assert.That(bench.TryPickUp(out var sample), Is.True);
+        Assert.That(bench.BeginPresentation(sample.RunVersion), Is.True);
         Assert.That(progress.IsLevelCleared("room5_level2"), Is.False);
-        bench.AcknowledgeRecoveryCard();
+        Assert.That(bench.FinishPresentation(sample.RunVersion), Is.True);
         Assert.That(bench.IsCompleted, Is.True);
         Assert.That(progress.IsLevelCleared("room5_level2"), Is.True);
     }
@@ -219,7 +225,7 @@ public class PurificationBenchControllerTests
         progress.CompleteLevel("room5_level2");
         bench.Configure(PurificationChainStage.Extraction, "room5_level2", presenter);
         Assert.That(bench.IsCompleted, Is.True);
-        Assert.That(bench.LastResult.Outcome, Is.EqualTo(PurificationOutcome.ThreeFractionsRouted));
+        Assert.That(bench.LastResult.Outcome, Is.EqualTo(PurificationOutcome.EsterPurified));
         bench.ResetTrial();
         Assert.That(bench.RunState, Is.EqualTo(PurificationBenchRunState.Completed));
     }

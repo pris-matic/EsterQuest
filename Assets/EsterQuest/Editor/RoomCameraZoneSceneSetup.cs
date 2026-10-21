@@ -91,12 +91,13 @@ public static class RoomCameraZoneSceneSetup
                 Add(parent.transform, "room4_2", 18f, 46.5f, -15.5f, 12.5f);
                 break;
             case "PurificationLab":
-                Add(parent.transform, "purification", -10.5f, 10.5f, -7.5f, 7.5f);
+                Add(parent.transform, "room5_1", -14.5f, 22f, -18.5f, 12.5f);
+                Add(parent.transform, "room5_2", 22f, 62.5f, -18.5f, 12.5f);
                 if (parent.GetComponent<PurificationCrudeReceipt2D>() == null)
                     parent.AddComponent<PurificationCrudeReceipt2D>();
                 break;
             case "AspirinApplicationChamber":
-                Add(parent.transform, "application", -10f, 10f, -7.5f, 7.5f);
+                Add(parent.transform, "application", -30f, 30f, -24f, 16f);
                 break;
             default: throw new InvalidOperationException("Unexpected room scene: " + scene.name);
         }

@@ -3,11 +3,26 @@ using UnityEngine;
 public sealed class PurificationResetControl2D : InteractableObject
 {
     [SerializeField] private PurificationBenchController2D bench;
+    [SerializeField] private PurificationWorldRoute2D worldRoute;
+    [SerializeField] private PurificationConveyorController2D conveyor;
 
     public void Configure(PurificationBenchController2D owner)
     {
         bench = owner;
         promptText = "Press E to reset the purification trial";
+    }
+
+    public void Configure(PurificationBenchController2D owner, PurificationWorldRoute2D route)
+    {
+        Configure(owner);
+        worldRoute = route;
+    }
+
+    public void Configure(PurificationBenchController2D owner, PurificationWorldRoute2D route,
+        PurificationConveyorController2D choices)
+    {
+        Configure(owner, route);
+        conveyor = choices;
     }
 
     public override void Interact(InteractionUI interactionUI)
@@ -20,5 +35,7 @@ public sealed class PurificationResetControl2D : InteractableObject
             return;
         }
         bench.ResetTrial();
+        conveyor?.ResetChoices();
+        worldRoute?.ClearSelection();
     }
 }

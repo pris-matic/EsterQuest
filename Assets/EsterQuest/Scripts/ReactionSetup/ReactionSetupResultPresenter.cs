@@ -9,6 +9,12 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
     [SerializeField] private SpriteRenderer heaterGlow;
     [SerializeField] private SpriteRenderer bubbles;
     [SerializeField] private SpriteRenderer bubblesRight;
+    [SerializeField] private SpriteRenderer housing;
+    [SerializeField] private SpriteRenderer idleDisplay;
+    [SerializeField] private SpriteRenderer heatingDisplay;
+    [SerializeField] private SpriteRenderer correctDisplay;
+    [SerializeField] private SpriteRenderer wrongDisplay;
+    [SerializeField] private SpriteRenderer resultStructure;
     private Vector3 leftBubbleRest;
     private Vector3 rightBubbleRest;
     private void Awake() { CaptureBubblePositions(); }
@@ -24,6 +30,18 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
         CaptureBubblePositions();
         SetHeatState(false, 0f);
     }
+    public void ConfigureVisualSlots(SpriteRenderer frame, SpriteRenderer idle,
+        SpriteRenderer heating, SpriteRenderer correct, SpriteRenderer wrong,
+        SpriteRenderer structure)
+    {
+        housing = frame;
+        idleDisplay = idle;
+        heatingDisplay = heating;
+        correctDisplay = correct;
+        wrongDisplay = wrong;
+        resultStructure = structure;
+        RefreshVisualSlots();
+    }
     private void CaptureBubblePositions()
     {
         if (bubbles != null) leftBubbleRest = bubbles.transform.localPosition;
@@ -36,6 +54,7 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
         ShowSetup(controller.Configuration);
         Show(controller.LatestOutcome, controller.Stage == ReactionSetupStage.Complete);
         SetHeatState(controller.IsHeating, controller.HeatProgress01);
+        RefreshVisualSlots();
     }
     public void SetHeatState(bool active, float progress)
     {
@@ -78,8 +97,30 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
             ? string.IsNullOrEmpty(outcome.productName)
                 ? "ASPIRIN TARGET NOT MADE"
                 : outcome.productName.ToUpperInvariant() + "\nTARGET DIFFERS"
-            : outcome.isCrude
-                ? "CRUDE ASPIRIN\nCOLLECT VIAL"
-                : "ETHYL BENZOATE\nTARGET MATCHED";
+            : controller == null || !controller.IsOutcomeInspectionComplete
+                ? outcome.isCrude
+                    ? "CRUDE ASPIRIN\nINSPECT BOTH JARS"
+                    : "ETHYL BENZOATE\nINSPECT BOTH JARS"
+                : outcome.isCrude
+                    ? "CRUDE ASPIRIN\nCOLLECT VIAL"
+                    : "ETHYL BENZOATE\nTARGET MATCHED";
+    }
+    private void RefreshVisualSlots()
+    {
+        if (housing != null) housing.enabled = true;
+        bool warming = controller != null && controller.IsHeating;
+        ReactionSetupOutcome outcome = controller != null ? controller.LatestOutcome : null;
+        bool savedCorrect = controller != null &&
+            controller.Stage == ReactionSetupStage.Complete && outcome == null;
+        if (idleDisplay != null) idleDisplay.enabled = !warming &&
+            outcome == null && !savedCorrect;
+        if (heatingDisplay != null) heatingDisplay.enabled = warming;
+        if (correctDisplay != null) correctDisplay.enabled = !warming &&
+            ((outcome != null && outcome.targetMatched) || savedCorrect);
+        if (wrongDisplay != null) wrongDisplay.enabled = !warming &&
+            outcome != null && !outcome.targetMatched;
+        if (resultStructure != null) resultStructure.enabled = !warming &&
+            ((outcome != null && !string.IsNullOrEmpty(outcome.productName)) ||
+             savedCorrect);
     }
 }

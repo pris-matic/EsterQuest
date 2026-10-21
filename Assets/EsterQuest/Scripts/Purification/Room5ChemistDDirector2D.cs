@@ -9,11 +9,12 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
     [SerializeField] private float speed = 7f;
     private PurificationBenchController2D firstBench;
     private PurificationBenchController2D secondBench;
-    private string secondManualKnot;
+    private PurificationBenchController2D presentingBench;
+    private int presentingRunVersion;
     private bool atSecond;
     private bool traveling;
     private int waypoint;
-    private readonly Vector3[] route = new Vector3[4];
+    private readonly Vector3[] route = new Vector3[6];
 
     public void Configure(NpcInkInteractable npc, Transform first, Transform second)
     {
@@ -28,12 +29,10 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
             ? firstStand.GetComponentInParent<PurificationBenchController2D>() : null;
         secondBench = secondStand != null
             ? secondStand.GetComponentInParent<PurificationBenchController2D>() : null;
-        if (firstBench != null) firstBench.ResultShown += OnFirstResultShown;
-        if (secondBench != null) secondBench.ResultShown += OnSecondResultShown;
         // Migrate the original distant placeholder stand in saved scenes.
         if (firstStand != null &&
             Vector2.Distance(firstStand.position, new Vector2(12f, -4f)) < 0.1f)
-            firstStand.position = new Vector3(-6.5f, -9f);
+            firstStand.position = new Vector3(-10.5f, -12f);
         // Saved scenes still serialize the former speed. Apply the requested
         // pacing at runtime so existing placements move at the same ratio.
         speed = Mathf.Max(speed, 7f) * 0.75f;
@@ -45,8 +44,8 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (firstBench != null) firstBench.ResultShown -= OnFirstResultShown;
-        if (secondBench != null) secondBench.ResultShown -= OnSecondResultShown;
+        if (InkDialogueController.Instance != null)
+            InkDialogueController.Instance.DialogueEnded -= OnPresentationDialogueEnded;
     }
 
     private void Update()
@@ -54,12 +53,19 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
         if (SceneManager.GetActiveScene().handle != gameObject.scene.handle) return;
         if (!atSecond && !traveling && ShouldBeAtSecond() && secondStand != null)
         {
-            route[0] = new Vector3(-6.5f, -12.5f);
-            route[1] = new Vector3(16f, -12.5f);
-            route[2] = new Vector3(20f, -10f);
-            route[3] = secondStand.position;
+            // Pass east of the first table and west of the player and labmate
+            // arrival points, then cross the divider through its lower doorway.
+            route[0] = firstStand.position + Vector3.right * 2f;
+            route[1] = new Vector3(route[0].x, -10f);
+            route[2] = new Vector3(22.5f, -10f);
+            route[3] = new Vector3(22.5f, -13.2f);
+            route[4] = new Vector3(secondStand.position.x + 2f, -13.2f);
+            route[5] = secondStand.position;
             waypoint = 0;
             traveling = true;
+            // The low aisle clears the Mentor, but a label below D would sit
+            // on the south wall during the walk.
+            SetNameLabelVisible(false);
         }
         if (traveling &&
             (DialogueBoxUI.Instance == null || !DialogueBoxUI.Instance.IsOpen))
@@ -73,17 +79,17 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
                 {
                     traveling = false;
                     atSecond = true;
+                    SetNameLabelVisible(true);
                     chemist?.SetDialogueKnot("senior_chemist_d_room5_level2");
                 }
             }
         }
-        TryBeginSecondBayIntroduction();
     }
 
-    public static bool CanStartSecondBayIntroduction(bool atSecondBay,
-        bool activeScene, bool anotherDialogueOpen, bool alreadyPlayed)
+    private void SetNameLabelVisible(bool visible)
     {
-        return atSecondBay && activeScene && !anotherDialogueOpen && !alreadyPlayed;
+        Transform label = transform.Find("NameLabel");
+        if (label != null) label.gameObject.SetActive(visible);
     }
 
     public static string DialogueKnotFor(PurificationChainStage stage,
@@ -95,9 +101,11 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
             switch (outcome)
             {
                 case PurificationOutcome.AspirinIsolated:
-                    return "senior_chemist_d_room5_arrival";
+                    return "senior_d_room5_aspirin_success";
                 case PurificationOutcome.NoCrystalsAtFilter:
                     stem = "senior_d_room5_aspirin_filter_first"; break;
+                case PurificationOutcome.FilterBeforeCooling:
+                    stem = "senior_d_room5_aspirin_cool_after_filter"; break;
                 case PurificationOutcome.UnseparatedSlurry:
                     stem = "senior_d_room5_aspirin_bypass_slurry"; break;
                 case PurificationOutcome.UnseparatedLiquid:
@@ -114,6 +122,24 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
         {
             switch (outcome)
             {
+                case PurificationOutcome.EsterPurified:
+                    return "senior_d_room5_ester_success";
+                case PurificationOutcome.EsterWrongLayer:
+                    stem = "senior_d_room5_ester_wrong_layer"; break;
+                case PurificationOutcome.EsterYieldReduced:
+                    stem = "senior_d_room5_ester_yield"; break;
+                case PurificationOutcome.EsterYieldAndWaste:
+                    stem = "senior_d_room5_ester_yield_and_waste"; break;
+                case PurificationOutcome.EsterResidualAcid:
+                    stem = "senior_d_room5_ester_acid"; break;
+                case PurificationOutcome.EsterWet:
+                    stem = "senior_d_room5_ester_wet"; break;
+                case PurificationOutcome.EsterUnnecessaryFilter:
+                    stem = "senior_d_room5_ester_filter"; break;
+                case PurificationOutcome.EsterUnnecessaryDistillation:
+                    stem = "senior_d_room5_ester_distillation"; break;
+                case PurificationOutcome.EsterOverprocessed:
+                    stem = "senior_d_room5_ester_overprocessed"; break;
                 case PurificationOutcome.ThreeFractionsRouted:
                     return "senior_chemist_d_room5_level2";
                 case PurificationOutcome.StrongBaseFirst:
@@ -133,34 +159,60 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
         return repeatCount >= 2 ? stem + "_repeat" : stem;
     }
 
-    private void OnFirstResultShown(PurificationOutcome outcome, int repeatCount)
+    public bool TryPresent(PurificationBenchController2D bench, PurificationResultSample sample)
     {
-        if (!atSecond)
-            chemist?.SetDialogueKnot(DialogueKnotFor(
-                PurificationChainStage.AspirinIsolation, outcome, repeatCount));
+        if (firstBench == null && firstStand != null)
+            firstBench = firstStand.GetComponentInParent<PurificationBenchController2D>();
+        if (secondBench == null && secondStand != null)
+            secondBench = secondStand.GetComponentInParent<PurificationBenchController2D>();
+        if (bench == null || sample == null || !sample.IsCurrent ||
+            sample.Bench != bench || chemist == null ||
+            (bench == firstBench && atSecond) || (bench == secondBench && !atSecond) ||
+            (bench != firstBench && bench != secondBench) || traveling ||
+            Vector2.Distance(transform.position, bench == firstBench
+                ? firstStand.position : secondStand.position) > 3f)
+            return false;
+        InkDialogueController dialogue = InkDialogueController.Instance;
+        if (dialogue == null || dialogue.IsDialogueActive ||
+            !bench.BeginPresentation(sample.RunVersion)) return false;
+        presentingBench = bench;
+        presentingRunVersion = sample.RunVersion;
+        chemist.SetDialogueKnot(DialogueKnotFor(bench == firstBench
+                ? PurificationChainStage.AspirinIsolation : PurificationChainStage.Extraction,
+            sample.Result.Outcome, bench.RepeatedOutcomeCount));
+        dialogue.DialogueEnded += OnPresentationDialogueEnded;
+        if (chemist.BeginConversation()) return true;
+        dialogue.DialogueEnded -= OnPresentationDialogueEnded;
+        bench.CancelPresentation(sample.RunVersion);
+        presentingBench = null;
+        RestoreManualKnot();
+        return false;
     }
 
-    private void OnSecondResultShown(PurificationOutcome outcome, int repeatCount)
-    {
-        secondManualKnot = DialogueKnotFor(
-            PurificationChainStage.Extraction, outcome, repeatCount);
-        if (atSecond) chemist?.SetDialogueKnot(secondManualKnot);
-    }
-
-    private void TryBeginSecondBayIntroduction()
+    private void OnPresentationDialogueEnded()
     {
         InkDialogueController dialogue = InkDialogueController.Instance;
-        if (dialogue == null || chemist == null || DialogueBoxUI.Instance == null) return;
-        const string key = "senior_chemist_d_room5_level2_once";
-        bool inSecondBay = atSecond && LevelProgressionManager.Instance?.State != null &&
-            LevelProgressionManager.Instance.State.currentLevelId == "room5_level2";
-        bool activeScene = SceneManager.GetActiveScene().handle == gameObject.scene.handle;
-        bool open = dialogue.IsDialogueActive || DialogueBoxUI.Instance.IsOpen;
-        if (!CanStartSecondBayIntroduction(inSecondBay, activeScene, open,
-            dialogue.HasPlayedAutomaticDialogue(key))) return;
-        chemist.SetDialogueKnot("senior_chemist_d_room5_level2");
-        if (chemist.BeginConversation(key))
-            chemist.SetDialogueKnot(secondManualKnot ?? "senior_chemist_d_room5_level2");
+        if (dialogue != null) dialogue.DialogueEnded -= OnPresentationDialogueEnded;
+        PurificationBenchController2D bench = presentingBench;
+        presentingBench = null;
+        if (dialogue == null || !dialogue.LastDialogueCompletedNaturally)
+        {
+            bench?.CancelPresentation(presentingRunVersion);
+            RestoreManualKnot();
+            return;
+        }
+        if (bench != null && bench.FinishPresentation(presentingRunVersion) &&
+            bench.LastResult != null && !bench.LastResult.Success)
+            LabmateMistakeTracker.Instance?.RecordMistake(
+                bench == firstBench ? "room5_level1" : "room5_level2",
+                "room5:" + bench.LastResult.Outcome);
+        RestoreManualKnot();
+    }
+
+    private void RestoreManualKnot()
+    {
+        chemist?.SetDialogueKnot(atSecond
+            ? "senior_chemist_d_room5_level2" : "senior_chemist_d_room5_arrival");
     }
 
     private static bool ShouldBeAtSecond()
@@ -178,6 +230,7 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
         traveling = false;
         atSecond = true;
         waypoint = route.Length;
+        SetNameLabelVisible(true);
         chemist?.SetDialogueKnot("senior_chemist_d_room5_level2");
         return true;
     }

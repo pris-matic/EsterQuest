@@ -73,12 +73,13 @@ public sealed class CohesionSavedSceneRegressionTests
             {
                 Transform bay = Find(lab, bayName);
                 Transform bench = bay.Find("BenchArtSlot");
-                Transform panel = bay.Find("BenchPanel");
-                Transform inspect = bay.Find("InspectResult");
-                Assert.That(bench && panel && inspect, Is.True, bayName);
+                Transform inspect = bay.Find("ChemistDInspectionTable");
+                Transform result = bay.Find(bayName == "Room5_Level1"
+                    ? "ProductCollectionSlot" : "WorkupResultShelf");
+                Assert.That(bench && inspect && result, Is.True, bayName);
                 Assert.That(bay.GetComponent<PurificationBenchController2D>(), Is.Not.Null);
-                Assert.That(Vector2.Distance(bench.position, inspect.position),
-                    Is.GreaterThan(2.5f), bayName + " needs a deliberate result interaction");
+                Assert.That(Vector2.Distance(result.position, inspect.position),
+                    Is.GreaterThan(2.5f), bayName + " needs a deliberate jar handoff");
             }
             LevelManager finalManager = Find(final,
                 "Room6-AspirinApplicationChamber").GetComponent<LevelManager>();
@@ -129,7 +130,7 @@ public sealed class CohesionSavedSceneRegressionTests
             .GetComponent<FellowLabmateRoute2D>();
         Assert.That(route.Validate(out string issue), Is.True, issue);
         Assert.That(route.Contains(bay.Find("BenchArtSlot").position), Is.True);
-        Assert.That(route.Contains(bay.Find("InspectResult").position), Is.True);
+        Assert.That(route.Contains(bay.Find("ChemistDInspectionTable").position), Is.True);
         Vector2 hintApproach = bay.Find("ConceptHintBoard").position +
             Vector3.down * 1.6f;
         Assert.That(route.Contains(hintApproach), Is.True,

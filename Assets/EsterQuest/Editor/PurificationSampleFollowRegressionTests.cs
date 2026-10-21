@@ -28,7 +28,9 @@ public sealed class PurificationSampleFollowRegressionTests
             panel.RenderResult(result);
             var first = fixture.transform.Find("BenchCanvas/ResultView/FractionCardText0")
                 .GetComponent<TextMeshProUGUI>();
-            Assert.That(first.text, Does.Contain("Phenoxide jar B"));
+            Assert.That(first.text, Does.Contain("JAR A"));
+            Assert.That(first.text, Does.Contain("PHENOXIDE"),
+                "The card must show the contents that actually arrived in jar A.");
             Assert.That(result.Streams[0].Destination,
                 Is.EqualTo(PurificationPortId.PhenoxideJarIn));
             Assert.That(fixture.GetComponent<PlayerController>(), Is.Null);

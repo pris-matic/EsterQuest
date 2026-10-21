@@ -18,6 +18,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     [SerializeField] private Image wash1Focus, wash2Focus, sendFocus, termsFocus, methodFocus;
     [SerializeField] private TextMeshProUGUI[] cards;
     [SerializeField] private PurificationChainStage builtStage;
+    [SerializeField] private bool inspectAtWorldStation;
     private readonly List<PurificationPortId> sockets = new List<PurificationPortId>();
     private readonly Dictionary<PurificationPortId, Image> images = new Dictionary<PurificationPortId, Image>();
     private readonly Dictionary<PurificationPortId, Vector2> positions = new Dictionary<PurificationPortId, Vector2>();
@@ -44,6 +45,9 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     public bool OtherMethodsVisible => owner != null && owner.OtherMethodsAvailable &&
         owner.Route.Stage == PurificationChainStage.Extraction;
 
+    public void RequireWorldInspection(bool required) { inspectAtWorldStation = required; }
+    public bool IsResultOnly => inspectAtWorldStation;
+
     private void Awake() { if (owner != null) EnsureUi(); }
 
     public void Configure(PurificationBenchController2D bench, PlayerController movement,
@@ -60,6 +64,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
     public void Open()
     {
         if (IsOpen || owner == null || DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen) return;
+        if (inspectAtWorldStation && owner.LastResult == null) return;
         EnsureUi();
         if (player == null) player = FindAnyObjectByType<PlayerController>();
         if (interactor == null && player != null) interactor = player.GetComponent<PlayerInteractor2D>();
@@ -74,7 +79,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         message = null;
         canvas.gameObject.SetActive(true);
         view = owner.RunState == PurificationBenchRunState.RecoveryCard ? PurificationPanelView.RecoveryCard :
-            owner.LastResult != null ? PurificationPanelView.Result : PurificationPanelView.Build;
+            owner.LastResult != null || inspectAtWorldStation ? PurificationPanelView.Result : PurificationPanelView.Build;
         ApplyView();
         Refresh();
         if (view == PurificationPanelView.Result) RenderResult(owner.LastResult);
@@ -115,7 +120,8 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
 
     public void CancelSelection()
     {
-        if (view == PurificationPanelView.Terms) { view = PurificationPanelView.Build; ApplyView(); return; }
+        if (view == PurificationPanelView.Terms)
+        { view = inspectAtWorldStation ? PurificationPanelView.Result : PurificationPanelView.Build; ApplyView(); return; }
         if (selected.HasValue) { selected = null; message = null; Refresh(); return; }
         Close();
     }
@@ -159,7 +165,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         { view = PurificationPanelView.RecoveryCard; ApplyView(); }
         else SetFooter(owner.LastResult.Success
             ? "Inspected. Esc closes; collect the retained crystals at the bench."
-            : "Inspected. Esc closes; use RESET to try another route.");
+            : "Inspected. Esc closes; change one world switch and SEND again.");
     }
 
     public void MoveFocus(int direction)
@@ -199,14 +205,20 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         view = PurificationPanelView.Result;
         ApplyView();
         resultTitle.text = evaluated.Success ? "RESULT · ROUTE WORKED" : "RESULT · CHECK THE FRACTIONS";
-        ShowCards(evaluated.Streams);
+        if (evaluated.Steps.Count > 0 &&
+            evaluated.Steps[0].Station == PurificationStation.ExtractionPass1)
+            ShowFractionCards(evaluated);
+        else ShowCards(evaluated.Streams);
         resultCause.text = Cause(evaluated.Outcome);
-        SetFooter("E inspect the result · Esc back after inspection");
+        SetFooter(owner != null && owner.RunState == PurificationBenchRunState.AwaitingInspection
+            ? "E inspect this result · Esc closes"
+            : "Esc closes · change a world switch to retry");
     }
 
     public void ResetDisplay()
     {
-        selected = null; message = null; view = PurificationPanelView.Build;
+        selected = null; message = null;
+        view = inspectAtWorldStation ? PurificationPanelView.Result : PurificationPanelView.Build;
         ApplyView(); Refresh();
     }
 
@@ -226,7 +238,15 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         if (owner.RunState == PurificationBenchRunState.StepPlayback)
         { if (k.eKey.wasPressedThisFrame) AdvanceStep(); return; }
         if (owner.RunState == PurificationBenchRunState.AwaitingInspection)
-        { if (k.eKey.wasPressedThisFrame) InspectResult(); return; }
+        {
+            if (k.eKey.wasPressedThisFrame) InspectResult();
+            return;
+        }
+        if (inspectAtWorldStation && view == PurificationPanelView.Result)
+        {
+            if (k.eKey.wasPressedThisFrame) Close();
+            return;
+        }
         if (view == PurificationPanelView.Terms)
         { if (k.eKey.wasPressedThisFrame) ToggleTerms(); return; }
         if (view != PurificationPanelView.Build) return;
@@ -384,11 +404,31 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         }
     }
 
+    private void ShowFractionCards(PurificationChainResult evaluated)
+    {
+        PurificationPortId[] jars = {
+            PurificationPortId.BenzoateJarIn,
+            PurificationPortId.PhenoxideJarIn,
+            PurificationPortId.MethylbenzeneJarIn
+        };
+        for (int i = 0; i < cards.Length; i++)
+        {
+            cards[i].gameObject.SetActive(i < jars.Length);
+            if (i >= jars.Length) continue;
+            PurificationFraction fraction = PurificationFractionMap.ForDestination(evaluated, jars[i]);
+            cards[i].text = "JAR " + (char)('A' + i) + "\n" +
+                (fraction.IsEmpty ? "EMPTY" : Contents(fraction.Components).ToUpperInvariant()) +
+                "\n" + (fraction.Streams.Count > 1 ?
+                    fraction.Streams.Count + " streams combined" : "Collected fraction");
+        }
+    }
+
     private void SetFooter(string value) { message = value; if (footer != null) footer.text = value; }
 
     private void EnsureUi()
     {
-        if (canvas != null && (owner?.Route == null || builtStage == owner.Route.Stage))
+        if (canvas != null && (owner?.Route == null || builtStage == owner.Route.Stage) &&
+            (!inspectAtWorldStation || canvas.transform.Find("BuildView") == null))
         {
             RestoreSavedSockets();
             EnsureReadableText();
@@ -416,14 +456,15 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
         Stretch(root);
         Box(root, "Backdrop", 0, 0, 640, 360, Dark);
         Label(root, "Title", "SEPARATION BENCH", 0, 157, 590, 32, 20);
-        build = Container(root, "BuildView");
+        build = inspectAtWorldStation ? null : Container(root, "BuildView");
         result = Container(root, "ResultView");
         terms = Container(root, "TermsView");
         recovery = Container(root, "RecoveryView");
         Box(root, "FooterBacking", 0, -162, 640, 36, Card);
         footer = Label(root, "FocusedPortFooter", "Arrows/WASD focus · E choose · Esc back", 0, -162, 610, 32, 16);
-        BuildBuildView(); BuildResultView(); BuildTermsView(); BuildRecoveryView();
-        view = PurificationPanelView.Build;
+        if (!inspectAtWorldStation) BuildBuildView();
+        BuildResultView(); BuildTermsView(); BuildRecoveryView();
+        view = inspectAtWorldStation ? PurificationPanelView.Result : PurificationPanelView.Build;
         ApplyView();
         EnsureReadableText();
         obj.SetActive(false);
@@ -677,6 +718,7 @@ public sealed class PurificationBenchPanel2D : MonoBehaviour
             case PurificationOutcome.UnseparatedSlurry: return "Crystals and liquid entered the receiver together.";
             case PurificationOutcome.UnseparatedLiquid: return "Liquid reached the receiver without isolation.";
             case PurificationOutcome.FiltrateCollected: return "Collected liquid is filtrate; crystals stayed on the filter.";
+            case PurificationOutcome.FilterBeforeCooling: return "Crystals formed after the filter, so the cooled slurry was never filtered to isolate them.";
             case PurificationOutcome.MixedProductCollected: return "Both filter outlets entered the vessel, mixing crystals with filtrate again.";
             case PurificationOutcome.StrongBaseFirst: return "Strong base pulled both acidic compounds into one water fraction.";
             case PurificationOutcome.WeakBaseTwice: return "Phenol stayed with methylbenzene after a second weak wash.";

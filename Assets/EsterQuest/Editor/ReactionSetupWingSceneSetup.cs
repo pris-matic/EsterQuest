@@ -142,12 +142,21 @@ public static class ReactionSetupWingSceneSetup
         SetString(transition, "targetSceneName", "PurificationLab");
         SetString(transition, "requiredLevelId", "room4_level2");
         Label(exit, "ExitLabel", "TO PURIFICATION LAB",
-            new Vector2(East - 4f, -7.5f), 1.2f,
-            new Vector2(7f, 1f));
+            new Vector2(East - 4f, 0f), 1.2f,
+            new Vector2(6f, 1f));
 
-        BuildNpc(entrance, "SeniorChemistC", "Senior Chemist C",
+        NpcInkInteractable chemist = BuildNpc(entrance, "SeniorChemistC", "Senior Chemist C",
             "senior_chemist_c_room4_arrival", "room4_level0",
             new Vector2(-5.4f, 3.2f));
+        Transform entranceStand = Child(entrance, "ChemistCEntranceStand");
+        entranceStand.position = new Vector2(-5.4f, 3.2f);
+        Transform firstBay = root.Find("Room4_Level1");
+        Transform secondBay = root.Find("Room4_Level2");
+        GetOrAdd<Room4ChemistCPlacement2D>(chemist.gameObject).Configure(
+            entranceStand, firstBay.Find("InspectionTable/ChemistStand"),
+            secondBay.Find("InspectionTable/ChemistStand"));
+        ConfigureInspectionTable(firstBay, chemist);
+        ConfigureInspectionTable(secondBay, chemist);
         BuildNpc(root.Find("Room4_Level2"), "Mentor_ReactionSetup_Final",
             "Mentor", "mentor_reaction_setup_final", "room4_level2",
             new Vector2(Divider + 3f, 4.8f));
@@ -208,7 +217,8 @@ public static class ReactionSetupWingSceneSetup
         BuildRig(bay, controller, center, guided);
         if (!guided) BuildPushApparatus(bay, controller, center);
         BuildReagents(bay, controller, center, guided);
-        if (!guided) BuildCrudeShelf(bay, center);
+        BuildOutputShelf(bay, controller, center, !guided);
+        BuildInspectionTable(bay, center, guided);
         return controller;
     }
 
@@ -282,14 +292,43 @@ public static class ReactionSetupWingSceneSetup
         var carriage = GetOrAdd<ReactionSetupHeaterCarriage2D>(rig.Find("HeaterCarriage").gameObject);
         carriage.Configure(controller, bounds, parked, dock);
         var presenter = GetOrAdd<ReactionSetupResultPresenter>(Child(rig, "SetupDisplay").gameObject);
-        var status = Label(presenter.transform, "Status", "SETUP INCOMPLETE", new Vector2(center, 10.35f), 0.7f,
-            new Vector2(18f, 1.5f), 1f);
-        Box(rig, "ResultPanel", new Vector2(center, 8f), new Vector2(16f, 3.2f),
+        float displayCenter = center - (guided ? 3f : 1f);
+        const float displayWidth = 12f;
+        var status = Label(presenter.transform, "Status", "SETUP INCOMPLETE",
+            new Vector2(displayCenter, 10.35f), 0.7f,
+            new Vector2(displayWidth, 1.5f), 1f);
+        Box(rig, "ResultPanel", new Vector2(displayCenter, 8f),
+            new Vector2(displayWidth, 3.2f),
             new Color(0.84f, 0.9f, 0.92f), 3, false);
+        Transform analyzer = Child(presenter.transform, "AnalyzerArtSlots");
+        analyzer.position = new Vector2(displayCenter, 8f);
+        SpriteRenderer housing = Visual(analyzer, "Housing", new Vector2(displayWidth, 3.2f),
+            new Color(0.32f, 0.39f, 0.44f), 3);
+        SpriteRenderer idle = Visual(analyzer, "IdleDisplay", new Vector2(11.4f, 2.65f),
+            new Color(0.75f, 0.85f, 0.88f), 4);
+        SpriteRenderer heating = Visual(analyzer, "HeatingDisplay",
+            new Vector2(11.4f, 2.65f), new Color(0.88f, 0.67f, 0.39f), 4);
+        SpriteRenderer correct = Visual(analyzer, "CorrectDisplay",
+            new Vector2(11.4f, 2.65f), new Color(0.61f, 0.82f, 0.65f), 4);
+        SpriteRenderer wrong = Visual(analyzer, "WrongDisplay",
+            new Vector2(11.4f, 2.65f), new Color(0.89f, 0.64f, 0.61f), 4);
+        SpriteRenderer structure = Visual(analyzer, "ResultStructure",
+            new Vector2(2.8f, 1.8f), new Color(0.96f, 0.96f, 0.9f), 5);
+        structure.transform.localPosition = new Vector3(4.3f, 0f);
         var result = Label(presenter.transform, "Result", "CHECK TARGET + SETUP",
-            new Vector2(center, 8f), 0.65f, new Vector2(15.5f, 3f), 1f);
+            new Vector2(displayCenter - 1.7f, 8f), 0.95f,
+            new Vector2(7.4f, 2.7f), 1f);
         // Detailed conditions are available by E; permanent world text stays short.
         presenter.Configure(status, result);
+        presenter.ConfigureVisualSlots(housing, idle, heating, correct, wrong,
+            structure);
+        BoxCollider2D analyzerReach = GetOrAdd<BoxCollider2D>(
+            presenter.gameObject);
+        analyzerReach.isTrigger = true;
+        analyzerReach.offset = new Vector2(displayCenter, 8f);
+        analyzerReach.size = new Vector2(displayWidth, 3.2f);
+        GetOrAdd<ReactionSetupResultInspect2D>(presenter.gameObject)
+            .Configure(controller);
         SpriteRenderer glow = Box(rig, "HeaterGlow", dock, new Vector2(1.5f, 0.8f), new Color(1f, 0.5f, 0.1f, 0.6f), 6, false);
         SpriteRenderer bubblesLeft = Box(rig, "BathBubblesLeft", new Vector2(dock.x - 0.92f, 4.7f),
             new Vector2(0.22f, 0.22f), Color.white, 7, false);
@@ -297,7 +336,7 @@ public static class ReactionSetupWingSceneSetup
             new Vector2(0.18f, 0.18f), Color.white, 7, false);
         presenter.ConfigureEffects(glow, bubblesLeft, bubblesRight); presenter.ConfigureOwner(controller);
         Control(rig, controller, "Run", ReactionSetupControlAction.Run, new Vector2(center - 2f, -8f), "RUN");
-        Control(rig, controller, "Reset", ReactionSetupControlAction.Reset, new Vector2(center + 3f, -8f), "RESET");
+        Control(rig, controller, "Reset", ReactionSetupControlAction.Reset, new Vector2(center + 5f, -8f), "RESET");
         BuildTargetBlueprint(rig, center, guided);
     }
 
@@ -329,7 +368,7 @@ public static class ReactionSetupWingSceneSetup
                 new Vector2(center - 1.5f, -5f), ReactionSetupReagentKind.SecondReactant, 5.2f,
                 "CH3-C(=O)-OH", "");
             Reagent(shelf, "PhosphoricAcid", "phosphoric_acid", "Phosphoric acid", "H3PO4",
-                new Vector2(center - 7.5f, -8f), ReactionSetupReagentKind.Catalyst, 6f,
+                new Vector2(center - 4f, -8f), ReactionSetupReagentKind.Catalyst, 6f,
                 "O=P(OH)3; acid catalyst", "");
         }
         ReagentPort(shelf, controller, "StartingMaterialPort", ReactionSetupReagentKind.StartingMaterial,
@@ -357,10 +396,10 @@ public static class ReactionSetupWingSceneSetup
         if (support == null) throw new InvalidOperationException("Room 4-2 apparatus support is missing.");
 
         PushApparatus(loose, controller, "LooseWarmBath", ReactionSetupApparatusKind.Bath,
-            new Vector2(center - 9f, 0f), new Vector2(1.8f, 1.5f),
+            new Vector2(center + 1f, -8f), new Vector2(1.8f, 1.5f),
             new Color(0.25f, 0.43f, 0.55f), "BATH", support, bounds);
         PushApparatus(loose, controller, "LooseReactionVessel", ReactionSetupApparatusKind.Vessel,
-            new Vector2(center + 9f, -2f), new Vector2(1.4f, 1.3f),
+            new Vector2(center + 10f, -2f), new Vector2(1.4f, 1.3f),
             new Color(0.91f, 0.9f, 0.73f), "VESSEL", support, bounds);
         PushApparatus(loose, controller, "LooseIceBath", ReactionSetupApparatusKind.IceBath,
             new Vector2(center + 9f, -5f), new Vector2(1.8f, 1.5f),
@@ -392,7 +431,9 @@ public static class ReactionSetupWingSceneSetup
             inset, 6).transform.localPosition = kind == ReactionSetupApparatusKind.Vessel
                 ? new Vector3(0f, 0.52f) : Vector3.zero;
         Label(art, kind == ReactionSetupApparatusKind.Vessel
-            ? "VesselLabel" : "BathLabel", label, position + Vector2.down * 1.12f,
+            ? "VesselLabel" : "BathLabel", label,
+            position + (kind != ReactionSetupApparatusKind.IceBath
+                ? Vector2.up : Vector2.down) * 1.12f,
             0.8f, new Vector2(3f, 0.6f), 1f);
         GetOrAdd<ReactionSetupPushApparatus2D>(item.gameObject).Configure(
             controller, kind, support, bounds, 0.65f);
@@ -420,15 +461,25 @@ public static class ReactionSetupWingSceneSetup
             : "Aspirin target: salicylic-acid ring oxygen becomes ring-O-C(=O)-CH3. The ring oxygen stays attached and the carboxylic acid group, COOH, remains. Compare the candidate starting structures and acetyl donors before Run.");
     }
 
-    private static void BuildCrudeShelf(Transform bay, float center)
+    private static void BuildOutputShelf(Transform bay,
+        ReactionSetupController controller, float center, bool aspirinBay)
     {
         Transform shelf = Child(bay, "OutputShelf");
-        Box(shelf, "Shelf", new Vector2(center + 9f, -8f), new Vector2(3f, 0.4f),
+        float x = center + (aspirinBay ? 9f : 7f);
+        shelf.position = new Vector2(x, 8f);
+        Box(shelf, "Shelf", new Vector2(x, 8f), new Vector2(6.6f, 0.4f),
             new Color(0.4f, 0.5f, 0.56f), 3, false);
-        Label(shelf, "ShelfLabel", "OUTPUT", new Vector2(center + 9f, -9f), 0.75f,
-            new Vector2(3.5f, 0.7f));
+        Label(shelf, "ShelfLabel", "RUN OUTPUT — INSPECT",
+            new Vector2(x, 6.7f), 0.8f, new Vector2(7f, 0.7f));
+        Room4OutcomeSample2D product = OutcomeJar(shelf, "ProductJar",
+            new Vector2(x - 1.7f, 8.95f), new Color(0.42f, 0.75f, 0.66f));
+        Room4OutcomeSample2D coproduct = OutcomeJar(shelf, "CoproductJar",
+            new Vector2(x + 1.7f, 8.95f), new Color(0.58f, 0.76f, 0.9f));
+        GetOrAdd<Room4OutcomeShelf2D>(shelf.gameObject)
+            .Configure(controller, product, coproduct);
+        if (!aspirinBay) return;
         Transform vial = Child(shelf, "CrudeAspirinVial");
-        vial.position = new Vector2(center + 9f, -7.15f);
+        vial.position = new Vector2(x, 8.95f);
         BoxCollider2D collider = GetOrAdd<BoxCollider2D>(vial.gameObject);
         collider.size = new Vector2(0.85f, 1.1f);
         SpriteRenderer visual = Visual(vial, "VialVisual", collider.size,
@@ -436,6 +487,56 @@ public static class ReactionSetupWingSceneSetup
         Visual(vial, "VialCap", new Vector2(0.55f, 0.18f),
             new Color(0.3f, 0.34f, 0.38f), 8).transform.localPosition = new Vector3(0, 0.62f);
         GetOrAdd<Room4CrudeSample2D>(vial.gameObject).Configure(visual, collider);
+    }
+
+    private static Room4OutcomeSample2D OutcomeJar(Transform shelf,
+        string name, Vector2 position, Color color)
+    {
+        Transform jar = Child(shelf, name);
+        jar.position = position;
+        BoxCollider2D reach = GetOrAdd<BoxCollider2D>(jar.gameObject);
+        reach.size = new Vector2(1.5f, 1.5f);
+        reach.isTrigger = true;
+        Visual(jar, "JarArtSlot", new Vector2(1.5f, 1.5f), color, 7);
+        Visual(jar, "StructureLabelArtSlot", new Vector2(1.05f, 0.56f),
+            Color.white, 8).transform.localPosition = Vector3.down * 0.1f;
+        Visual(jar, "CapArtSlot", new Vector2(0.9f, 0.16f),
+            new Color(0.3f, 0.34f, 0.38f), 9)
+            .transform.localPosition = Vector3.up * 0.78f;
+        return GetOrAdd<Room4OutcomeSample2D>(jar.gameObject);
+    }
+
+    private static void BuildInspectionTable(Transform bay, float center,
+        bool guided)
+    {
+        // The output shelf belongs beside the analyzer. C checks jars at a
+        // separate table so players carry and discuss each result.
+        // Keep the guided table west of the reagent work area and both tables
+        // above the companion's lower patrol lane. C has room on the left.
+        float x = guided ? -2f : 23f;
+        float y = guided ? -7.5f : -8f;
+        Transform table = Child(bay, "InspectionTable");
+        table.position = new Vector2(x, y);
+        BoxCollider2D body = GetOrAdd<BoxCollider2D>(table.gameObject);
+        body.isTrigger = false;
+        body.size = new Vector2(1.1f, 2.5f);
+        Visual(table, "TableArtSlot", new Vector2(1.1f, 2.5f),
+            new Color(0.62f, 0.49f, 0.35f), 4);
+        Label(table, "TableLabel", "CHECK SAMPLE",
+            new Vector2(x, y + 2f), 0.75f, new Vector2(3.2f, 0.65f));
+        Transform stand = Child(table, "ChemistStand");
+        stand.position = new Vector2(x - 2.2f, y);
+        GetOrAdd<Room4InspectionTable2D>(table.gameObject);
+    }
+
+    private static void ConfigureInspectionTable(Transform bay,
+        NpcInkInteractable chemist)
+    {
+        Room4OutcomeShelf2D shelf = bay.Find("OutputShelf")
+            .GetComponent<Room4OutcomeShelf2D>();
+        Room4InspectionTable2D table = bay.Find("InspectionTable")
+            .GetComponent<Room4InspectionTable2D>();
+        table.Configure(shelf, chemist);
     }
 
     private static void Reagent(Transform parent, string name,
@@ -545,7 +646,7 @@ public static class ReactionSetupWingSceneSetup
         SetString(note, "journalEntryId", entryId);
     }
 
-    private static void BuildNpc(Transform parent, string name,
+    private static NpcInkInteractable BuildNpc(Transform parent, string name,
         string speaker, string knot, string levelId, Vector2 position)
     {
         Transform npc = Child(parent, name);
@@ -575,6 +676,7 @@ public static class ReactionSetupWingSceneSetup
             GetOrAdd<NpcInkInteractable>(npc.gameObject);
         interaction.Configure(speaker, knot, indicator.gameObject,
             true, levelId, knot + "_once");
+        return interaction;
     }
 
     private static void BuildRoutes(Transform root)

@@ -208,6 +208,7 @@ public class DialogueUiSceneTests
         GameObject dialogueClone;
         DialogueBoxUI ui = CreateTestDialogue(
             out canvasObject, out dialogueClone);
+        object inputFixture = CreateInputFixture();
         Mouse mouse = InputSystem.AddDevice<Mouse>(
             "DialogueWheelTestMouse");
         Keyboard previousKeyboard = Keyboard.current;
@@ -256,6 +257,7 @@ public class DialogueUiSceneTests
         {
             SetKeyboardCurrent(previousKeyboard);
             InputSystem.RemoveDevice(mouse);
+            DestroyInputFixture(inputFixture);
             DestroyTestDialogue(canvasObject, dialogueClone);
         }
     }
@@ -313,6 +315,7 @@ public class DialogueUiSceneTests
         GameObject dialogueClone;
         DialogueBoxUI ui = CreateTestDialogue(
             out canvasObject, out dialogueClone);
+        object inputFixture = CreateInputFixture();
         Mouse mouse = InputSystem.AddDevice<Mouse>(
             "DialogueCoexistenceTestMouse");
         Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
@@ -327,45 +330,38 @@ public class DialogueUiSceneTests
             Assert.That(ReadFloat(ui, "scrollOffset"),
                 Is.EqualTo(32f).Within(0.01f));
 
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.UpArrow));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.UpArrow);
             Invoke(ui, "Update");
             Assert.That(ReadFloat(ui, "scrollOffset"),
                 Is.EqualTo(0f).Within(0.01f));
+            ReleaseKey(inputFixture, keyboard, Key.UpArrow);
 
             int selectedChoice = -1;
             ui.ChoiceSelected += index => selectedChoice = index;
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.Digit2));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.Digit2);
             Invoke(ui, "Update");
             Assert.That(selectedChoice, Is.EqualTo(1));
+            ReleaseKey(inputFixture, keyboard, Key.Digit2);
 
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.Numpad3));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.Numpad3);
             Invoke(ui, "Update");
             Assert.That(selectedChoice, Is.EqualTo(2));
+            ReleaseKey(inputFixture, keyboard, Key.Numpad3);
 
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.DownArrow));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.DownArrow);
             Invoke(ui, "Update");
             Assert.That(ReadFloat(ui, "scrollOffset"),
                 Is.EqualTo(32f).Within(0.01f));
+            ReleaseKey(inputFixture, keyboard, Key.DownArrow);
 
             int advances = 0;
             ui.AdvanceRequested += () => advances++;
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.E));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.E);
             Invoke(ui, "Update");
             Assert.That(advances, Is.EqualTo(1));
+            ReleaseKey(inputFixture, keyboard, Key.E);
 
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(Key.Escape));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, Key.Escape);
             Invoke(ui, "Update");
             Assert.That(ui.IsOpen, Is.False);
         }
@@ -373,6 +369,7 @@ public class DialogueUiSceneTests
         {
             InputSystem.RemoveDevice(keyboard);
             InputSystem.RemoveDevice(mouse);
+            DestroyInputFixture(inputFixture);
             DestroyTestDialogue(canvasObject, dialogueClone);
         }
     }
@@ -386,6 +383,7 @@ public class DialogueUiSceneTests
         GameObject dialogueClone;
         DialogueBoxUI ui = CreateTestDialogue(
             out canvasObject, out dialogueClone);
+        object inputFixture = CreateInputFixture();
         Mouse mouse = InputSystem.AddDevice<Mouse>(
             "DialoguePageChangeTestMouse");
         Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
@@ -412,11 +410,9 @@ public class DialogueUiSceneTests
                     "Mentor", "Press E to continue");
             };
 
-            InputSystem.QueueStateEvent(
-                keyboard, new KeyboardState(activationKey));
             InputSystem.QueueDeltaStateEvent(
                 mouse.scroll, new Vector2(0f, -120f));
-            InputSystem.Update();
+            PressKey(inputFixture, keyboard, activationKey);
             Invoke(ui, "Update");
 
             Assert.That(pageChanges, Is.EqualTo(1));
@@ -432,6 +428,7 @@ public class DialogueUiSceneTests
         {
             InputSystem.RemoveDevice(keyboard);
             InputSystem.RemoveDevice(mouse);
+            DestroyInputFixture(inputFixture);
             DestroyTestDialogue(canvasObject, dialogueClone);
         }
     }
@@ -505,6 +502,33 @@ public class DialogueUiSceneTests
     {
         typeof(Keyboard).GetProperty("current")
             .GetSetMethod(true).Invoke(null, new object[] { keyboard });
+    }
+
+    private static object CreateInputFixture()
+    {
+        System.Type type = System.Type.GetType(
+            "UnityEngine.InputSystem.InputTestFixture, Unity.InputSystem.TestFramework");
+        Assert.That(type, Is.Not.Null);
+        object fixture = System.Activator.CreateInstance(type);
+        type.GetMethod("Setup").Invoke(fixture, null);
+        return fixture;
+    }
+
+    private static void DestroyInputFixture(object fixture)
+    {
+        fixture?.GetType().GetMethod("TearDown").Invoke(fixture, null);
+    }
+
+    private static void PressKey(object fixture, Keyboard keyboard, Key key)
+    {
+        fixture.GetType().GetMethod("Press").Invoke(fixture,
+            new object[] { keyboard[key], -1d, 0d, false });
+    }
+
+    private static void ReleaseKey(object fixture, Keyboard keyboard, Key key)
+    {
+        fixture.GetType().GetMethod("Release").Invoke(fixture,
+            new object[] { keyboard[key], -1d, 0d, false });
     }
 
     private static void SetField(

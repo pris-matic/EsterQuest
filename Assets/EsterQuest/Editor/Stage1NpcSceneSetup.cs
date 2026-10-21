@@ -19,7 +19,7 @@ internal static class Stage1NpcSceneSetup
     private const string PlaceholderRootName = "Stage1_NPC_Placeholders";
 
     [MenuItem("Tools/EsterQuest/Stage 1/Apply NPC Placeholder Setup")]
-    private static void ApplyNpcPlaceholderSetup()
+    public static void ApplyNpcPlaceholderSetup()
     {
         Scene previouslyActiveScene = SceneManager.GetActiveScene();
         List<Scene> scenesOpenedBySetup = new List<Scene>();
@@ -83,6 +83,7 @@ internal static class Stage1NpcSceneSetup
         catch (Exception exception)
         {
             Debug.LogException(exception);
+            throw;
         }
         finally
         {
@@ -253,6 +254,18 @@ internal static class Stage1NpcSceneSetup
             squareMaterial
         );
 
+        ConfigureNpc(
+            placeholderRoot,
+            "SeniorChemist_D_Placeholder",
+            "Senior Chemist D",
+            "Checking sample records",
+            "senior_chemist_d",
+            new Vector3(18.5f, 3.5f, 0f),
+            new Color(0.55f, 0.38f, 0.73f),
+            squareSprite,
+            squareMaterial
+        );
+
         EditorSceneManager.MarkSceneDirty(scene);
     }
 
@@ -260,6 +273,56 @@ internal static class Stage1NpcSceneSetup
         Scene scene, Sprite squareSprite, Material squareMaterial)
     {
         LevelManager levelManager = FindLevelManager(scene, "room2_level3");
+        LevelManager arrivalManager = FindLevelManager(scene, "room2_level0");
+        Transform arrivalPlaceholders = GetOrCreateChild(
+            arrivalManager.transform, PlaceholderRootName);
+        GameObject chemistA = ConfigureNpc(
+            arrivalPlaceholders,
+            "SeniorChemist_A_Room2_Placeholder",
+            "Senior Chemist A",
+            "Functional Group Hall guide",
+            "senior_chemist_a_room2_arrival",
+            new Vector3(46f, 22f, 0f),
+            new Color(0.76f, 0.22f, 0.25f),
+            squareSprite,
+            squareMaterial,
+            true,
+            "room2_level0",
+            "senior_chemist_a_room2_arrival_once"
+        );
+        Transform route = GetOrCreateChild(
+            arrivalPlaceholders, "SeniorChemist_A_Room2_Route");
+        Transform entrance = GetOrCreateWaypoint(route,
+            "EntranceStand", new Vector3(46f, 22f, 0f));
+        Transform first = GetOrCreateWaypoint(route,
+            "FirstBayStand", new Vector3(26f, 27f, 0f));
+        Transform second = GetOrCreateWaypoint(route,
+            "SecondBayStand", new Vector3(28f, 39.5f, 0f));
+        Transform[] toFirst = {
+            GetOrCreateWaypoint(route, "First_Approach",
+                new Vector3(46f, 24.75f, 0f)),
+            GetOrCreateWaypoint(route, "First_EntryRight",
+                new Vector3(36f, 24.75f, 0f)),
+            GetOrCreateWaypoint(route, "First_EntryLeft",
+                new Vector3(33f, 24.75f, 0f)),
+            first
+        };
+        Transform[] toSecond = {
+            GetOrCreateWaypoint(route, "Second_DividerSouth",
+                new Vector3(26f, 30.5f, 0f)),
+            GetOrCreateWaypoint(route, "Second_DividerNorth",
+                new Vector3(26f, 34.5f, 0f)),
+            GetOrCreateWaypoint(route, "Second_Approach",
+                new Vector3(29.5f, 34.5f, 0f)),
+            GetOrCreateWaypoint(route, "Second_TableSouth",
+                new Vector3(29.5f, 39.5f, 0f)),
+            second
+        };
+        Room2ChemistADirector2D director =
+            GetOrAddComponent<Room2ChemistADirector2D>(chemistA);
+        director.Configure(chemistA.GetComponent<NpcInkInteractable>(),
+            entrance, first, second, toFirst, toSecond);
+        EditorUtility.SetDirty(director);
         Transform placeholderRoot = GetOrCreateChild(
             levelManager.transform,
             PlaceholderRootName

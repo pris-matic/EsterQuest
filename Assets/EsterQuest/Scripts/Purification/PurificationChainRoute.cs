@@ -10,7 +10,11 @@ public enum PurificationPortId
     DirectReceiverIn, AspirinProductIn, Extraction1In, Extraction1AqueousOut,
     Extraction1OrganicOut, Extraction2In, Extraction2AqueousOut,
     Extraction2OrganicOut, BenzoateJarIn, PhenoxideJarIn, MethylbenzeneJarIn,
-    DistillationIn, DiagnosticIn
+    DistillationIn, DiagnosticIn,
+    WorkupPreFilterIn, WorkupPreFilterOut, WorkupWashIn, WorkupOrganicOut,
+    WorkupAqueousOut, WorkupDryerIn, WorkupDryerOut, WorkupDistillIn,
+    WorkupDistillOut, WorkupProductIn, WorkupWasteIn,
+    WorkupPreFilterBypassOut, WorkupDryerBypassOut, WorkupDistillBypassOut
 }
 
 public struct PurificationLink

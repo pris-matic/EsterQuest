@@ -20,6 +20,7 @@ public static class PurificationChainEvaluator
         PurificationStream[] streams = new PurificationStream[0];
         bool cooled = false;
         bool filtered = false;
+        bool filteredBeforeCooling = false;
         var outlet = PurificationPortId.SourceOut;
         for (int stationCount = 0; stationCount < 4; stationCount++)
         {
@@ -36,6 +37,7 @@ public static class PurificationChainEvaluator
             }
             if (destination == PurificationPortId.FilterIn)
             {
+                if (!cooled) filteredBeforeCooling = true;
                 filtered = true;
                 var solidDestination = HasDestination(route, PurificationPortId.FilterSolidOut)
                     ? Destination(route, PurificationPortId.FilterSolidOut) : PurificationPortId.DiagnosticIn;
@@ -62,6 +64,10 @@ public static class PurificationChainEvaluator
             }
             if (destination == PurificationPortId.DirectReceiverIn)
             {
+                if (filteredBeforeCooling && cooled)
+                    return new PurificationChainResult(false, PurificationOutcome.FilterBeforeCooling,
+                        streams, steps.ToArray(),
+                        "Crystals formed after the filter. The resulting slurry reached the receiver without being filtered again, so aspirin crystals are not isolated.");
                 if (filtered && cooled)
                     return new PurificationChainResult(false, PurificationOutcome.FiltrateCollected,
                         streams, steps.ToArray(),

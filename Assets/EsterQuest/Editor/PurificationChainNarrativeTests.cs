@@ -4,39 +4,61 @@ using System.Reflection;
 using Ink.Runtime;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 public sealed class PurificationChainNarrativeTests
 {
     private const string DialoguePath = "Assets/EsterQuest/Dialogue/Ink/EsterQuestDialogue.json";
 
     [Test]
+    public void RoomFiveIntroductionsTeachTheWorldControls()
+    {
+        string first = Opening("senior_chemist_d_room5_arrival").ToLowerInvariant();
+        string second = Opening("mentor_purification_final").ToLowerInvariant();
+        Assert.That(first, Does.Contain("cool"));
+        Assert.That(first, Does.Contain("filter"));
+        Assert.That(second, Does.Contain("five levers"));
+        Assert.That(second, Does.Contain("result jar"));
+        Assert.That(second, Does.Not.Contain("walk to an outlet"));
+        Assert.That(second, Does.Not.Contain("walk to an input"));
+    }
+
+    [Test]
     public void IntroductionsDescribeEachBenchWithoutGivingTheRoute()
     {
         string first = Opening("senior_chemist_d_room5_arrival").ToLowerInvariant();
-        string second = Opening("senior_chemist_d_room5_level2").ToLowerInvariant();
+        string second = Opening("mentor_purification_final").ToLowerInvariant();
         Assert.That(first, Does.Contain("aspirin"));
         Assert.That(first, Does.Contain("cool"));
         Assert.That(first, Does.Contain("filter"));
         Assert.That(first, Does.Not.Contain("benzoic acid crystals"));
         Assert.That(first, Does.Not.Contain("walk along"));
+        Assert.That(second, Does.Contain("methyl benzoate"));
         Assert.That(second, Does.Contain("benzoic acid"));
-        Assert.That(second, Does.Contain("phenol"));
-        Assert.That(second, Does.Contain("methylbenzene"));
+        Assert.That(second, Does.Contain("water"));
+        Assert.That(second, Does.Contain("removed already"));
         Assert.That(second, Does.Not.Contain("crude aspirin mixture"));
-        Assert.That(second, Does.Not.Contain("bicarbonate first"));
+        Assert.That(second, Does.Not.Contain("bypass pre-filter"));
     }
 
     [Test]
-    public void SecondIntroductionWaitsForArrivalAndFreeDialogueAndPlaysOnce()
+    public void LabmatePausesBesidePlayerForRoomFiveFinalMentorDialogue()
     {
-        MethodInfo gate = typeof(Room5ChemistDDirector2D).GetMethod(
-            "CanStartSecondBayIntroduction", BindingFlags.Public | BindingFlags.Static);
-        Assert.That(gate, Is.Not.Null);
-        Assert.That(gate.Invoke(null, new object[] { true, true, false, false }), Is.EqualTo(true));
-        Assert.That(gate.Invoke(null, new object[] { false, true, false, false }), Is.EqualTo(false));
-        Assert.That(gate.Invoke(null, new object[] { true, false, false, false }), Is.EqualTo(false));
-        Assert.That(gate.Invoke(null, new object[] { true, true, true, false }), Is.EqualTo(false));
-        Assert.That(gate.Invoke(null, new object[] { true, true, false, true }), Is.EqualTo(false));
+        var mentorObject = new GameObject("Mentor_Purification_Final");
+        try
+        {
+            var mentor = mentorObject.AddComponent<NpcInkInteractable>();
+            Assert.That(FellowLabmateFollower2D.ShouldPauseForFinalMentorDialogue(
+                true, "room5", "room5_level2", mentor), Is.True);
+            Assert.That(FellowLabmateFollower2D.ShouldPauseForFinalMentorDialogue(
+                true, "room5", "room5_level1", mentor), Is.False);
+            Assert.That(FellowLabmateFollower2D.ShouldPauseForFinalMentorDialogue(
+                false, "room5", "room5_level2", mentor), Is.False);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(mentorObject);
+        }
     }
 
     [Test]
@@ -47,15 +69,19 @@ public sealed class PurificationChainNarrativeTests
         Assert.That(map, Is.Not.Null);
         var cases = new[] {
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.NoCrystalsAtFilter, "crystals"),
+            (PurificationChainStage.AspirinIsolation, PurificationOutcome.FilterBeforeCooling, "after the filter"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.UnseparatedSlurry, "mixed"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.UnseparatedLiquid, "dissolved"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.FiltrateCollected, "filtrate"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.MixedProductCollected, "both"),
-            (PurificationChainStage.Extraction, PurificationOutcome.StrongBaseFirst, "both"),
-            (PurificationChainStage.Extraction, PurificationOutcome.WeakBaseTwice, "phenol"),
-            (PurificationChainStage.Extraction, PurificationOutcome.WrongFractionLabels, "jar"),
-            (PurificationChainStage.Extraction, PurificationOutcome.FilterRetainsNothing, "filter"),
-            (PurificationChainStage.Extraction, PurificationOutcome.DistillationLeavesMixedResidue, "distillation")
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterWrongLayer, "aqueous"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldReduced, "yield"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldAndWaste, "handling"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterResidualAcid, "benzoic acid"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterWet, "water"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterUnnecessaryFilter, "filter"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterUnnecessaryDistillation, "distillation"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterOverprocessed, "handling")
         };
         var normalKnots = new System.Collections.Generic.HashSet<string>();
         foreach (var item in cases)
@@ -65,11 +91,11 @@ public sealed class PurificationChainNarrativeTests
             Assert.That(normalKnots.Add(normal), Is.True, "Each observed mistake needs a distinct knot.");
             Assert.That(repeat, Is.Not.EqualTo(normal));
             Assert.That(Opening(normal).ToLowerInvariant(), Does.Contain(item.Item3));
-            Assert.That(Opening(repeat).Length, Is.GreaterThan(Opening(normal).Length));
+            Assert.That(Opening(repeat), Is.Not.Empty);
         }
-        string fallback = (string)map.Invoke(null, new object[] {
-            PurificationChainStage.Extraction, PurificationOutcome.NoCrystalsAtFilter, 1 });
-        Assert.That(Opening(fallback), Does.Contain("stream"));
+        string successful = (string)map.Invoke(null, new object[] {
+            PurificationChainStage.Extraction, PurificationOutcome.EsterPurified, 1 });
+        Assert.That(Opening(successful), Does.Contain("dry methyl benzoate"));
     }
 
     [Test]
@@ -80,18 +106,17 @@ public sealed class PurificationChainNarrativeTests
         Assert.That(clue, Is.Not.Null);
         string aspirin = (string)clue.Invoke(null,
             new object[] { PurificationChainStage.AspirinIsolation, 0 });
-        string extraction = (string)clue.Invoke(null,
+        string workup = (string)clue.Invoke(null,
             new object[] { PurificationChainStage.Extraction, 0 });
         string deeper = (string)clue.Invoke(null,
             new object[] { PurificationChainStage.Extraction, 2 });
         Assert.That(aspirin.ToLowerInvariant(), Does.Contain("solid"));
         Assert.That(aspirin.ToLowerInvariant(), Does.Contain("filter"));
-        Assert.That(extraction.ToLowerInvariant(), Does.Contain("aqueous"));
-        Assert.That(extraction.ToLowerInvariant(), Does.Contain("organic"));
+        Assert.That(workup.ToLowerInvariant(), Does.Contain("methyl benzoate"));
+        Assert.That(workup.ToLowerInvariant(), Does.Contain("water"));
         Assert.That(deeper.ToLowerInvariant(), Does.Contain("bicarbonate"));
-        Assert.That(deeper.ToLowerInvariant(), Does.Contain("hydroxide"));
-        Assert.That(deeper.ToLowerInvariant(), Does.Contain("methylbenzene"));
-        Assert.That(deeper.ToLowerInvariant(), Does.Not.Contain("first, then"));
+        Assert.That(deeper.ToLowerInvariant(), Does.Contain("organic"));
+        Assert.That(deeper.ToLowerInvariant(), Does.Not.Contain("bypass pre-filter"));
     }
 
     [Test]
@@ -115,11 +140,11 @@ public sealed class PurificationChainNarrativeTests
         Assert.That(data.GetEntry("hint_room5_practice"), Is.Null);
         Assert.That(data.GetEntry("progress_room5_level1"), Is.Null);
         Assert.That(data.GetEntry("progress_room5_level2"), Is.Null);
-        string ions = data.GetEntry("note_room5_extraction_fractions").body.ToLowerInvariant();
-        Assert.That(ions, Does.Contain("benzoate"));
-        Assert.That(ions, Does.Contain("phenoxide"));
-        Assert.That(ions, Does.Contain("acidif"));
-        Assert.That(ions, Does.Not.Contain("pure products"));
+        string workup = data.GetEntry("note_room5_extraction_fractions").body.ToLowerInvariant();
+        Assert.That(workup, Does.Contain("benzoate"));
+        Assert.That(workup, Does.Contain("methyl benzoate"));
+        Assert.That(workup, Does.Contain("dry"));
+        Assert.That(workup, Does.Not.Contain("phenoxide"));
     }
 
     private static string Opening(string knot)

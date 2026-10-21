@@ -30,7 +30,7 @@ public sealed class PurificationHintBoard2D : InteractableObject
                 : "A filter retains a solid, but dissolved material passes through with liquid. What must change before aspirin can be held by the filter?";
 
         return failedAttempts >= 2
-            ? "Bicarbonate can move benzoic acid into the aqueous layer as benzoate. Hydroxide can move phenol as phenoxide too. Neutral methylbenzene stays organic. Compare what each wash removes."
-            : "Benzoic acid and phenol respond differently to a mild base. Track what moves into the aqueous layer and what remains in the organic layer.";
+            ? "For this prepared ester vial, compare the mild bicarbonate wash with water and strong base. Keep the ester-rich organic fraction, then consider what residual water needs."
+            : "The assessment vial contains liquid methyl benzoate, residual benzoic acid, and water. Which stations have a job for those contents?";
     }
 }
