@@ -3,40 +3,40 @@ guid: 5d145937717f9384f96f08a0bd62b2f1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2154329203064466988
+      213: -571617087079767070
     second: labmateSprite_0
   - first:
-      213: -6892554995576930079
+      213: 1634858256718979031
     second: labmateSprite_1
   - first:
-      213: 2877081843682033286
+      213: -6056148275782053098
     second: labmateSprite_2
   - first:
-      213: -6157676134503527273
+      213: -5519571713426641759
     second: labmateSprite_3
   - first:
-      213: -4464437757077512704
+      213: -4203160896060911023
     second: labmateSprite_4
   - first:
-      213: 3687347608759746301
+      213: 5160888030888534834
     second: labmateSprite_5
   - first:
-      213: 8803138856183222108
+      213: 6146531759727902835
     second: labmateSprite_6
   - first:
-      213: -4807927546484572087
+      213: -3135385700734855302
     second: labmateSprite_7
   - first:
-      213: 3799927158654561601
+      213: -8504867265361770826
     second: labmateSprite_8
   - first:
-      213: -5896259544775195024
+      213: 1736612443369944168
     second: labmateSprite_9
   - first:
-      213: 3787240460225657572
+      213: 3110755603882358545
     second: labmateSprite_10
   - first:
-      213: -1867279413329094811
+      213: 7964977809605719653
     second: labmateSprite_11
   externalObjects: {}
   serializedVersion: 13
@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -110,7 +110,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -123,7 +123,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,7 +136,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -149,7 +149,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -162,7 +162,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -177,20 +177,20 @@ TextureImporter:
       name: labmateSprite_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 95
-        width: 18
+        x: 0
+        y: 96
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4d1971201094a12e0800000000000000
-      internalID: -2154329203064466988
+      spriteID: 2e32111b9453118f0800000000000000
+      internalID: -571617087079767070
       vertices: []
       indices: 
       edges: []
@@ -199,20 +199,20 @@ TextureImporter:
       name: labmateSprite_1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 63
-        width: 20
-        height: 33
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1e00bc5ffb9b850a0800000000000000
-      internalID: -6892554995576930079
+      spriteID: 7df59d13cee20b610800000000000000
+      internalID: 1634858256718979031
       vertices: []
       indices: 
       edges: []
@@ -221,20 +221,20 @@ TextureImporter:
       name: labmateSprite_2
       rect:
         serializedVersion: 2
-        x: 39
+        x: 64
         y: 96
-        width: 18
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68eb46281b27de720800000000000000
-      internalID: 2877081843682033286
+      spriteID: 6139ae2ea3d34fba0800000000000000
+      internalID: -6056148275782053098
       vertices: []
       indices: 
       edges: []
@@ -243,20 +243,20 @@ TextureImporter:
       name: labmateSprite_3
       rect:
         serializedVersion: 2
-        x: 68
-        y: 63
-        width: 20
-        height: 33
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 79c44013e2a8b8aa0800000000000000
-      internalID: -6157676134503527273
+      spriteID: 1ac29e445ca8663b0800000000000000
+      internalID: -5519571713426641759
       vertices: []
       indices: 
       edges: []
@@ -265,20 +265,20 @@ TextureImporter:
       name: labmateSprite_4
       rect:
         serializedVersion: 2
-        x: 71
-        y: 96
-        width: 18
+        x: 32
+        y: 64
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00e9d8773812b02c0800000000000000
-      internalID: -4464437757077512704
+      spriteID: 1521a703f6f5ba5c0800000000000000
+      internalID: -4203160896060911023
       vertices: []
       indices: 
       edges: []
@@ -287,20 +287,20 @@ TextureImporter:
       name: labmateSprite_5
       rect:
         serializedVersion: 2
-        x: 4
-        y: 63
-        width: 20
+        x: 64
+        y: 64
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dfeb28f1d171c2330800000000000000
-      internalID: 3687347608759746301
+      spriteID: 2332dae02582f9740800000000000000
+      internalID: 5160888030888534834
       vertices: []
       indices: 
       edges: []
@@ -309,20 +309,20 @@ TextureImporter:
       name: labmateSprite_6
       rect:
         serializedVersion: 2
-        x: 8
-        y: 31
-        width: 20
+        x: 0
+        y: 32
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5f4d3f06280b2a70800000000000000
-      internalID: 8803138856183222108
+      spriteID: 3700d3bd11edc4550800000000000000
+      internalID: 6146531759727902835
       vertices: []
       indices: 
       edges: []
@@ -331,20 +331,20 @@ TextureImporter:
       name: labmateSprite_7
       rect:
         serializedVersion: 2
-        x: 40
-        y: 31
-        width: 20
-        height: 33
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 940c8f5be5fc64db0800000000000000
-      internalID: -4807927546484572087
+      spriteID: a771cd1315fdc74d0800000000000000
+      internalID: -3135385700734855302
       vertices: []
       indices: 
       edges: []
@@ -353,20 +353,20 @@ TextureImporter:
       name: labmateSprite_8
       rect:
         serializedVersion: 2
-        x: 72
-        y: 31
-        width: 20
-        height: 33
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14de6ff2e9d0cb430800000000000000
-      internalID: 3799927158654561601
+      spriteID: 6b6834a6844a8f980800000000000000
+      internalID: -8504867265361770826
       vertices: []
       indices: 
       edges: []
@@ -375,20 +375,20 @@ TextureImporter:
       name: labmateSprite_9
       rect:
         serializedVersion: 2
-        x: 7
+        x: 0
         y: 0
-        width: 18
-        height: 30
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0760b2a0f274c2ea0800000000000000
-      internalID: -5896259544775195024
+      spriteID: 864b697f0dfa91810800000000000000
+      internalID: 1736612443369944168
       vertices: []
       indices: 
       edges: []
@@ -397,20 +397,20 @@ TextureImporter:
       name: labmateSprite_10
       rect:
         serializedVersion: 2
-        x: 40
+        x: 32
         y: 0
-        width: 16
-        height: 31
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4eabcb6022bfe8430800000000000000
-      internalID: 3787240460225657572
+      spriteID: 117b6708dbf9b2b20800000000000000
+      internalID: 3110755603882358545
       vertices: []
       indices: 
       edges: []
@@ -419,20 +419,20 @@ TextureImporter:
       name: labmateSprite_11
       rect:
         serializedVersion: 2
-        x: 72
+        x: 64
         y: 0
-        width: 16
-        height: 31
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5679e1054471616e0800000000000000
-      internalID: -1867279413329094811
+      spriteID: 566fa691e19498e60800000000000000
+      internalID: 7964977809605719653
       vertices: []
       indices: 
       edges: []
@@ -451,18 +451,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      labmateSprite_0: -2154329203064466988
-      labmateSprite_1: -6892554995576930079
-      labmateSprite_10: 3787240460225657572
-      labmateSprite_11: -1867279413329094811
-      labmateSprite_2: 2877081843682033286
-      labmateSprite_3: -6157676134503527273
-      labmateSprite_4: -4464437757077512704
-      labmateSprite_5: 3687347608759746301
-      labmateSprite_6: 8803138856183222108
-      labmateSprite_7: -4807927546484572087
-      labmateSprite_8: 3799927158654561601
-      labmateSprite_9: -5896259544775195024
+      labmateSprite_0: -571617087079767070
+      labmateSprite_1: 1634858256718979031
+      labmateSprite_10: 3110755603882358545
+      labmateSprite_11: 7964977809605719653
+      labmateSprite_2: -6056148275782053098
+      labmateSprite_3: -5519571713426641759
+      labmateSprite_4: -4203160896060911023
+      labmateSprite_5: 5160888030888534834
+      labmateSprite_6: 6146531759727902835
+      labmateSprite_7: -3135385700734855302
+      labmateSprite_8: -8504867265361770826
+      labmateSprite_9: 1736612443369944168
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

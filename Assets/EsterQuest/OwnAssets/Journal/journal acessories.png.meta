@@ -1,0 +1,990 @@
+fileFormatVersion: 2
+guid: 797b2f1f2f93acc41bd8e98b339e06fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5422774882608646157
+    second: journal acessories_0
+  - first:
+      213: -4522029565657927722
+    second: journal acessories_1
+  - first:
+      213: 1853092415228869236
+    second: journal acessories_2
+  - first:
+      213: 6415741873009136444
+    second: journal acessories_3
+  - first:
+      213: 476624738009257091
+    second: journal acessories_4
+  - first:
+      213: -8157571276416476975
+    second: journal acessories_5
+  - first:
+      213: 8805236443719557540
+    second: journal acessories_6
+  - first:
+      213: -8480983009973546251
+    second: journal acessories_7
+  - first:
+      213: 9166727168189153577
+    second: journal acessories_8
+  - first:
+      213: -3329276078033975080
+    second: journal acessories_9
+  - first:
+      213: -2367753445107570294
+    second: journal acessories_10
+  - first:
+      213: -778657365147095467
+    second: journal acessories_11
+  - first:
+      213: -8973509127409421788
+    second: journal acessories_12
+  - first:
+      213: 7640855089925803517
+    second: journal acessories_13
+  - first:
+      213: -2138066658823278234
+    second: journal acessories_14
+  - first:
+      213: 5985713555467089578
+    second: journal acessories_15
+  - first:
+      213: -254263267536842235
+    second: journal acessories_16
+  - first:
+      213: -3106595044354421858
+    second: journal acessories_17
+  - first:
+      213: 938895705149939237
+    second: journal acessories_18
+  - first:
+      213: -8555731593146114336
+    second: journal acessories_19
+  - first:
+      213: 5615926628754139230
+    second: journal acessories_20
+  - first:
+      213: 8805904682933618362
+    second: journal acessories_21
+  - first:
+      213: -6453442316494227839
+    second: journal acessories_22
+  - first:
+      213: -1048868534504343811
+    second: journal acessories_23
+  - first:
+      213: -4529434207179020919
+    second: journal acessories_24
+  - first:
+      213: 4990867689895349324
+    second: journal acessories_25
+  - first:
+      213: -6834621091149709332
+    second: journal acessories_26
+  - first:
+      213: -2688537918967957989
+    second: journal acessories_27
+  - first:
+      213: -1461591761814885873
+    second: journal acessories_28
+  - first:
+      213: 947121225490559864
+    second: journal acessories_29
+  - first:
+      213: -6689288550946192110
+    second: journal acessories_30
+  - first:
+      213: 4084422103736543895
+    second: journal acessories_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: journal acessories_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 583
+        width: 101
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d088cce4601914b40800000000000000
+      internalID: 5422774882608646157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_1
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 568
+        width: 203
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df252b91168e31c0800000000000000
+      internalID: -4522029565657927722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 480
+        width: 202
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47affa9cbb187b910800000000000000
+      internalID: 1853092415228869236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_3
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 427
+        width: 203
+        height: 275
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c331f4fcd3b490950800000000000000
+      internalID: 6415741873009136444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 381
+        width: 311
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38494388caf4d9600800000000000000
+      internalID: 476624738009257091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_5
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 275
+        width: 174
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8144f052c7ace80800000000000000
+      internalID: -8157571276416476975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_6
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 307
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a16a37b4eb723a70800000000000000
+      internalID: 8805236443719557540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_7
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 309
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f25768f2ee7d4a80800000000000000
+      internalID: -8480983009973546251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_8
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 311
+        width: 43
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92146d4cac1c63f70800000000000000
+      internalID: 9166727168189153577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_9
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 332
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d84499db090cc1d0800000000000000
+      internalID: -3329276078033975080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_10
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 312
+        width: 44
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89e7ac59cc042fd0800000000000000
+      internalID: -2367753445107570294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_11
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 307
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e6aac7047a135f0800000000000000
+      internalID: -778657365147095467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_12
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 308
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42239080ef0b77380800000000000000
+      internalID: -8973509127409421788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_13
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 192
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd4347a835c90a60800000000000000
+      internalID: 7640855089925803517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_14
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 193
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6617bb6a3bf0452e0800000000000000
+      internalID: -2138066658823278234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_15
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 194
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa63bd8d3c6811350800000000000000
+      internalID: 5985713555467089578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 193
+        width: 91
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5025903c7eca87cf0800000000000000
+      internalID: -254263267536842235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_17
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 184
+        width: 40
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b0440444823e4d0800000000000000
+      internalID: -3106595044354421858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_18
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 184
+        width: 92
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e1a9a5ba0a70d00800000000000000
+      internalID: 938895705149939237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_19
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 225
+        width: 36
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee50fc327fe34980800000000000000
+      internalID: -8555731593146114336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_20
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 182
+        width: 87
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e582c8fa387cfed40800000000000000
+      internalID: 5615926628754139230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_21
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 185
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6053847abd43a70800000000000000
+      internalID: 8805904682933618362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_22
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 181
+        width: 94
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18633eaa764c076a0800000000000000
+      internalID: -6453442316494227839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_23
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 92
+        width: 100
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6b8c000aba171f0800000000000000
+      internalID: -1048868534504343811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_24
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 130
+        width: 39
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985679726973421c0800000000000000
+      internalID: -4529434207179020919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_25
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 119
+        width: 81
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ccf21a8bf134540800000000000000
+      internalID: 4990867689895349324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_26
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 122
+        width: 74
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceff0a7345c8621a0800000000000000
+      internalID: -6834621091149709332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_27
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 27
+        width: 76
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b163fb6d10560bad0800000000000000
+      internalID: -2688537918967957989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_28
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 31
+        width: 54
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ae266590267bbe0800000000000000
+      internalID: -1461591761814885873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_29
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 46
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873f89c8cb9d42d00800000000000000
+      internalID: 947121225490559864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_30
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 36
+        width: 52
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215c3c8118fda23a0800000000000000
+      internalID: -6689288550946192110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: journal acessories_31
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 35
+        width: 54
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a68fd5348cea830800000000000000
+      internalID: 4084422103736543895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      journal acessories_0: 5422774882608646157
+      journal acessories_1: -4522029565657927722
+      journal acessories_10: -2367753445107570294
+      journal acessories_11: -778657365147095467
+      journal acessories_12: -8973509127409421788
+      journal acessories_13: 7640855089925803517
+      journal acessories_14: -2138066658823278234
+      journal acessories_15: 5985713555467089578
+      journal acessories_16: -254263267536842235
+      journal acessories_17: -3106595044354421858
+      journal acessories_18: 938895705149939237
+      journal acessories_19: -8555731593146114336
+      journal acessories_2: 1853092415228869236
+      journal acessories_20: 5615926628754139230
+      journal acessories_21: 8805904682933618362
+      journal acessories_22: -6453442316494227839
+      journal acessories_23: -1048868534504343811
+      journal acessories_24: -4529434207179020919
+      journal acessories_25: 4990867689895349324
+      journal acessories_26: -6834621091149709332
+      journal acessories_27: -2688537918967957989
+      journal acessories_28: -1461591761814885873
+      journal acessories_29: 947121225490559864
+      journal acessories_3: 6415741873009136444
+      journal acessories_30: -6689288550946192110
+      journal acessories_31: 4084422103736543895
+      journal acessories_4: 476624738009257091
+      journal acessories_5: -8157571276416476975
+      journal acessories_6: 8805236443719557540
+      journal acessories_7: -8480983009973546251
+      journal acessories_8: 9166727168189153577
+      journal acessories_9: -3329276078033975080
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

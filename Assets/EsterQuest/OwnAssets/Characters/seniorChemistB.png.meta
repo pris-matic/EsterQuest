@@ -3,23 +3,41 @@ guid: 0b25e05526da0b04e98435fa759a5645
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1677758108615772747
+      213: -571617087079767070
     second: seniorChemistB_0
   - first:
-      213: 5649277121577994302
+      213: 1634858256718979031
     second: seniorChemistB_1
   - first:
-      213: -7699774882549785768
+      213: -6056148275782053098
     second: seniorChemistB_2
   - first:
-      213: 3998995918252799683
+      213: -5519571713426641759
     second: seniorChemistB_3
   - first:
-      213: -3881971367433096069
+      213: -4203160896060911023
     second: seniorChemistB_4
   - first:
-      213: 2440231709220254601
+      213: 5160888030888534834
     second: seniorChemistB_5
+  - first:
+      213: 6146531759727902835
+    second: seniorChemistB_6
+  - first:
+      213: -3135385700734855302
+    second: seniorChemistB_7
+  - first:
+      213: -8504867265361770826
+    second: seniorChemistB_8
+  - first:
+      213: 1736612443369944168
+    second: seniorChemistB_9
+  - first:
+      213: 3110755603882358545
+    second: seniorChemistB_10
+  - first:
+      213: 7964977809605719653
+    second: seniorChemistB_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -159,20 +177,20 @@ TextureImporter:
       name: seniorChemistB_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 95
-        width: 22
-        height: 33
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b4a03135c18984710800000000000000
-      internalID: 1677758108615772747
+      spriteID: 2e32111b9453118f0800000000000000
+      internalID: -571617087079767070
       vertices: []
       indices: 
       edges: []
@@ -181,20 +199,20 @@ TextureImporter:
       name: seniorChemistB_1
       rect:
         serializedVersion: 2
-        x: 6
-        y: 63
-        width: 21
-        height: 33
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e38c5656c93466e40800000000000000
-      internalID: 5649277121577994302
+      spriteID: 7df59d13cee20b610800000000000000
+      internalID: 1634858256718979031
       vertices: []
       indices: 
       edges: []
@@ -203,20 +221,20 @@ TextureImporter:
       name: seniorChemistB_2
       rect:
         serializedVersion: 2
-        x: 37
-        y: 0
-        width: 22
-        height: 128
+        x: 64
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 85b152b1a87e42590800000000000000
-      internalID: -7699774882549785768
+      spriteID: 6139ae2ea3d34fba0800000000000000
+      internalID: -6056148275782053098
       vertices: []
       indices: 
       edges: []
@@ -225,20 +243,20 @@ TextureImporter:
       name: seniorChemistB_3
       rect:
         serializedVersion: 2
-        x: 69
-        y: 0
-        width: 22
-        height: 128
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c6f1bd99994f7730800000000000000
-      internalID: 3998995918252799683
+      spriteID: 1ac29e445ca8663b0800000000000000
+      internalID: -5519571713426641759
       vertices: []
       indices: 
       edges: []
@@ -247,20 +265,20 @@ TextureImporter:
       name: seniorChemistB_4
       rect:
         serializedVersion: 2
-        x: 6
-        y: 0
-        width: 19
+        x: 32
+        y: 64
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b74b9efdb97702ac0800000000000000
-      internalID: -3881971367433096069
+      spriteID: 1521a703f6f5ba5c0800000000000000
+      internalID: -4203160896060911023
       vertices: []
       indices: 
       edges: []
@@ -269,20 +287,152 @@ TextureImporter:
       name: seniorChemistB_5
       rect:
         serializedVersion: 2
-        x: 7
-        y: 31
-        width: 19
-        height: 33
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 983b7b58fc17dd120800000000000000
-      internalID: 2440231709220254601
+      spriteID: 2332dae02582f9740800000000000000
+      internalID: 5160888030888534834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3700d3bd11edc4550800000000000000
+      internalID: 6146531759727902835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_7
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a771cd1315fdc74d0800000000000000
+      internalID: -3135385700734855302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6834a6844a8f980800000000000000
+      internalID: -8504867265361770826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864b697f0dfa91810800000000000000
+      internalID: 1736612443369944168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117b6708dbf9b2b20800000000000000
+      internalID: 3110755603882358545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seniorChemistB_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566fa691e19498e60800000000000000
+      internalID: 7964977809605719653
       vertices: []
       indices: 
       edges: []
@@ -301,12 +451,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      seniorChemistB_0: 1677758108615772747
-      seniorChemistB_1: 5649277121577994302
-      seniorChemistB_2: -7699774882549785768
-      seniorChemistB_3: 3998995918252799683
-      seniorChemistB_4: -3881971367433096069
-      seniorChemistB_5: 2440231709220254601
+      seniorChemistB_0: -571617087079767070
+      seniorChemistB_1: 1634858256718979031
+      seniorChemistB_10: 3110755603882358545
+      seniorChemistB_11: 7964977809605719653
+      seniorChemistB_2: -6056148275782053098
+      seniorChemistB_3: -5519571713426641759
+      seniorChemistB_4: -4203160896060911023
+      seniorChemistB_5: 5160888030888534834
+      seniorChemistB_6: 6146531759727902835
+      seniorChemistB_7: -3135385700734855302
+      seniorChemistB_8: -8504867265361770826
+      seniorChemistB_9: 1736612443369944168
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

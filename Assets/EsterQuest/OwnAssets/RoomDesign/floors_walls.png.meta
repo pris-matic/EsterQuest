@@ -1,0 +1,2290 @@
+fileFormatVersion: 2
+guid: 7efe09c521c650c4296607973852d5f7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1481817805256360427
+    second: floors_walls_0
+  - first:
+      213: 1735510271982958260
+    second: floors_walls_1
+  - first:
+      213: 3976566171812893941
+    second: floors_walls_2
+  - first:
+      213: 4148921092290198949
+    second: floors_walls_3
+  - first:
+      213: 3038159373390175655
+    second: floors_walls_4
+  - first:
+      213: -2282995888780331043
+    second: floors_walls_5
+  - first:
+      213: -8559397550066542607
+    second: floors_walls_6
+  - first:
+      213: 2861309962747145511
+    second: floors_walls_7
+  - first:
+      213: 5606767894464346870
+    second: floors_walls_8
+  - first:
+      213: 6120243842155668773
+    second: floors_walls_9
+  - first:
+      213: 2768901692666917159
+    second: floors_walls_10
+  - first:
+      213: -7941465668327904677
+    second: floors_walls_11
+  - first:
+      213: 4318395328635369546
+    second: floors_walls_12
+  - first:
+      213: 1321522476095677704
+    second: floors_walls_13
+  - first:
+      213: 2650635939883522483
+    second: floors_walls_14
+  - first:
+      213: -1745432134862102527
+    second: floors_walls_15
+  - first:
+      213: -2706754158947997699
+    second: floors_walls_16
+  - first:
+      213: 8293454371020072864
+    second: floors_walls_17
+  - first:
+      213: -3481783804135098342
+    second: floors_walls_18
+  - first:
+      213: 8300000000000011
+    second: wall_1_corner_nw
+  - first:
+      213: 8300000000000012
+    second: wall_1_corner_ne
+  - first:
+      213: 8300000000000013
+    second: wall_1_corner_sw
+  - first:
+      213: 8300000000000014
+    second: wall_1_corner_se
+  - first:
+      213: 8300000000000015
+    second: wall_1_lamp
+  - first:
+      213: 8300000000000016
+    second: wall_1_side
+  - first:
+      213: 8300000000000017
+    second: wall_1_sill
+  - first:
+      213: 8300000000000018
+    second: wall_1_face_fill
+  - first:
+      213: 8300000000000019
+    second: wall_1_wall_base
+  - first:
+      213: 8300000000000020
+    second: wall_1_top_edge
+  - first:
+      213: 8300000000000101
+    second: wall_1_north_rim
+  - first:
+      213: 8300000000000102
+    second: wall_1_west_rim
+  - first:
+      213: 8300000000000103
+    second: wall_1_east_rim
+  - first:
+      213: 8300000000000021
+    second: wall_2_corner_nw
+  - first:
+      213: 8300000000000022
+    second: wall_2_corner_ne
+  - first:
+      213: 8300000000000023
+    second: wall_2_corner_sw
+  - first:
+      213: 8300000000000024
+    second: wall_2_corner_se
+  - first:
+      213: 8300000000000025
+    second: wall_2_lamp
+  - first:
+      213: 8300000000000031
+    second: wall_3_corner_nw
+  - first:
+      213: 8300000000000032
+    second: wall_3_corner_ne
+  - first:
+      213: 8300000000000033
+    second: wall_3_corner_sw
+  - first:
+      213: 8300000000000034
+    second: wall_3_corner_se
+  - first:
+      213: 8300000000000035
+    second: wall_3_lamp
+  - first:
+      213: 8300000000000041
+    second: wall_4_corner_nw
+  - first:
+      213: 8300000000000042
+    second: wall_4_corner_ne
+  - first:
+      213: 8300000000000043
+    second: wall_4_corner_sw
+  - first:
+      213: 8300000000000044
+    second: wall_4_corner_se
+  - first:
+      213: 8300000000000045
+    second: wall_4_lamp
+  - first:
+      213: 8300000000000051
+    second: wall_5_corner_nw
+  - first:
+      213: 8300000000000052
+    second: wall_5_corner_ne
+  - first:
+      213: 8300000000000053
+    second: wall_5_corner_sw
+  - first:
+      213: 8300000000000054
+    second: wall_5_corner_se
+  - first:
+      213: 8300000000000055
+    second: wall_5_lamp
+  - first:
+      213: 8300000000000061
+    second: wall_6_corner_nw
+  - first:
+      213: 8300000000000062
+    second: wall_6_corner_ne
+  - first:
+      213: 8300000000000063
+    second: wall_6_corner_sw
+  - first:
+      213: 8300000000000064
+    second: wall_6_corner_se
+  - first:
+      213: 8300000000000065
+    second: wall_6_lamp
+  - first:
+      213: 8300000000000204
+    second: wall_2_face_fill
+  - first:
+      213: 8300000000000205
+    second: wall_2_wall_base
+  - first:
+      213: 8300000000000201
+    second: wall_2_north_rim
+  - first:
+      213: 8300000000000202
+    second: wall_2_west_rim
+  - first:
+      213: 8300000000000203
+    second: wall_2_east_rim
+  - first:
+      213: 8300000000000304
+    second: wall_3_face_fill
+  - first:
+      213: 8300000000000305
+    second: wall_3_wall_base
+  - first:
+      213: 8300000000000301
+    second: wall_3_north_rim
+  - first:
+      213: 8300000000000302
+    second: wall_3_west_rim
+  - first:
+      213: 8300000000000303
+    second: wall_3_east_rim
+  - first:
+      213: 8300000000000404
+    second: wall_4_face_fill
+  - first:
+      213: 8300000000000405
+    second: wall_4_wall_base
+  - first:
+      213: 8300000000000401
+    second: wall_4_north_rim
+  - first:
+      213: 8300000000000402
+    second: wall_4_west_rim
+  - first:
+      213: 8300000000000403
+    second: wall_4_east_rim
+  - first:
+      213: 8300000000000504
+    second: wall_5_face_fill
+  - first:
+      213: 8300000000000505
+    second: wall_5_wall_base
+  - first:
+      213: 8300000000000501
+    second: wall_5_north_rim
+  - first:
+      213: 8300000000000502
+    second: wall_5_west_rim
+  - first:
+      213: 8300000000000503
+    second: wall_5_east_rim
+  - first:
+      213: 8300000000000604
+    second: wall_6_face_fill
+  - first:
+      213: 8300000000000605
+    second: wall_6_wall_base
+  - first:
+      213: 8300000000000601
+    second: wall_6_north_rim
+  - first:
+      213: 8300000000000602
+    second: wall_6_west_rim
+  - first:
+      213: 8300000000000603
+    second: wall_6_east_rim
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: floors_walls_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e78df9e868f6be0800000000000000
+      internalID: -1481817805256360427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_1
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 240
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6f591b565c51810800000000000000
+      internalID: 1735510271982958260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_2
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f41eb05dd99f2730800000000000000
+      internalID: 3976566171812893941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_3
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 240
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad351360cde39930800000000000000
+      internalID: 4148921092290198949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 202
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7add1fd6ad5b92a20800000000000000
+      internalID: 3038159373390175655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_5
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 192
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd73291c55b2150e0800000000000000
+      internalID: -2282995888780331043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_6
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 202
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f75fe02749e63980800000000000000
+      internalID: -8559397550066542607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_7
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 192
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d64d1504a65b720800000000000000
+      internalID: 2861309962747145511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_8
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 154
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fabc9fa1bd3fcd40800000000000000
+      internalID: 5606767894464346870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_9
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 144
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525e57619597fe450800000000000000
+      internalID: 6120243842155668773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_10
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 154
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721b3615b6d1d6620800000000000000
+      internalID: 2768901692666917159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_11
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 144
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5aea53ec0f3ac190800000000000000
+      internalID: -7941465668327904677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48740beba50eeb30800000000000000
+      internalID: 4318395328635369546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805a066b0bdf65210800000000000000
+      internalID: 1321522476095677704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b914a9f753f8c420800000000000000
+      internalID: 2650635939883522483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_15
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1002ef598baf6c7e0800000000000000
+      internalID: -1745432134862102527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_16
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7e795fe6daf6ad0800000000000000
+      internalID: -2706754158947997699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_17
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7ef815fc4481370800000000000000
+      internalID: 8293454371020072864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floors_walls_18
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18b1d1d3183eafc0800000000000000
+      internalID: -3481783804135098342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 264
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc86558c0025cd350800000000000000
+      internalID: 8300000000000011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 264
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d7f73da19e87190800000000000000
+      internalID: 8300000000000012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 250
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684ebf9f8e3b2fc20800000000000000
+      internalID: 8300000000000013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_corner_se
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 250
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ba60921dc2be050800000000000000
+      internalID: 8300000000000014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_lamp
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 257
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8f9ce915827d410800000000000000
+      internalID: 8300000000000015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_side
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 240
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ca8967d7724aed0800000000000000
+      internalID: 8300000000000016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_sill
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 240
+        width: 15
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2270194fefaacfeb0800000000000000
+      internalID: 8300000000000017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_face_fill
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 252
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84bdd7c80b24785a0800000000000000
+      internalID: 8300000000000018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_wall_base
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 240
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca38659703443b80800000000000000
+      internalID: 8300000000000019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_top_edge
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 268
+        width: 15
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4dfe552e6b457b0800000000000000
+      internalID: 8300000000000020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_north_rim
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 272
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a5c303ed741f2b0800000000000000
+      internalID: 8300000000000101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_west_rim
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 264
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1f4e14df91ab370800000000000000
+      internalID: 8300000000000102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_1_east_rim
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 264
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e36ac897c25d01a0800000000000000
+      internalID: 8300000000000103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 264
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8367a800325c6dff0800000000000000
+      internalID: 8300000000000021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 264
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e6dec3af6504ca0800000000000000
+      internalID: 8300000000000022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 250
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dcdf1b42481b750800000000000000
+      internalID: 8300000000000023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_corner_se
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 250
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d7332499bcdeb20800000000000000
+      internalID: 8300000000000024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_lamp
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 257
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab759623822e17050800000000000000
+      internalID: 8300000000000025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 216
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee871ae9dcb60c6d0800000000000000
+      internalID: 8300000000000031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 216
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcfb614c3907cbd0800000000000000
+      internalID: 8300000000000032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 202
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d4a2f7ec64dadc0800000000000000
+      internalID: 8300000000000033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_corner_se
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 202
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db705fe5a3b5b7200800000000000000
+      internalID: 8300000000000034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_lamp
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 209
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211b0a0119b01e860800000000000000
+      internalID: 8300000000000035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 216
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a068ccbf3dd61b0800000000000000
+      internalID: 8300000000000041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 216
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097bd8f6762e80060800000000000000
+      internalID: 8300000000000042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 202
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5480ec41c6ef33a00800000000000000
+      internalID: 8300000000000043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_corner_se
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 202
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd868d8667dede10800000000000000
+      internalID: 8300000000000044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_lamp
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 209
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e56f1ecdc13d940800000000000000
+      internalID: 8300000000000045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 168
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a7e772631839720800000000000000
+      internalID: 8300000000000051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 168
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d04967d5aa9b540800000000000000
+      internalID: 8300000000000052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 154
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c987128b152ace70800000000000000
+      internalID: 8300000000000053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_corner_se
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 154
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bb317e8af12f020800000000000000
+      internalID: 8300000000000054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_lamp
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 161
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e50631c253ba14e0800000000000000
+      internalID: 8300000000000055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_corner_nw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 168
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd17f73d2e163320800000000000000
+      internalID: 8300000000000061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_corner_ne
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 168
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85fa1c66552cc760800000000000000
+      internalID: 8300000000000062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_corner_sw
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 154
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2c14c382476e040800000000000000
+      internalID: 8300000000000063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_corner_se
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 154
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca03a721ced7baa50800000000000000
+      internalID: 8300000000000064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_lamp
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 161
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f70aa3bde0fde6a0800000000000000
+      internalID: 8300000000000065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_face_fill
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 252
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0bae3c0de320e20800000000000000
+      internalID: 8300000000000204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_wall_base
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 240
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fbac38ad0d61c80800000000000000
+      internalID: 8300000000000205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_north_rim
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 272
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dc6bc2c758421a0800000000000000
+      internalID: 8300000000000201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_west_rim
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 264
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ad11f0e37cc9330800000000000000
+      internalID: 8300000000000202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_2_east_rim
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 264
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9168fd2505ed9890800000000000000
+      internalID: 8300000000000203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_face_fill
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 204
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e481d53e4171250800000000000000
+      internalID: 8300000000000304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_wall_base
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 192
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13f9bc8ceb1faf90800000000000000
+      internalID: 8300000000000305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_north_rim
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 224
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e5558aa81b54a00800000000000000
+      internalID: 8300000000000301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_west_rim
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 216
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18d0d4c76d2222b0800000000000000
+      internalID: 8300000000000302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_3_east_rim
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 216
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2953ac3b32353c420800000000000000
+      internalID: 8300000000000303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_face_fill
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 204
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ddaec64594429340800000000000000
+      internalID: 8300000000000404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_wall_base
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 192
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cda9aad02cea4670800000000000000
+      internalID: 8300000000000405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_north_rim
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 224
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45360d1ab31e66770800000000000000
+      internalID: 8300000000000401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_west_rim
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 216
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512cfbd9faf82c790800000000000000
+      internalID: 8300000000000402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_4_east_rim
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 216
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e891fb058f8d9f0800000000000000
+      internalID: 8300000000000403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_face_fill
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 156
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50a26d662774c140800000000000000
+      internalID: 8300000000000504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_wall_base
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 144
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c3da4d4e652e5c0800000000000000
+      internalID: 8300000000000505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_north_rim
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 176
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ad2c246e4319cd0800000000000000
+      internalID: 8300000000000501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_west_rim
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 168
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6acaf076e9dad420800000000000000
+      internalID: 8300000000000502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_5_east_rim
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 168
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3961e858b9fece5a0800000000000000
+      internalID: 8300000000000503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_face_fill
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 156
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbbbbeb282dc9aa0800000000000000
+      internalID: 8300000000000604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_wall_base
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 144
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 594844d417b160230800000000000000
+      internalID: 8300000000000605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_north_rim
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 176
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e47c7df30dc35b0800000000000000
+      internalID: 8300000000000601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_west_rim
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 168
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b910bf267b17ab4a0800000000000000
+      internalID: 8300000000000602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_6_east_rim
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 168
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd41a94f7b620a80800000000000000
+      internalID: 8300000000000603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      floors_walls_0: -1481817805256360427
+      floors_walls_1: 1735510271982958260
+      floors_walls_10: 2768901692666917159
+      floors_walls_11: -7941465668327904677
+      floors_walls_12: 4318395328635369546
+      floors_walls_13: 1321522476095677704
+      floors_walls_14: 2650635939883522483
+      floors_walls_15: -1745432134862102527
+      floors_walls_16: -2706754158947997699
+      floors_walls_17: 8293454371020072864
+      floors_walls_18: -3481783804135098342
+      floors_walls_2: 3976566171812893941
+      floors_walls_3: 4148921092290198949
+      floors_walls_4: 3038159373390175655
+      floors_walls_5: -2282995888780331043
+      floors_walls_6: -8559397550066542607
+      floors_walls_7: 2861309962747145511
+      floors_walls_8: 5606767894464346870
+      floors_walls_9: 6120243842155668773
+      wall_1_corner_nw: 8300000000000011
+      wall_1_corner_ne: 8300000000000012
+      wall_1_corner_sw: 8300000000000013
+      wall_1_corner_se: 8300000000000014
+      wall_1_lamp: 8300000000000015
+      wall_1_side: 8300000000000016
+      wall_1_sill: 8300000000000017
+      wall_1_face_fill: 8300000000000018
+      wall_1_wall_base: 8300000000000019
+      wall_1_top_edge: 8300000000000020
+      wall_1_north_rim: 8300000000000101
+      wall_1_west_rim: 8300000000000102
+      wall_1_east_rim: 8300000000000103
+      wall_2_corner_nw: 8300000000000021
+      wall_2_corner_ne: 8300000000000022
+      wall_2_corner_sw: 8300000000000023
+      wall_2_corner_se: 8300000000000024
+      wall_2_lamp: 8300000000000025
+      wall_3_corner_nw: 8300000000000031
+      wall_3_corner_ne: 8300000000000032
+      wall_3_corner_sw: 8300000000000033
+      wall_3_corner_se: 8300000000000034
+      wall_3_lamp: 8300000000000035
+      wall_4_corner_nw: 8300000000000041
+      wall_4_corner_ne: 8300000000000042
+      wall_4_corner_sw: 8300000000000043
+      wall_4_corner_se: 8300000000000044
+      wall_4_lamp: 8300000000000045
+      wall_5_corner_nw: 8300000000000051
+      wall_5_corner_ne: 8300000000000052
+      wall_5_corner_sw: 8300000000000053
+      wall_5_corner_se: 8300000000000054
+      wall_5_lamp: 8300000000000055
+      wall_6_corner_nw: 8300000000000061
+      wall_6_corner_ne: 8300000000000062
+      wall_6_corner_sw: 8300000000000063
+      wall_6_corner_se: 8300000000000064
+      wall_6_lamp: 8300000000000065
+      wall_2_face_fill: 8300000000000204
+      wall_2_wall_base: 8300000000000205
+      wall_2_north_rim: 8300000000000201
+      wall_2_west_rim: 8300000000000202
+      wall_2_east_rim: 8300000000000203
+      wall_3_face_fill: 8300000000000304
+      wall_3_wall_base: 8300000000000305
+      wall_3_north_rim: 8300000000000301
+      wall_3_west_rim: 8300000000000302
+      wall_3_east_rim: 8300000000000303
+      wall_4_face_fill: 8300000000000404
+      wall_4_wall_base: 8300000000000405
+      wall_4_north_rim: 8300000000000401
+      wall_4_west_rim: 8300000000000402
+      wall_4_east_rim: 8300000000000403
+      wall_5_face_fill: 8300000000000504
+      wall_5_wall_base: 8300000000000505
+      wall_5_north_rim: 8300000000000501
+      wall_5_west_rim: 8300000000000502
+      wall_5_east_rim: 8300000000000503
+      wall_6_face_fill: 8300000000000604
+      wall_6_wall_base: 8300000000000605
+      wall_6_north_rim: 8300000000000601
+      wall_6_west_rim: 8300000000000602
+      wall_6_east_rim: 8300000000000603
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

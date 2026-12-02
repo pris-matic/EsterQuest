@@ -23,6 +23,27 @@ TextureImporter:
   - first:
       213: -4529776624996048999
     second: backgroundAssets_6
+  - first:
+      213: -3570689745123467891
+    second: backgroundAssets_7
+  - first:
+      213: 8301000000000018
+    second: door_north_open
+  - first:
+      213: 8301000000000019
+    second: door_east_open
+  - first:
+      213: 8301000000000020
+    second: door_west_open
+  - first:
+      213: 8301000000000021
+    second: door_south_threshold
+  - first:
+      213: 8301000000000022
+    second: door_east_closed
+  - first:
+      213: 8301000000000023
+    second: door_west_closed
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +76,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -95,7 +116,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,7 +129,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,7 +142,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -134,7 +155,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -147,7 +168,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -312,6 +333,160 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: backgroundAssets_7
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 124
+        width: 48
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a10f04203b14c95d8a4b5d540213cc22
+      internalID: -3570689745123467891
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_north_open
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 7
+        width: 50
+        height: 41
+      alignment: 9
+      pivot: {x: 0.32, y: 0.6097561}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dde8fc5dc844da5894c8704a7d83e04
+      internalID: 8301000000000018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_east_open
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 21
+        height: 41
+      alignment: 9
+      pivot: {x: 1, y: 0.24390244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a76be5dd004fb9b88e6914cee20331
+      internalID: 8301000000000019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_west_open
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 16
+        width: 21
+        height: 41
+      alignment: 9
+      pivot: {x: 0, y: 0.24390244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d08f49d088b493fa1b463227dab4709
+      internalID: 8301000000000020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_south_threshold
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 32
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979bacdda0424e8a8f0b84ba076c5a9f
+      internalID: 8301000000000021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_east_closed
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 6
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81470194d004aa98843d6f7a1bd7251
+      internalID: 8301000000000022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: door_west_closed
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 96
+        width: 6
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427a0eabbd044b36a2306c55e0bc76ef
+      internalID: 8301000000000023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -333,6 +508,13 @@ TextureImporter:
       backgroundAssets_4: 8484304725125198106
       backgroundAssets_5: -8201916286516794970
       backgroundAssets_6: -4529776624996048999
+      backgroundAssets_7: -3570689745123467891
+      door_north_open: 8301000000000018
+      door_east_open: 8301000000000019
+      door_west_open: 8301000000000020
+      door_south_threshold: 8301000000000021
+      door_east_closed: 8301000000000022
+      door_west_closed: 8301000000000023
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -3,40 +3,40 @@ guid: f5ca9d88f5e347b458b2f586ef5122e4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4769282871574377389
+      213: -571617087079767070
     second: mentorSprite_0
   - first:
-      213: -8767400126131192558
+      213: 1634858256718979031
     second: mentorSprite_1
   - first:
-      213: -5208580711406026871
+      213: -6056148275782053098
     second: mentorSprite_2
   - first:
-      213: 4769019210373426517
+      213: -5519571713426641759
     second: mentorSprite_3
   - first:
-      213: 509032924811791316
+      213: -4203160896060911023
     second: mentorSprite_4
   - first:
-      213: -7899613417810809139
+      213: 5160888030888534834
     second: mentorSprite_5
   - first:
-      213: 6145576827144644864
+      213: 6146531759727902835
     second: mentorSprite_6
   - first:
-      213: 5060809565400552755
+      213: -3135385700734855302
     second: mentorSprite_7
   - first:
-      213: -3062614930143336293
+      213: -8504867265361770826
     second: mentorSprite_8
   - first:
-      213: -7712573654756773449
+      213: 1736612443369944168
     second: mentorSprite_9
   - first:
-      213: -8173832609583498232
+      213: 3110755603882358545
     second: mentorSprite_10
   - first:
-      213: -5012415729412129917
+      213: 7964977809605719653
     second: mentorSprite_11
   externalObjects: {}
   serializedVersion: 13
@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -110,7 +110,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -123,7 +123,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,7 +136,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -149,7 +149,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -162,7 +162,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -177,20 +177,20 @@ TextureImporter:
       name: mentorSprite_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 95
-        width: 19
-        height: 29
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da3bb81c085ef2240800000000000000
-      internalID: 4769282871574377389
+      spriteID: 2e32111b9453118f0800000000000000
+      internalID: -571617087079767070
       vertices: []
       indices: 
       edges: []
@@ -199,20 +199,20 @@ TextureImporter:
       name: mentorSprite_1
       rect:
         serializedVersion: 2
-        x: 38
+        x: 32
         y: 96
-        width: 19
-        height: 29
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21d3c367900f35680800000000000000
-      internalID: -8767400126131192558
+      spriteID: 7df59d13cee20b610800000000000000
+      internalID: 1634858256718979031
       vertices: []
       indices: 
       edges: []
@@ -221,20 +221,20 @@ TextureImporter:
       name: mentorSprite_2
       rect:
         serializedVersion: 2
-        x: 70
+        x: 64
         y: 96
-        width: 19
-        height: 29
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 98f31b0707767b7b0800000000000000
-      internalID: -5208580711406026871
+      spriteID: 6139ae2ea3d34fba0800000000000000
+      internalID: -6056148275782053098
       vertices: []
       indices: 
       edges: []
@@ -243,20 +243,20 @@ TextureImporter:
       name: mentorSprite_3
       rect:
         serializedVersion: 2
-        x: 7
-        y: 63
-        width: 17
-        height: 29
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55d625954b5fe2240800000000000000
-      internalID: 4769019210373426517
+      spriteID: 1ac29e445ca8663b0800000000000000
+      internalID: -5519571713426641759
       vertices: []
       indices: 
       edges: []
@@ -265,20 +265,20 @@ TextureImporter:
       name: mentorSprite_4
       rect:
         serializedVersion: 2
-        x: 39
-        y: 63
-        width: 17
-        height: 30
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4db82668fb2701700800000000000000
-      internalID: 509032924811791316
+      spriteID: 1521a703f6f5ba5c0800000000000000
+      internalID: -4203160896060911023
       vertices: []
       indices: 
       edges: []
@@ -287,20 +287,20 @@ TextureImporter:
       name: mentorSprite_5
       rect:
         serializedVersion: 2
-        x: 71
-        y: 63
-        width: 17
-        height: 30
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dce2a70537fee5290800000000000000
-      internalID: -7899613417810809139
+      spriteID: 2332dae02582f9740800000000000000
+      internalID: 5160888030888534834
       vertices: []
       indices: 
       edges: []
@@ -309,20 +309,20 @@ TextureImporter:
       name: mentorSprite_6
       rect:
         serializedVersion: 2
-        x: 8
-        y: 31
-        width: 17
-        height: 29
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00924d94099794550800000000000000
-      internalID: 6145576827144644864
+      spriteID: 3700d3bd11edc4550800000000000000
+      internalID: 6146531759727902835
       vertices: []
       indices: 
       edges: []
@@ -331,20 +331,20 @@ TextureImporter:
       name: mentorSprite_7
       rect:
         serializedVersion: 2
-        x: 40
-        y: 31
-        width: 17
-        height: 30
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 33559958c7b9b3640800000000000000
-      internalID: 5060809565400552755
+      spriteID: a771cd1315fdc74d0800000000000000
+      internalID: -3135385700734855302
       vertices: []
       indices: 
       edges: []
@@ -353,20 +353,20 @@ TextureImporter:
       name: mentorSprite_8
       rect:
         serializedVersion: 2
-        x: 72
-        y: 31
-        width: 17
-        height: 30
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b98affc82f76f75d0800000000000000
-      internalID: -3062614930143336293
+      spriteID: 6b6834a6844a8f980800000000000000
+      internalID: -8504867265361770826
       vertices: []
       indices: 
       edges: []
@@ -375,20 +375,20 @@ TextureImporter:
       name: mentorSprite_9
       rect:
         serializedVersion: 2
-        x: 7
+        x: 0
         y: 0
-        width: 19
-        height: 28
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7b1bf2cbf1f67f490800000000000000
-      internalID: -7712573654756773449
+      spriteID: 864b697f0dfa91810800000000000000
+      internalID: 1736612443369944168
       vertices: []
       indices: 
       edges: []
@@ -397,20 +397,20 @@ TextureImporter:
       name: mentorSprite_10
       rect:
         serializedVersion: 2
-        x: 39
+        x: 32
         y: 0
-        width: 19
-        height: 29
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 80c75446c86b09e80800000000000000
-      internalID: -8173832609583498232
+      spriteID: 117b6708dbf9b2b20800000000000000
+      internalID: 3110755603882358545
       vertices: []
       indices: 
       edges: []
@@ -419,20 +419,20 @@ TextureImporter:
       name: mentorSprite_11
       rect:
         serializedVersion: 2
-        x: 71
+        x: 64
         y: 0
-        width: 19
-        height: 29
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38b3fc57372507ab0800000000000000
-      internalID: -5012415729412129917
+      spriteID: 566fa691e19498e60800000000000000
+      internalID: 7964977809605719653
       vertices: []
       indices: 
       edges: []
@@ -451,18 +451,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mentorSprite_0: 4769282871574377389
-      mentorSprite_1: -8767400126131192558
-      mentorSprite_10: -8173832609583498232
-      mentorSprite_11: -5012415729412129917
-      mentorSprite_2: -5208580711406026871
-      mentorSprite_3: 4769019210373426517
-      mentorSprite_4: 509032924811791316
-      mentorSprite_5: -7899613417810809139
-      mentorSprite_6: 6145576827144644864
-      mentorSprite_7: 5060809565400552755
-      mentorSprite_8: -3062614930143336293
-      mentorSprite_9: -7712573654756773449
+      mentorSprite_0: -571617087079767070
+      mentorSprite_1: 1634858256718979031
+      mentorSprite_10: 3110755603882358545
+      mentorSprite_11: 7964977809605719653
+      mentorSprite_2: -6056148275782053098
+      mentorSprite_3: -5519571713426641759
+      mentorSprite_4: -4203160896060911023
+      mentorSprite_5: 5160888030888534834
+      mentorSprite_6: 6146531759727902835
+      mentorSprite_7: -3135385700734855302
+      mentorSprite_8: -8504867265361770826
+      mentorSprite_9: 1736612443369944168
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

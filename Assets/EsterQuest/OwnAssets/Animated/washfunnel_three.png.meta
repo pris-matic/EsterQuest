@@ -1,0 +1,1354 @@
+fileFormatVersion: 2
+guid: 5a2faa639e083bd4d87e38ef0b10d78d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8717651348488233387
+    second: washfunnel_three_0
+  - first:
+      213: 496594573054192877
+    second: washfunnel_three_1
+  - first:
+      213: 833079553748717050
+    second: washfunnel_three_2
+  - first:
+      213: -825838187803162663
+    second: washfunnel_three_3
+  - first:
+      213: 3657965418951882732
+    second: washfunnel_three_4
+  - first:
+      213: -4287298684999001479
+    second: washfunnel_three_5
+  - first:
+      213: 809333376010388576
+    second: washfunnel_three_6
+  - first:
+      213: 7039213381074969885
+    second: washfunnel_three_7
+  - first:
+      213: -6139869880760777965
+    second: washfunnel_three_8
+  - first:
+      213: 5139284807594217492
+    second: washfunnel_three_9
+  - first:
+      213: -2826479023444544113
+    second: washfunnel_three_10
+  - first:
+      213: -7782983212344060826
+    second: washfunnel_three_11
+  - first:
+      213: 4125781456556324597
+    second: washfunnel_three_12
+  - first:
+      213: -1386382449063195876
+    second: washfunnel_three_13
+  - first:
+      213: -5815260361464693308
+    second: washfunnel_three_14
+  - first:
+      213: -7665830973768854249
+    second: washfunnel_three_15
+  - first:
+      213: 6016009291405176671
+    second: washfunnel_three_16
+  - first:
+      213: 599927819413917808
+    second: washfunnel_three_17
+  - first:
+      213: -4576415277871766832
+    second: washfunnel_three_18
+  - first:
+      213: -6459340919046967692
+    second: washfunnel_three_19
+  - first:
+      213: -7303817566137071945
+    second: washfunnel_three_20
+  - first:
+      213: -7917351926835480775
+    second: washfunnel_three_21
+  - first:
+      213: -8371411372610133638
+    second: washfunnel_three_22
+  - first:
+      213: -6013226562711457493
+    second: washfunnel_three_23
+  - first:
+      213: -6317144898508688668
+    second: washfunnel_three_24
+  - first:
+      213: 8170087963710154024
+    second: washfunnel_three_25
+  - first:
+      213: -3123812667141042668
+    second: washfunnel_three_26
+  - first:
+      213: -5885476272183869484
+    second: washfunnel_three_27
+  - first:
+      213: -1791151619305693521
+    second: washfunnel_three_28
+  - first:
+      213: 1729075978144829670
+    second: washfunnel_three_29
+  - first:
+      213: -6040099336069755340
+    second: washfunnel_three_30
+  - first:
+      213: -8872652093046370576
+    second: washfunnel_three_31
+  - first:
+      213: -7696775960245413820
+    second: washfunnel_three_32
+  - first:
+      213: 751551489073417000
+    second: washfunnel_three_33
+  - first:
+      213: 421893748673982510
+    second: washfunnel_three_34
+  - first:
+      213: -8382292828576453750
+    second: washfunnel_three_35
+  - first:
+      213: 2526495862199814752
+    second: washfunnel_three_36
+  - first:
+      213: -7758420582736573760
+    second: washfunnel_three_37
+  - first:
+      213: -8165941934571697434
+    second: washfunnel_three_38
+  - first:
+      213: 3973252168705474845
+    second: washfunnel_three_39
+  - first:
+      213: 3217688358311595935
+    second: washfunnel_three_40
+  - first:
+      213: 7658523198652301954
+    second: washfunnel_three_41
+  - first:
+      213: -615642299177708328
+    second: washfunnel_three_42
+  - first:
+      213: -7208883509618561862
+    second: washfunnel_three_43
+  - first:
+      213: 5053738988096996624
+    second: washfunnel_three_44
+  - first:
+      213: 2654632021951551365
+    second: washfunnel_three_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: washfunnel_three_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 575
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e57a1694ea40780800000000000000
+      internalID: -8717651348488233387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 575
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec2844122244e600800000000000000
+      internalID: 496594573054192877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_2
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 575
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd45d6b071bf8b00800000000000000
+      internalID: 833079553748717050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 575
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d74a0e2b880a84f0800000000000000
+      internalID: -825838187803162663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_4
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 575
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce73a45fa24b3c230800000000000000
+      internalID: 3657965418951882732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 575
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a92a2af847084c0800000000000000
+      internalID: -4287298684999001479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_6
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 655
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06487fdda645b3b00800000000000000
+      internalID: 809333376010388576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_7
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 575
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d156625564f40b160800000000000000
+      internalID: 7039213381074969885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_8
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 655
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3134226bfdccacaa0800000000000000
+      internalID: -6139869880760777965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 479
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410173cad48625740800000000000000
+      internalID: 5139284807594217492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_10
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 559
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85be72bd4456c8d0800000000000000
+      internalID: -2826479023444544113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_11
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 479
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664576f110a4df390800000000000000
+      internalID: -7782983212344060826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_12
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 559
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6feea1068b14930800000000000000
+      internalID: 4125781456556324597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_13
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 479
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b80c8028492cce0800000000000000
+      internalID: -1386382449063195876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_14
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 479
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdbc76038b0c4fa0800000000000000
+      internalID: -5815260361464693308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_15
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 479
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715125c385f7d9590800000000000000
+      internalID: -7665830973768854249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_16
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 479
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fa7ab83982d7350800000000000000
+      internalID: 6016009291405176671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_17
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 479
+        width: 59
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0709a075c2f535800800000000000000
+      internalID: 599927819413917808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_18
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d268c93d8e4d70c0800000000000000
+      internalID: -4576415277871766832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_19
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e6f0d38afcb56a0800000000000000
+      internalID: -6459340919046967692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_20
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b64422fe90a3aa90800000000000000
+      internalID: -7303817566137071945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_21
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9377737de5aef1290800000000000000
+      internalID: -7917351926835480775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_22
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7168e2d5b5c2db80800000000000000
+      internalID: -8371411372610133638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_23
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21f3a7fc4abc8ca0800000000000000
+      internalID: -6013226562711457493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_24
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2f7b93f2ef458a0800000000000000
+      internalID: -6317144898508688668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_25
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82563ac47bbf16170800000000000000
+      internalID: 8170087963710154024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_26
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e413e0eecf5a4d0800000000000000
+      internalID: -3123812667141042668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_27
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df7d765386925ea0800000000000000
+      internalID: -5885476272183869484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_28
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae1b68971d8427e0800000000000000
+      internalID: -1791151619305693521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_29
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 463
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0dbfae079eef710800000000000000
+      internalID: 1729075978144829670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_30
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 383
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e4d79d7a14d2ca0800000000000000
+      internalID: -6040099336069755340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_31
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 369
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe48524ee10ed480800000000000000
+      internalID: -8872652093046370576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_32
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 366
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4485ecd1b0f8f2590800000000000000
+      internalID: -7696775960245413820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_33
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 287
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b03a0f81c0e6a00800000000000000
+      internalID: 751551489073417000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_34
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 287
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20bbae012edad500800000000000000
+      internalID: 421893748673982510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_35
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 287
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b656d651d1cab80800000000000000
+      internalID: -8382292828576453750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_36
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 287
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a0ae8c99aef0320800000000000000
+      internalID: 2526495862199814752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_37
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 287
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca48ebf59d845490800000000000000
+      internalID: -7758420582736573760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_38
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 287
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea4365531fbcae80800000000000000
+      internalID: -8165941934571697434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_39
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 287
+        width: 59
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d118db6dbc3d32730800000000000000
+      internalID: 3973252168705474845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_40
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f821b838687ac20800000000000000
+      internalID: 3217688358311595935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_41
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28242c7c54a884a60800000000000000
+      internalID: 7658523198652301954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_42
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4dec8379cc477f0800000000000000
+      internalID: -615642299177708328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_43
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abca30e64a6e4fb90800000000000000
+      internalID: -7208883509618561862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_44
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015401575dc722640800000000000000
+      internalID: 5053738988096996624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washfunnel_three_45
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 191
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5879cc552c527d420800000000000000
+      internalID: 2654632021951551365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      washfunnel_three_0: -8717651348488233387
+      washfunnel_three_1: 496594573054192877
+      washfunnel_three_10: -2826479023444544113
+      washfunnel_three_11: -7782983212344060826
+      washfunnel_three_12: 4125781456556324597
+      washfunnel_three_13: -1386382449063195876
+      washfunnel_three_14: -5815260361464693308
+      washfunnel_three_15: -7665830973768854249
+      washfunnel_three_16: 6016009291405176671
+      washfunnel_three_17: 599927819413917808
+      washfunnel_three_18: -4576415277871766832
+      washfunnel_three_19: -6459340919046967692
+      washfunnel_three_2: 833079553748717050
+      washfunnel_three_20: -7303817566137071945
+      washfunnel_three_21: -7917351926835480775
+      washfunnel_three_22: -8371411372610133638
+      washfunnel_three_23: -6013226562711457493
+      washfunnel_three_24: -6317144898508688668
+      washfunnel_three_25: 8170087963710154024
+      washfunnel_three_26: -3123812667141042668
+      washfunnel_three_27: -5885476272183869484
+      washfunnel_three_28: -1791151619305693521
+      washfunnel_three_29: 1729075978144829670
+      washfunnel_three_3: -825838187803162663
+      washfunnel_three_30: -6040099336069755340
+      washfunnel_three_31: -8872652093046370576
+      washfunnel_three_32: -7696775960245413820
+      washfunnel_three_33: 751551489073417000
+      washfunnel_three_34: 421893748673982510
+      washfunnel_three_35: -8382292828576453750
+      washfunnel_three_36: 2526495862199814752
+      washfunnel_three_37: -7758420582736573760
+      washfunnel_three_38: -8165941934571697434
+      washfunnel_three_39: 3973252168705474845
+      washfunnel_three_4: 3657965418951882732
+      washfunnel_three_40: 3217688358311595935
+      washfunnel_three_41: 7658523198652301954
+      washfunnel_three_42: -615642299177708328
+      washfunnel_three_43: -7208883509618561862
+      washfunnel_three_44: 5053738988096996624
+      washfunnel_three_45: 2654632021951551365
+      washfunnel_three_5: -4287298684999001479
+      washfunnel_three_6: 809333376010388576
+      washfunnel_three_7: 7039213381074969885
+      washfunnel_three_8: -6139869880760777965
+      washfunnel_three_9: 5139284807594217492
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

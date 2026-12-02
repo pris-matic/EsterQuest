@@ -1,0 +1,964 @@
+fileFormatVersion: 2
+guid: 3254a3e31a476b8458de749ce49e6980
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -124290443444893540
+    second: cooling_bath_0
+  - first:
+      213: -2749792139549225995
+    second: cooling_bath_1
+  - first:
+      213: 572637120946507865
+    second: cooling_bath_2
+  - first:
+      213: -2603550526967547044
+    second: cooling_bath_3
+  - first:
+      213: 6299000172937566879
+    second: cooling_bath_4
+  - first:
+      213: 494464252629737823
+    second: cooling_bath_5
+  - first:
+      213: -8360845189803279909
+    second: cooling_bath_6
+  - first:
+      213: -7194106492447860859
+    second: cooling_bath_7
+  - first:
+      213: -1625811729225635214
+    second: cooling_bath_8
+  - first:
+      213: -6087901019771085002
+    second: cooling_bath_9
+  - first:
+      213: -4443146403174822214
+    second: cooling_bath_10
+  - first:
+      213: -1159007360155369109
+    second: cooling_bath_11
+  - first:
+      213: 6402037264806715995
+    second: cooling_bath_12
+  - first:
+      213: -4662089257799801488
+    second: cooling_bath_13
+  - first:
+      213: -9045019471976877681
+    second: cooling_bath_14
+  - first:
+      213: -5727801758696012183
+    second: cooling_bath_15
+  - first:
+      213: 1886740696627840002
+    second: cooling_bath_16
+  - first:
+      213: -5659138098155131755
+    second: cooling_bath_17
+  - first:
+      213: -9073893118767592330
+    second: cooling_bath_18
+  - first:
+      213: -2244170982514199035
+    second: cooling_bath_19
+  - first:
+      213: -5318120264022459964
+    second: cooling_bath_20
+  - first:
+      213: -6422889332637159677
+    second: cooling_bath_21
+  - first:
+      213: -9155797537067507698
+    second: cooling_bath_22
+  - first:
+      213: 283412207760567701
+    second: cooling_bath_23
+  - first:
+      213: 1127044533431674380
+    second: cooling_bath_24
+  - first:
+      213: -1313001106870743754
+    second: cooling_bath_25
+  - first:
+      213: 6634607534341170678
+    second: cooling_bath_26
+  - first:
+      213: 9122696919588913950
+    second: cooling_bath_27
+  - first:
+      213: 8770885599662648281
+    second: cooling_bath_28
+  - first:
+      213: 8136490031251433962
+    second: cooling_bath_29
+  - first:
+      213: -5918667384493038916
+    second: cooling_bath_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cooling_bath_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 317
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98cd7d008e664ef0800000000000000
+      internalID: -124290443444893540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 310
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbc10c3e96c6d9d0800000000000000
+      internalID: -2749792139549225995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 279
+        width: 38
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95018337d6a62f700800000000000000
+      internalID: 572637120946507865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 279
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b715507945edbd0800000000000000
+      internalID: -2603550526967547044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_4
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 279
+        width: 38
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a5114a84b8a6750800000000000000
+      internalID: 6299000172937566879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_5
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 279
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51ef143e90bcd600800000000000000
+      internalID: 494464252629737823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_6
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 279
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9fdb7f89f48fb80800000000000000
+      internalID: -8360845189803279909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_7
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 279
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5875059d246692c90800000000000000
+      internalID: -7194106492447860859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 209
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27aa7df98d4ff69e0800000000000000
+      internalID: -1625811729225635214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_9
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 209
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f5ec0174e638ba0800000000000000
+      internalID: -6087901019771085002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 209
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abec5b913e5c652c0800000000000000
+      internalID: -4443146403174822214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_11
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 209
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6140e552f06aefe0800000000000000
+      internalID: -1159007360155369109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_12
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 209
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b522e9f09fa98d850800000000000000
+      internalID: 6402037264806715995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_13
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 209
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075ada5558eec4fb0800000000000000
+      internalID: -4662089257799801488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81b35a76b2a97280800000000000000
+      internalID: -9045019471976877681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_15
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966011dc5a2c280b0800000000000000
+      internalID: -5727801758696012183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20486cdcaac0f2a10800000000000000
+      internalID: 1886740696627840002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_17
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c659412e3b671b0800000000000000
+      internalID: -5659138098155131755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_18
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c0ff5b84e031280800000000000000
+      internalID: -9073893118767592330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_19
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 139
+        width: 38
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506700ca16a1bd0e0800000000000000
+      internalID: -2244170982514199035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 69
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c97226ebcd3236b0800000000000000
+      internalID: -5318120264022459964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_21
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 69
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f24809e205dd6a0800000000000000
+      internalID: -6422889332637159677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_22
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 69
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00e1b746a210f080800000000000000
+      internalID: -9155797537067507698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_23
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 69
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59de390c6e1eee300800000000000000
+      internalID: 283412207760567701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_24
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 69
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06ad35280114af00800000000000000
+      internalID: 1127044533431674380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_25
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 69
+        width: 38
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d464b237847cde0800000000000000
+      internalID: -1313001106870743754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_26
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 0
+        width: 38
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5298c966cd21c50800000000000000
+      internalID: 6634607534341170678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_27
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 0
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13c5a5a3845a9e70800000000000000
+      internalID: 9122696919588913950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_28
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 38
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db2b759bf178b970800000000000000
+      internalID: 8770885599662648281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_29
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 0
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9af3f039e9ae070800000000000000
+      internalID: 8136490031251433962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cooling_bath_30
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 24
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb22a9b4f5bacdda0800000000000000
+      internalID: -5918667384493038916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cooling_bath_0: -124290443444893540
+      cooling_bath_1: -2749792139549225995
+      cooling_bath_10: -4443146403174822214
+      cooling_bath_11: -1159007360155369109
+      cooling_bath_12: 6402037264806715995
+      cooling_bath_13: -4662089257799801488
+      cooling_bath_14: -9045019471976877681
+      cooling_bath_15: -5727801758696012183
+      cooling_bath_16: 1886740696627840002
+      cooling_bath_17: -5659138098155131755
+      cooling_bath_18: -9073893118767592330
+      cooling_bath_19: -2244170982514199035
+      cooling_bath_2: 572637120946507865
+      cooling_bath_20: -5318120264022459964
+      cooling_bath_21: -6422889332637159677
+      cooling_bath_22: -9155797537067507698
+      cooling_bath_23: 283412207760567701
+      cooling_bath_24: 1127044533431674380
+      cooling_bath_25: -1313001106870743754
+      cooling_bath_26: 6634607534341170678
+      cooling_bath_27: 9122696919588913950
+      cooling_bath_28: 8770885599662648281
+      cooling_bath_29: 8136490031251433962
+      cooling_bath_3: -2603550526967547044
+      cooling_bath_30: -5918667384493038916
+      cooling_bath_4: 6299000172937566879
+      cooling_bath_5: 494464252629737823
+      cooling_bath_6: -8360845189803279909
+      cooling_bath_7: -7194106492447860859
+      cooling_bath_8: -1625811729225635214
+      cooling_bath_9: -6087901019771085002
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
