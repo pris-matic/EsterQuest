@@ -21,6 +21,9 @@ MonoBehaviour:
   targetCatalystId: sulfuric_acid
   acceptedCatalystIds:
   - sulfuric_acid
+  catalystSourceIds:
+  - sulfuric_acid
+  - water
   startingMaterialOptions:
   - benzoic_acid
   secondReactantOptions:
@@ -28,7 +31,7 @@ MonoBehaviour:
   - methanol
   initialStartingMaterialId: benzoic_acid
   startingMaterialLocked: 1
-  initialSecondReactantId: methanol
+  initialSecondReactantId: 
   initialBathPlaced: 1
   initialVesselPrepared: 1
   runDurationSeconds: 6

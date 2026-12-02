@@ -1596,8 +1596,8 @@ public class AstarPath : VersionedMonoBehaviour {
 #if !NETFX_CORE && UNITY_EDITOR
 				Profiler.EndSample();
 				Profiler.BeginSample(p.description);
-				// Log progress to the console
-				System.Console.WriteLine(p.description);
+				if (logPathResults != PathLog.None && logPathResults != PathLog.OnlyErrors)
+					System.Console.WriteLine(p.description);
 				prevProgress = p;
 #endif
 			}

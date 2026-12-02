@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6bc46822004244a0217776e62a36c0, type: 3}
+  m_Name: RoomHintCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::RoomHintCatalog
+  gameFont: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
+  wallBoard: {fileID: 6195836975349310838, guid: b63ba5e8b2b2bba4d8cd54e7df4bd0a4, type: 3}
+  entries:
+  - key: disc_lesson_note
+    image: {fileID: 21300000, guid: 0bff55ac2daf46db994e7ec6e498503e, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: disc_lesson_table
+    image: {fileID: 21300000, guid: 777b5c268c2e46be986894572dfe9a4c, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: ResearchNote_CarboxylicAcid
+    image: {fileID: 21300000, guid: bee3ab856dcc45faa354002ee7bfe35b, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: ResearchNote_FunctionGroups
+    image: {fileID: 21300000, guid: 61e96513b4764666b72565fac04e5220, type: 3}
+    caption: Alcohol example. OH can bond to an end or a middle carbon.
+    replacePrintedHeading: 0
+  - key: ResearchNote_ComplexStructures
+    image: {fileID: 21300000, guid: 1036a2e6cb064945ac05197a63bc3b88, type: 3}
+    caption: Use a chain alcohol as the OH reference. Here, OH bonds to the ring.
+    replacePrintedHeading: 0
+  - key: disc_room3_scent_hint_level1
+    image: {fileID: 21300000, guid: 809eb62da3644c16954b03ebf0df1156, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: disc_room3_scent_hint_level2
+    image: {fileID: 21300000, guid: dcd546c06a264026a08625185f556363, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: disc_room3_scent_hint_level3
+    image: {fileID: 21300000, guid: 9dcf0a648732403793330b52371fd881, type: 3}
+    caption: KEEP THE RING OH
+    replacePrintedHeading: 1
+  - key: hint_room4_level1_wall
+    image: {fileID: 21300000, guid: 7844f12e2a01433a8bc5d66b57546413, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room4_level2_wall
+    image: {fileID: 21300000, guid: 7a5ef072194e46749db86e42499a0028, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room5_aspirin_chain
+    image: {fileID: 21300000, guid: 9717c32fe52143f78ebc55b9f73371d1, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room5_aspirin_chain_repeat
+    image: {fileID: 21300000, guid: e717a87374f54df8bf2b733bc7039a72, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room5_extraction_chain
+    image: {fileID: 21300000, guid: d589e4152c2f4ad48e3d19310ccbfafb, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room5_extraction_chain_repeat
+    image: {fileID: 21300000, guid: 2b3fb932d90b43dfb9cb34c48ef4a794, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room6_general
+    image: {fileID: 21300000, guid: af52e64d0ded448ca8b254ce24658e7e, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room6_station3
+    image: {fileID: 21300000, guid: 2b9d2630d6bb4d40bfb0fea6c34dce55, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room6_station4
+    image: {fileID: 21300000, guid: d5ef336ea7c540848442b6bb82966e3b, type: 3}
+    caption: 
+    replacePrintedHeading: 0
+  - key: hint_room6_station5
+    image: {fileID: 21300000, guid: b0f6b156e12140d9a6423eb4abb501c8, type: 3}
+    caption: 
+    replacePrintedHeading: 0

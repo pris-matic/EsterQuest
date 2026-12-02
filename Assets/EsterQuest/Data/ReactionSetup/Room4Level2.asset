@@ -21,14 +21,16 @@ MonoBehaviour:
   targetCatalystId: phosphoric_acid
   acceptedCatalystIds:
   - phosphoric_acid
-  - sulfuric_acid
+  catalystSourceIds:
+  - phosphoric_acid
+  - water
   startingMaterialOptions:
   - salicylic_acid
   - benzoic_acid
   secondReactantOptions:
   - ethanoic_anhydride
   - ethanoic_acid
-  initialStartingMaterialId: benzoic_acid
+  initialStartingMaterialId: 
   startingMaterialLocked: 0
   initialSecondReactantId: 
   initialBathPlaced: 0

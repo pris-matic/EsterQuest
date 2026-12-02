@@ -17,14 +17,9 @@ MonoBehaviour:
     title: Research Wing Map
     body: The laboratory is divided into several research areas. Each area contains information needed for the investigation.
     section: 3
+    sourceRoomId: room1
     unlockType: 1
     unlockId: disc_lesson_table
-  - entryId: disc_chemical_table
-    title: Laboratory Materials
-    body: Several labeled chemical containers are arranged across the table.
-    section: 3
-    unlockType: 1
-    unlockId: disc_chemical_table
   - entryId: note_room1_complete
     title: Introduction Hub Note
     body: Laboratory investigations rely on careful observation, correct identification, and the use of evidence before moving forward.
@@ -35,30 +30,35 @@ MonoBehaviour:
     title: Functional-group guide
     body: "Alcohols contain a hydroxyl group, written as \u2013OH. Find the sample containing \u2013OH and place it in the Alcohol Analyzer."
     section: 4
+    sourceRoomId: room1
     unlockType: 1
     unlockId: disc_lesson_note
   - entryId: disc_room2_intro
     title: Reading Functional Groups
     body: Identify a group from its atoms and bonds in the structure. A sample name alone is not evidence; inspect the connections around the group before submitting it.
     section: 2
+    sourceRoomId: room2
     unlockType: 1
     unlockId: disc_room2_intro
   - entryId: ResearchNote_CarboxylicAcid
     title: Carboxylic Acid Group
     body: "A carboxylic acid contains the functional group \u2013COOH.\n\nTo identify it, look for a carbon that is:\n\u2022 double-bonded to oxygen, C=O\n\u2022 bonded to \u2013OH\n\nBoth must be connected to the same carbon.\n\nExample:\nCH3\u2013COOH"
     section: 4
+    sourceRoomId: room2
     unlockType: 1
     unlockId: ResearchNote_CarboxylicAcid
   - entryId: carboxylic_acid
     title: Carboxylic Acid Group
     body: "A carboxylic acid contains the group \u2013COOH.\n\nTo identify it, find a carbon with:\n\u2022 a double bond to oxygen, C=O\n\u2022 an \u2013OH group\n\nBoth features must be attached to the same carbon.\n\nExample:\nCH3\u2013COOH"
+    usageFact: Ethanoic acid contributes to the sour taste of vinegar.
     section: 2
     unlockType: 0
     unlockId: room2_level1
   - entryId: ResearchNote_FunctionGroups
     title: Comparing Functional Groups
-    body: "A hydroxyl group, \u2013OH, can appear in more than one type\nof molecule. Inspect where it is attached."
+    body: "An alcohol's OH can bond to an end or a middle carbon of the chain. In phenol, OH bonds directly to the aromatic ring."
     section: 4
+    sourceRoomId: room2
     unlockType: 1
     unlockId: ResearchNote_FunctionGroups
   - entryId: functional_group_comparison
@@ -69,8 +69,9 @@ MonoBehaviour:
     unlockId: room2_level2
   - entryId: ResearchNote_ComplexStructures
     title: Complex Structures
-    body: Salicylic acid contains an arene ring, a hydroxyl group, and a carboxylic acid group.
+    body: Salicylic acid has an arene ring, a hydroxyl group, and a carboxylic acid group. Use a chain alcohol as the OH reference. In salicylic acid, OH bonds directly to the aromatic ring, so it is phenolic.
     section: 4
+    sourceRoomId: room2
     unlockType: 1
     unlockId: ResearchNote_ComplexStructures
   - entryId: salicylic_acid
@@ -81,6 +82,7 @@ MonoBehaviour:
 
 
       Its hydroxyl group is attached directly to the arene, so it is phenolic rather than an alcohol group.'
+    usageFact: Salicylic acid is an ingredient in some acne washes.
     section: 2
     unlockType: 0
     unlockId: room2_level3
@@ -88,288 +90,389 @@ MonoBehaviour:
     title: The General Esterification Pattern
     body: "A carboxylic acid and an alcohol can form an ester and water. Compare the acid-derived carbonyl side and alcohol-derived -O-R side of the product's -COO- link with both reactants. The double arrow represents a reversible general esterification."
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_room3_esterification_pattern
+  - entryId: disc_room3_checked_sample
+    title: A Sample B Checked
+    body: "B compared the two sides of the ester link with the target. A valid ester can have its carbons in different places and still need a retry. I can ask Mentor to put names to the checked samples."
+    section: 2
+    sourceRoomId: room3
+    unlockType: 1
+    unlockId: disc_room3_checked_sample
+  - entryId: disc_room3_invalid_structure
+    title: Model Run - Check the Connections
+    body: "A complete layout can still have the wrong connections. The ester must keep the acid-derived carbonyl and join it through oxygen to the alcohol-derived carbon group. The acid's carboxyl OH and the alcohol's hydroxyl H account for water in this model. Rearrange the pieces and run again."
+    section: 2
+    sourceRoomId: room3
+    unlockType: 1
+    unlockId: disc_room3_invalid_structure
   - entryId: disc_room3_scent_hint_level1
-    title: 'Scent Note: Chamber 1'
-    body: "Expected scent: fruity, sometimes solvent-like."
+    title: Ester Assembly
+    body: "Trace the acid's carbonyl and the alcohol's oxygen into the ester link. The acid's OH and the alcohol's H form water."
     section: 4
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_room3_scent_hint_level1
   - entryId: disc_room3_scent_hint_level2
-    title: 'Scent Note: Chamber 2'
-    body: "Expected scent: fruity, pear-like."
+    title: Compare the Ester Sides
+    body: Esters can share a formula and arrange their carbons differently. Count the carbons on each side of the ester link and compare them with the target.
     section: 4
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_room3_scent_hint_level2
   - entryId: disc_room3_scent_hint_level3
-    title: 'Scent Note: Chamber 3'
-    body: "Expected scent: wintergreen-like."
+    title: Keep the Ring OH
+    body: Salicylic acid has two OH groups in different places. Use the carboxyl group to form the ester link and keep the OH attached to the ring.
     section: 4
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_room3_scent_hint_level3
   - entryId: room3_esterification_reactants_products
     title: 'Esterification: Reactants and Products'
-    body: "Ethanoic acid and ethanol are the reactants. They can form ethyl ethanoate and water: carboxylic acid + alcohol <-> ester + water. Ethyl ethanoate can be described as fruity or solvent-like. The double arrow means some acid and alcohol may remain; water can favor the reverse reaction. Its odor is not proof of its structure and not a safety or purity test; the equation and functional groups identify it."
+    body: "The two reactant groups fit across the ester link, and the separated pieces fit in the water collector. The double arrow means some acid and alcohol may remain. Follow the bonds to identify the product. A reference scent gives me a note to compare."
+    usageFact: Ethanol is blended into gasoline to make fuels such as E10.
     section: 2
     unlockType: 0
     unlockId: room3_level1
   - entryId: room3_reading_ester_product
     title: Reading an Ester Product
-    body: "Ethanoic acid and propan-1-ol can form propyl ethanoate and water. Propanoic acid and ethanol instead form ethyl propanoate and water. Both esters have formula C5H10O2, but their acid-derived and alcohol-derived pieces connect differently across -COO-: propyl ethanoate is CH3-C(=O)-O-CH2CH2CH3, while ethyl propanoate is CH3CH2-C(=O)-O-CH2CH3. The acid-plus-alcohol reaction is reversible, and water can favor the reverse reaction. Propyl ethanoate can be described as fruity, pear-like. Its odor is not proof of its structure and not a safety or purity test; follow the connectivity and both products."
+    body: "Two models can have formula C5H10O2 and still connect differently. Compare CH3-C(=O)-O-CH2CH2CH3 with CH3CH2-C(=O)-O-CH2CH3. The extra carbon switches sides at the ester link. B checks where the pieces connect."
+    usageFact: Propanoic acid and its salts help slow mold growth in bread.
     section: 2
     unlockType: 0
     unlockId: room3_level2
   - entryId: room3_aspirin_as_ester
     title: Salicylate Esters
-    body: "Salicylic acid and methanol can form methyl salicylate and water. Its carboxylic acid group forms the ester link while its phenolic hydroxyl stays on the ring. Benzoic acid lacks that extra OH, so methyl benzoate lacks it too: methyl salicylate is C8H8O3, while methyl benzoate is C8H8O2. Benzyl alcohol has an OH on its CH2OH side chain, not directly on its ring; it makes a benzyl ester rather than a methyl ester. Some reactants may remain because the acid-plus-alcohol reaction is reversible; water can favor the reverse reaction. Methyl salicylate has a wintergreen-like scent description. That odor is not proof of its structure and not a safety or purity test; compare both the acid-derived and alcohol-derived parts of each output."
+    body: "The carboxylic acid group forms the ester link and the phenolic OH stays on the ring. That extra OH helps distinguish the salicylic acid side from the benzoic acid side. With benzyl alcohol, the reacting OH is on the CH2OH side chain. I can compare both sides of each checked sample with Mentor."
+    usageFact: Benzoic acid and its salt sodium benzoate help preserve foods.
     section: 2
     unlockType: 0
     unlockId: room3_level3
   - entryId: disc_ethyl_ethanoate
     title: 'Produced Ester: Ethyl Ethanoate'
     body: "The model produced ethyl ethanoate and water from ethanoic acid and ethanol. Ethyl ethanoate has a fruity or solvent-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    usageFact: Ethyl ethanoate is a solvent in some adhesives.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_ethyl_ethanoate
   - entryId: disc_methyl_ethanoate
     title: 'Produced Ester: Methyl Ethanoate'
     body: "The model produced methyl ethanoate and water from ethanoic acid and methanol. Methyl ethanoate has a fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    usageFact: Methyl ethanoate is a fast-evaporating solvent for some printing inks.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_methyl_ethanoate
   - entryId: disc_propyl_ethanoate
     title: 'Produced Ester: Propyl Ethanoate'
     body: "The model produced propyl ethanoate and water from ethanoic acid and propan-1-ol. Propyl ethanoate has a fruity, pear-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    usageFact: Propyl ethanoate is a solvent in some inks for packaging.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_propyl_ethanoate
   - entryId: disc_methyl_propanoate
     title: 'Produced Ester: Methyl Propanoate'
     body: "The model produced methyl propanoate and water from propanoic acid and methanol. Methyl propanoate has a sweet, fruity, rum-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_methyl_propanoate
+    retired: 1
   - entryId: disc_ethyl_propanoate
     title: 'Produced Ester: Ethyl Propanoate'
     body: "The model produced ethyl propanoate and water from propanoic acid and ethanol. Ethyl propanoate has a fruity/pineapple-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    usageFact: Ethyl propanoate can add a pineapple note to fruit flavorings.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_ethyl_propanoate
   - entryId: disc_propyl_propanoate
     title: 'Produced Ester: Propyl Propanoate'
     body: "The model produced propyl propanoate and water from propanoic acid and propan-1-ol. Propyl propanoate has a fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the product structure and input fragments."
+    usageFact: Propyl propanoate helps keep resins dissolved in some coatings.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_propyl_propanoate
   - entryId: disc_methyl_salicylate
     title: 'Produced Ester: Methyl Salicylate'
     body: "The model produced methyl salicylate and water from salicylic acid and methanol. Methyl salicylate has a wintergreen-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
+    usageFact: Methyl salicylate gives some wintergreen flavorings their familiar note.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_methyl_salicylate
   - entryId: disc_ethyl_salicylate
     title: 'Produced Ester: Ethyl Salicylate'
     body: "The model produced ethyl salicylate and water from salicylic acid and ethanol. Ethyl salicylate has a spicy, anisic, wintergreen-like reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
+    usageFact: Ethyl salicylate is an ingredient in some manufactured flavorings.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_ethyl_salicylate
   - entryId: disc_benzyl_salicylate
     title: 'Produced Ester: Benzyl Salicylate'
     body: "The model produced benzyl salicylate and water from salicylic acid and benzyl alcohol. Benzyl salicylate has a faint, sweet, floral reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the benzyl side chain and the acid-derived ring's intact phenolic OH."
+    usageFact: Benzyl salicylate contributes a floral note to some perfumes.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_benzyl_salicylate
   - entryId: disc_methyl_benzoate
     title: 'Produced Ester: Methyl Benzoate'
     body: "The model produced methyl benzoate and water from benzoic acid and methanol. Its reference scent is described as heavy floral with fruity undertones. That odor is not proof of identity, purity, safety, or acceptance; compare its acid-derived ring with salicylic acid's extra phenolic OH."
+    usageFact: Methyl benzoate is an ingredient in some floral fragrances.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_methyl_benzoate
   - entryId: disc_ethyl_benzoate
     title: 'Produced Ester: Ethyl Benzoate'
     body: "The model produced ethyl benzoate and water from benzoic acid and ethanol. Ethyl benzoate has a warm, heavy, floral-fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the acid-derived ring and alcohol-derived group with the target."
+    usageFact: Ethyl benzoate is an ingredient in some food flavorings.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_ethyl_benzoate
   - entryId: disc_benzyl_benzoate
     title: 'Produced Ester: Benzyl Benzoate'
     body: "The model produced benzyl benzoate and water from benzoic acid and benzyl alcohol. Benzyl benzoate has a faint, sweet, balsamic reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare the ringed acid and benzyl side chain with the target."
+    usageFact: Benzyl benzoate can act as a solvent in fragrance blends.
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_benzyl_benzoate
   - entryId: disc_propyl_salicylate
     title: 'Produced Ester: Propyl Salicylate'
     body: "The model produced propyl salicylate and water from salicylic acid and propan-1-ol. Propyl salicylate (C10H12O3) has a floral/fruity reference scent. That odor is not proof of identity, purity, safety, or acceptance; compare its alcohol-derived group and intact phenolic hydroxyl."
     section: 2
+    sourceRoomId: room3
     unlockType: 1
     unlockId: disc_propyl_salicylate
+    retired: 1
   - entryId: hint_room3_level1_wrong_ester
     title: 'Labmate Hint: Chamber 1 Ester'
-    body: "The target name begins with ethyl. Which alcohol label matches that part?"
+    body: "Attempt note: the jar's methyl group came from the docked alcohol. Compare that side with the ethyl group named in the target."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level1_wrong_ester
   - entryId: hint_room3_level1_wrong_role
     title: 'Labmate Hint: Chamber 1 Docks'
-    body: "Try the acid on its dock and the alcohol on its dock."
+    body: "Attempt note: an acid cart belongs at the acid dock and an alcohol cart belongs at the alcohol dock. Each dock reveals pieces only for a matching cart."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level1_wrong_role
   - entryId: hint_room3_level1_nonreacting_pair
     title: 'Labmate Hint: Chamber 1 Pair'
-    body: "Try one acid with one alcohol."
+    body: "Attempt note: a pair with only one reactant role cannot supply both sides of the ester model."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level1_nonreacting_pair
   - entryId: hint_room3_level1_compare_inputs
     title: 'Labmate Hint: Chamber 1 Inputs'
-    body: "Check the two inputs you used, then look at what came out."
+    body: "Attempt note: compare each docked reactant with the side of the ester drawing it supplies."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level1_compare_inputs
   - entryId: hint_room3_level2_wrong_ester
     title: 'Labmate Hint: Chamber 2 Ester'
-    body: "The propanoate part points to the acid. Check which acid you used."
+    body: "Attempt note: the propanoate part identifies the acid-derived side. Compare that side with this chamber's target."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_wrong_ester
+    retired: 1
   - entryId: hint_room3_level2_ethyl_ethanoate
-    title: 'Labmate Hint: Ethyl Ethanoate in Chamber 2'
-    body: "That's the ester from the first chamber. What alcohol makes propyl?"
+    title: 'Labmate Hint: Chamber 2 Alcohol Chain'
+    body: "Attempt note: the alcohol side has two carbons. The target needs three there. Check which cart supplies the longer chain."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_ethyl_ethanoate
   - entryId: hint_room3_level2_ethyl_propanoate
-    title: 'Labmate Hint: Ethyl Propanoate in Chamber 2'
-    body: "Those two names are easy to swap. Which bottle was your acid?"
+    title: 'Labmate Hint: Chamber 2 Both Sides'
+    body: "Attempt note: the alcohol chain is short and the acid chain is long. Compare both sides of the ester link with the target."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_ethyl_propanoate
   - entryId: hint_room3_level2_propyl_propanoate
-    title: 'Labmate Hint: Propyl Propanoate in Chamber 2'
-    body: "The propyl part fits. Which acid did you use?"
+    title: 'Labmate Hint: Chamber 2 Acid Chain'
+    body: "Attempt note: the propyl group is on the intended alcohol side; the acid-derived part differs from the target."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_propyl_propanoate
   - entryId: hint_room3_level2_wrong_role
     title: 'Labmate Hint: Chamber 2 Docks'
-    body: "Try the acid on its dock and the alcohol on its dock."
+    body: "Attempt note: check the cart roles before changing the drawing. A dock reveals pieces on its side of the model when it holds a matching cart."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_wrong_role
   - entryId: hint_room3_level2_nonreacting_pair
     title: 'Labmate Hint: Chamber 2 Pair'
-    body: "Try one acid with one alcohol."
+    body: "Attempt note: both docked carts supplied the same reactant role. An acid and an alcohol supply distinct parts."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_nonreacting_pair
   - entryId: hint_room3_level2_compare_inputs
     title: 'Labmate Hint: Chamber 2 Inputs'
-    body: "Check the two inputs you used, then look at what came out."
+    body: "Attempt note: trace the carbon chain attached through the single-bond oxygen back to the alcohol cart. Compare the other chain with the acid cart."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level2_compare_inputs
   - entryId: hint_room3_level3_ethyl_salicylate
-    title: 'Labmate Hint: Ethyl Salicylate'
-    body: "That one says ethyl. Check the alcohol label you used; the target says methyl."
+    title: 'Labmate Hint: Chamber 3 Extra Carbon'
+    body: "Attempt note: the ring still has its OH. Count the carbons on the alcohol side of the ester link and compare that count with the target."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_ethyl_salicylate
   - entryId: hint_room3_level3_benzyl_salicylate
-    title: 'Labmate Hint: Benzyl Salicylate'
-    body: "Benzyl alcohol has its OH on the CH2OH side chain. What group did it add?"
+    title: 'Labmate Hint: Chamber 3 Second Ring'
+    body: "Attempt note: benzyl alcohol supplies a ring-bearing CH2 side chain at the ester oxygen; that is larger than a methyl group."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_benzyl_salicylate
   - entryId: hint_room3_level3_methyl_benzoate
-    title: 'Labmate Hint: Methyl Benzoate'
-    body: "That acid has a ring, but does it have the extra OH?"
+    title: 'Labmate Hint: Chamber 3 Missing Ring OH'
+    body: "Attempt note: benzoic acid supplies a ring and COOH, but lacks salicylic acid's additional ring OH."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_methyl_benzoate
   - entryId: hint_room3_level3_ethyl_benzoate
-    title: 'Labmate Hint: Ethyl Benzoate'
-    body: "Both parts changed. Check the acid's extra OH and the alcohol's name."
+    title: 'Labmate Hint: Chamber 3 Ring and Chain'
+    body: "Attempt note: this product has neither the target's ring OH nor its methyl group on the alcohol-derived side."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_ethyl_benzoate
   - entryId: hint_room3_level3_benzyl_benzoate
-    title: 'Labmate Hint: Benzyl Benzoate'
-    body: "Both bottles have rings here. Check the acid's extra OH and the alcohol's CH2OH side chain."
+    title: 'Labmate Hint: Chamber 3 Two Rings'
+    body: "Attempt note: the acid ring lacks an additional OH, while the benzyl alcohol contributes a ring-bearing CH2 side chain."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_benzyl_benzoate
   - entryId: hint_room3_level3_propyl_salicylate
-    title: 'Labmate Hint: Propyl Salicylate'
-    body: "That one says propyl. Check the alcohol label you used; the target says methyl."
+    title: 'Labmate Hint: Chamber 3 Three-Carbon Chain'
+    body: "The ring still has its OH, but the alcohol-derived group contains three carbons instead of one."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_propyl_salicylate
+    retired: 1
   - entryId: hint_room3_level3_methyl_propanoate
-    title: 'Labmate Hint: Methyl Propanoate in Chamber 3'
-    body: "The methyl part matches. Check the acid label behind propanoate."
+    title: 'Labmate Hint: Chamber 3 Acid Side'
+    body: "The alcohol side matches. The acid side needs a ring bearing an OH."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_methyl_propanoate
+    retired: 1
   - entryId: hint_room3_level3_ethyl_propanoate
-    title: 'Labmate Hint: Ethyl Propanoate in Chamber 3'
-    body: "Both parts changed there. Compare the acid and alcohol labels with the target."
+    title: 'Labmate Hint: Chamber 3 Missing Ring'
+    body: "Look for the target's ring on the acid side and count the carbons on the alcohol side."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_ethyl_propanoate
+    retired: 1
   - entryId: hint_room3_level3_propyl_propanoate
-    title: 'Labmate Hint: Propyl Propanoate in Chamber 3'
-    body: "Both parts changed there. Compare the acid and alcohol labels with the target."
+    title: 'Labmate Hint: Chamber 3 Compare Both Sides'
+    body: "The acid side needs a ring bearing an OH. The alcohol side needs one carbon."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_propyl_propanoate
+    retired: 1
   - entryId: hint_room3_level3_wrong_role
     title: 'Labmate Hint: Chamber 3 Docks'
-    body: "Try the acid on its dock and the alcohol on its dock."
+    body: "Attempt note: match each cart to its dock to reveal both sets of pieces. Then compare the ring groups in the central model."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_wrong_role
   - entryId: hint_room3_level3_nonreacting_pair
     title: 'Labmate Hint: Chamber 3 Pair'
-    body: "Try one acid with one alcohol."
+    body: "Attempt note: the two docked carts had the same reactant role, leaving one side of the ester model unsupported."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_nonreacting_pair
   - entryId: hint_room3_level3_compare_inputs
     title: 'Labmate Hint: Chamber 3 Inputs'
-    body: "Check the two inputs you used, then look at what came out."
+    body: "Attempt record: a ring in the product is insufficient evidence by itself. Compare the ring's extra OH and the group supplied by the alcohol."
     section: 4
+    sourceRoomId: room3
     unlockType: 2
     unlockId: hint_room3_level3_compare_inputs
   - entryId: disc_room4_intro
     title: "Ethyl Benzoate Setup"
-    body: "The guided repair targets ethyl benzoate. Benzoic acid is fixed in the acid port; the alcohol choice is unverified. The outer water bath and inner reaction vessel are already in place. Compare the alcohol-derived group with the target, then check the separate catalyst and warming conditions."
+    body: "The guided repair targets ethyl benzoate. Benzoic acid is already in the inner vessel; its alcohol has not been added. The outer water bath and inner reaction vessel are already in place. Compare the alcohol jars with the target, carry one to the vessel, and press E there to add it. Select the suitable catalyst source, charge the separate dropper, and add drops before warming."
     section: 3
+    sourceRoomId: room4
     unlockType: 1
     unlockId: disc_room4_intro
+  - entryId: disc_room4_jar_selected
+    title: "Reagent Jar Selected"
+    body: "A jar was lifted from the shelf. Its contents are still outside the reaction vessel. Bring it to the seated vessel and add it there, or return it before choosing another jar."
+    section: 3
+    sourceRoomId: room4
+    unlockType: 1
+    unlockId: disc_room4_jar_selected
+  - entryId: disc_room4_jar_added
+    title: "Reagent Added to Vessel"
+    body: "The selected main reagent was added to the inner reaction vessel. Its used jar remains beside the vessel. An added reagent stays in this batch; RESET is needed before trying a different one."
+    section: 3
+    sourceRoomId: room4
+    unlockType: 1
+    unlockId: disc_room4_jar_added
+  - entryId: note_room4_warm_control
+    title: "Stopping a Warm-Bath Trial"
+    body: "RUN begins a modeled warm stage; it does not finish the reaction by itself. Lifting the inner vessel ends its contact with warm bath water immediately. Moving the heater away stops adding heat, but the bath stays warm while it cools. The status shows WARMING, READY, or PROLONGED WARMING. These are gameplay cues, not laboratory times. Take the resulting sample to Chemist C for interpretation."
+    section: 3
+    sourceRoomId: room4
+    unlockType: 1
+    unlockId: note_room4_warm_control
   - entryId: disc_room4_inspection
     title: Inspecting Reaction Outputs
     body: A completed model run can produce a target, a different identified ester, or an unidentified trial mixture. In 4-1, present the ester to Senior Chemist C; showing the water by-product is optional. In 4-2, present the crude aspirin product, or the trial mixture after an unsuccessful run. Showing the ethanoic acid by-product is optional. Changing the setup invalidates the previous run's jars.
     section: 2
+    sourceRoomId: room4
     unlockType: 1
     unlockId: disc_room4_inspection
   - entryId: hint_room4_level1_wall
     title: "Guided Ester Repair"
-    body: "The target is ethyl benzoate. Compare the alcohol-derived part of the target with the bottle structures. The bath and vessel are already arranged. Add an acid catalyst, warm the setup, then compare the product with the target."
+    body: "The reaction mixture stays inside the vessel while bath water surrounds it. The heater warms the bath from below. Selecting a catalyst bottle and dosing the vessel are separate actions."
     section: 4
+    sourceRoomId: room4
     unlockType: 1
     unlockId: hint_room4_level1_wall
   - entryId: hint_room4_level2_wall
     title: "Aspirin Setup"
-    body: "Compare the target's ring groups and the group supplied by the second reactant. Put the proposed mixture in a vessel and arrange controlled warming before testing it. Cooling has a different role after the reaction."
+    body: "The acid anhydride is the modeled acetyl donor for aspirin. The starting molecule's phenolic oxygen changes while its COOH remains. Cooling is used after, rather than during, the warm reaction stage."
     section: 4
+    sourceRoomId: room4
     unlockType: 1
     unlockId: hint_room4_level2_wall
   - entryId: note_room4_aspirin_crude
     title: "Crude Aspirin Mixture"
     body: "The model forms crude aspirin (acetylsalicylic acid) and ethanoic acid. This is a crude reaction mixture, not a pure sample or a measured yield. Purification follows. This simplified teaching model is not a laboratory protocol."
     section: 2
+    sourceRoomId: room4
     unlockType: 1
     unlockId: note_room4_aspirin_crude
   - entryId: note_room4_aspirin_reagents
@@ -380,14 +483,15 @@ MonoBehaviour:
     unlockId: room4_level2
   - entryId: note_room4_aspirin_conditions
     title: "Aspirin Model Conditions"
-    body: "Phosphoric acid is supplied as the acid catalyst; sulfuric acid also serves this modeled catalyst role. The catalyst is separate from the two main reactants. The inner reaction vessel holds the proposed mixture. The heater warms the outer water bath from below, and bath water stays outside the reaction vessel during this step. Both bays need a suitable setup."
+    body: "The aspirin bay offers phosphoric acid and water as catalyst-source choices; its modeled route uses the acid. The ethyl-benzoate bay instead offers sulfuric acid and water. In either bay, select a source, charge the dropper, and dose the inner reaction vessel. The catalyst is separate from the two main reactants. The heater warms the outer water bath, which stays outside the reaction vessel."
     section: 2
     unlockType: 0
     unlockId: room4_level2
   - entryId: progress_room4_level1_audit
     title: "Guided Ester Repair Complete"
-    body: "The model formed ethyl benzoate and water from benzoic acid and ethanol with sulfuric acid catalyst and controlled warming. Methanol could instead form methyl benzoate, a different target. The middle gate opens; compare new starting-material and donor roles for aspirin in the next bay."
+    body: "The controlled model trial formed ethyl benzoate and water from benzoic acid and ethanol with sulfuric acid catalyst. Methanol could instead form methyl benzoate, a different target. A prolonged warm stage needs a repeat even if some ethyl benzoate remains. The middle gate opens after C accepts the controlled product; compare new starting-material and donor roles for aspirin in the next bay."
     section: 1
+    sourceRoomId: room4
     unlockType: 1
     unlockId: progress_room4_level1_audit
   - entryId: progress_room4_level2
@@ -398,98 +502,135 @@ MonoBehaviour:
     unlockId: room4_level2
   - entryId: hint_room4_empty_starting_material
     title: "Labmate Hint: Empty Starting Material"
-    body: "The starting-material port is empty. Compare the candidate structures with the target blueprint before selecting a molecule."
+    body: "The reaction vessel is missing its starting material. Compare the candidate structures with the target blueprint, then carry a jar to the vessel."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_empty_starting_material
   - entryId: hint_room4_wrong_starting_material
     title: "Labmate Hint: Starting Material"
     body: "The starting structure lacks a group needed for the target change. Compare its ring groups with the target."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_wrong_starting_material
   - entryId: hint_room4_empty_acetyl_donor
     title: "Labmate Hint: Empty Acetyl Donor"
-    body: "The acetyl-donor port is empty. This second reactant role supplies the group that will attach. Compare the donor structures before choosing."
+    body: "The reaction vessel is missing its acetyl donor. This second reactant supplies the group that will attach. Compare the donor jars before adding one."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_empty_acetyl_donor
   - entryId: hint_room4_wrong_acetyl_donor
     title: "Labmate Hint: Acetyl Donor"
     body: "This donor choice does not support the modeled aspirin route. Compare its structure with the donor role. This is a route-specific mismatch."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_wrong_acetyl_donor
   - entryId: hint_room4_missing_catalyst
     title: "Labmate Hint: Catalyst Missing"
-    body: "The catalyst role is empty. An acid catalyst helps the reaction without supplying either main reactant."
+    body: "Attempt note: the source bottle was selected, but no catalyst dose was added to the vessel. The dropper must be charged and used at the vessel."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_missing_catalyst
   - entryId: hint_room4_wrong_catalyst
     title: "Labmate Hint: Catalyst Role"
-    body: "The catalyst role is occupied, but compare that material's purpose with the role this model needs."
+    body: "Water reached the vessel, but this modeled route needs an acid catalyst. Compare the two source labels before charging and dosing the dropper again."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_wrong_catalyst
   - entryId: hint_room4_bath_unplaced
     title: "Labmate Hint: Bath Missing"
     body: "The outer warm-water bath is not on its support. Push it toward the marked footprint. Its water stays outside the reaction vessel."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_bath_unplaced
   - entryId: hint_room4_vessel_unprepared
     title: "Labmate Hint: Vessel Unprepared"
     body: "The inner reaction vessel is not seated inside the bath. Push it toward the support once the outer bath is in place."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_vessel_unprepared
   - entryId: hint_room4_heater_parked
     title: "Labmate Hint: Heater Parked"
     body: "The heater is parked. Move it along the rail to the stop under the bath so the outer water warms the inner reaction vessel."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_heater_parked
+  - entryId: hint_room4_short_warm
+    title: "Labmate Hint: Early Stop"
+    body: "An early stop can leave starting material in a partly reacted mixture. Watch the warm-stage status before lifting the vessel or starting the heater's cooling route."
+    section: 4
+    sourceRoomId: room4
+    unlockType: 2
+    unlockId: hint_room4_short_warm
+  - entryId: hint_room4_prolonged_warm
+    title: "Labmate Hint: Long Warm Stage"
+    body: "A long warm stage does not automatically destroy the product, but this trial missed the planned control window. Repeat the warm stage and stop while the model shows READY before bringing the new sample for inspection."
+    section: 4
+    sourceRoomId: room4
+    unlockType: 2
+    unlockId: hint_room4_prolonged_warm
   - entryId: hint_room4_empty_alcohol
     title: "Labmate Hint: Empty Alcohol"
-    body: "The alcohol port is empty. Compare the candidates with the target's alcohol-derived group."
+    body: "The reaction vessel is missing an alcohol. Compare the shelf jars with the target's alcohol-derived group, then add one at the vessel."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_empty_alcohol
   - entryId: hint_room4_wrong_alcohol
     title: "Labmate Hint: Alcohol Target Mismatch"
     body: "This alcohol can react, but its alcohol-derived group would give a different ester from the target. Compare the candidate structures with the target group."
     section: 4
+    sourceRoomId: room4
     unlockType: 2
     unlockId: hint_room4_wrong_alcohol
   - entryId: progress_room4_sample_collected
     title: "Crude Aspirin Collected"
     body: "Collected the crude aspirin vial from the output shelf. Carry the collected crude sample to the Purification Lab. The mixture is not yet pure."
     section: 1
+    sourceRoomId: room4
     unlockType: 1
     unlockId: progress_room4_sample_collected
   - entryId: progress_room4_sample_delivered
     title: "Crude Aspirin Delivered"
     body: "The collected crude aspirin sample reached the Purification Lab. It still needs purification before it can be treated as a finished product."
     section: 1
+    sourceRoomId: room5
     unlockType: 1
     unlockId: progress_room4_sample_delivered
   - entryId: note_room5_arrival
     title: "Purification Starts With a Crude Mixture"
     body: "The vial delivered from the reaction setup contains crude aspirin in a liquid mixture. Making aspirin and isolating its crystals are different steps."
     section: 2
+    sourceRoomId: room5
     unlockType: 1
     unlockId: note_room5_arrival
+  - entryId: feedback_room5_empty_filter
+    title: No crystals on the filter
+    body: The aspirin was still dissolved when it reached the filter.
+    section: 4
+    sourceRoomId: room5
+    unlockType: 2
+    unlockId: feedback_room5_empty_filter
   - entryId: hint_room5_aspirin_chain
     title: "Aspirin Separation Clue"
-    body: "A filter retains a solid, but dissolved aspirin travels with liquid. Look for a visible change in the sample before trying to collect crystals."
+    body: "Bench note: a cooled feed can contain crystals that the filter retains. If the feed is still dissolved when it arrives, the solid outlet remains empty."
     section: 4
+    sourceRoomId: room5
     unlockType: 1
     unlockId: hint_room5_aspirin_chain
   - entryId: hint_room5_extraction_chain
-    title: "Extraction Layers Clue"
-    body: "Benzoic acid and phenol respond differently to a mild base. Track which component enters the aqueous layer and which remains in the organic layer after each wash."
+    title: "Selective Ester Workup Clue"
+    body: "Feed record: liquid methyl benzoate with residual benzoic acid and water; excess methanol and carrier solvent were removed beforehand. Washing, fraction selection, and drying address different parts of this feed."
     section: 4
+    sourceRoomId: room5
     unlockType: 1
     unlockId: hint_room5_extraction_chain
   - entryId: note_room5_aspirin_chain
@@ -500,19 +641,247 @@ MonoBehaviour:
     unlockId: room5_level1
   - entryId: progress_room5_aspirin_isolated
     title: "Aspirin Crystals Collected"
-    body: "Inspected the result and collected the retained aspirin crystals. The next bench explores a different way to separate a mixture."
+    body: "Presented the retained aspirin-crystal jar to Senior Chemist D. Cooling formed the solid, and filtration isolated it from the liquid. These are first-pass crystals; a later rinse, recrystallization, drying, and comparison can improve and assess a research sample. The next bench purifies a prepared ester sample."
     section: 1
     unlockType: 0
     unlockId: room5_level1
+  - entryId: note_room5_aspirin_next
+    title: "First Isolation Is Not the Last Check"
+    body: "The filter retained aspirin-containing crystals, but their appearance alone does not establish purity. A cold rinse can remove some surface material; recrystallization can improve a sample; drying precedes a useful melting-range comparison. That comparison is an indicator, not approval for medical use."
+    section: 2
+    unlockType: 0
+    unlockId: room5_level1
   - entryId: note_room5_extraction_fractions
-    title: "Extraction Fractions and Later Recovery"
-    body: "A bicarbonate wash transferred benzoic acid to the aqueous layer as benzoate. A stronger hydroxide wash transferred phenol as phenoxide. Neutral methylbenzene remained in the organic layer. These jars contain fractions, not recovered pure original compounds. The recovery card shows that later acidification could convert benzoate and phenoxide back to their neutral acids; that recovery is not performed at this bench."
+    title: "Selective Methyl Benzoate Workup"
+    body: "The prepared assessment vial contained methyl benzoate, residual benzoic acid, and water. Bicarbonate transferred benzoic acid to the aqueous fraction as benzoate. The ester-rich organic fraction was retained and dried with a cartridge that keeps its drying medium behind a mesh. Excess methanol, acid catalyst, and carrier solvent had been removed before this trial, so final distillation was unnecessary for this batch. Other ester workups may require it."
     section: 2
     unlockType: 0
     unlockId: room5_level2
   - entryId: progress_room5_extraction_routed
-    title: "Three Fractions Routed"
-    body: "Inspected and routed the aqueous benzoate, aqueous phenoxide, and organic methylbenzene fractions to matching jars. The route to the final chamber is open."
+    title: "Methyl Benzoate Checked"
+    body: "Presented the single result jar to Senior Chemist D. The accepted workup removed residual acid and water while avoiding unnecessary filtration and distillation. The route to the final chamber is open."
     section: 1
     unlockType: 0
     unlockId: room5_level2
+  - entryId: progress_room6_arrival
+    title: "Connected Aspirin Trial"
+    body: "Reached the final chamber. Follow one research batch through starter selection, weighing and loading a dry flask, measured liquid and dropper addition, controlled reaction, first crystal isolation, recrystallization, and Mentor's qualitative check. Belts carry materials between Stations 1–5; take the final result from its output shelf and carry it to Mentor's table."
+    section: 1
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: progress_room6_arrival
+  - entryId: disc_room6_case
+    title: "Starting Structures Inspected"
+    body: "The aspirin target keeps a free carboxylic acid group while the phenolic ring oxygen receives an acetyl group. Compare both ring groups in each rack sample before dispatching one physical starter."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_case
+  - entryId: disc_room6_dispatch
+    title: "Starter Carrier Dispatched"
+    body: "The held rack sample was sent on a short labeled belt to the preparation bench. Picking up or swapping a rack item does not invalidate an existing batch; dispatching a different starter does."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_dispatch
+  - entryId: disc_room6_prepared_charge
+    title: "Starter Weighed Into a Dry Flask"
+    body: "The balance was tared and the selected starter was weighed before its actual charge was sealed into a flask. The world card posts 1.0 g for this teaching trial. The flask retains the selected identity, measured mass, and dry or wet condition as it moves to the reaction rig. A mass difference alone does not prove impurity; the later reagent amount and recovered sample also matter."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_prepared_charge
+  - entryId: disc_room6_reaction
+    title: "Reaction Vial Observed"
+    body: "The loaded flask received a measured liquid partner and catalyst drops before controlled warming. The player selected phosphoric acid or water, charged the dropper, and dosed the vessel; merely selecting a bottle did not add it. This teaching trial posts 2 mL liquid and five drops, while recording the actual amounts. The reaction vial preserves its starting identity, charge, doses, and heat history as it travels by belt to isolation."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_reaction
+  - entryId: disc_room6_isolation
+    title: "First Isolation Observed"
+    body: "Ice water was added to the crude reaction mixture before the first isolation route. Cooling can form crystals before a filter retains them; the filtrate is its liquid outlet. Collecting retained solid includes one brief cold first rinse. The wet, first-pass jar travels by belt to recrystallization and is not yet the final sample. Carry a no-crystal diagnostic jar directly to Mentor."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_isolation
+  - entryId: disc_room6_polish
+    title: "Recrystallized Sample Observed"
+    body: "The crude solid from the first collector arrived by belt at the connected specimen bench. Small warm-ethanol portions dissolve it; water addition and cooling can reform crystals in the same vessel. A second filter retains them. A wash bottle filled from a chosen cold or hot water source and later drying finish the sample before final dispatch. Excess solvent or hot washing can lower recovered mass without automatically proving impurity; recrystallization cannot change a non-target molecule into aspirin."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_polish
+  - entryId: disc_room6_quality
+    title: "Melting-Range Comparison"
+    body: "A small portion of the dry current sample was compared qualitatively with an aspirin reference. A narrow range near it can support the proposed aspirin identity and improved purity; a narrow but shifted range points toward a different compound, while a broad or depressed range raises workup concerns. The comparison is one indicator alongside the synthesis record, not proof of patient suitability. A wet sample needs drying first."
+    section: 3
+    sourceRoomId: room6
+    unlockType: 1
+    unlockId: disc_room6_quality
+  - entryId: hint_room6_starter
+    title: "Labmate Hint: Starting Structure"
+    body: "Compare both required groups: a phenolic ring OH to acylate and a free COOH that remains in aspirin. Later preparation cannot give a starter a missing group."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_starter
+  - entryId: hint_room6_starter_benzoic
+    title: "Labmate Hint: Benzoic Acid"
+    body: "Benzoic acid has a free COOH but no phenolic ring OH for the target acetylation. Revisit the starter rack and compare both ring groups."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_starter_benzoic
+  - entryId: hint_room6_starter_methyl_salicylate
+    title: "Labmate Hint: Methyl Salicylate"
+    body: "Methyl salicylate has a phenolic OH, but its acid site is a methyl ester rather than free COOH. Revisit the starter rack."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_starter_methyl_salicylate
+  - entryId: hint_room6_starter_phenol
+    title: "Labmate Hint: Phenol"
+    body: "Phenol can offer a phenolic OH for ester formation but has no COOH group to retain in aspirin. Revisit the starter rack before dispatching a new batch."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_starter_phenol
+  - entryId: hint_room6_partner
+    title: "Labmate Hint: Reaction Partner"
+    body: "Compare the proposed partner's transferable acyl fragment with the acetyl group in aspirin. Ethanoic anhydride is the donor for this controlled model; ethanoic acid alone is not the taught substitute here."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_partner
+  - entryId: hint_room6_partner_propanoic
+    title: "Labmate Hint: Shifted Analogue"
+    body: "Propanoic anhydride transferred a longer propionyl fragment. Its O-propionyl ester can give clean crystals, but even a narrow range can be shifted from the aspirin reference. Revisit the synthesis partner."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_partner_propanoic
+  - entryId: hint_room6_condition
+    title: "Labmate Hint: Reaction Conditions"
+    body: "Docking a partner bottle is not pouring it. Measure and add the liquid; separately select a catalyst source, charge the dropper, dose the vessel, and control the water bath. A selected source bottle is not an added dose."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_condition
+  - entryId: hint_room6_reagent_limited
+    title: "Labmate Hint: Reagent Amount"
+    body: "The weighed solid and poured ethanoic anhydride belong to the same batch. If too little anhydride reached the flask for that starter charge, some starter can remain. Compare the two readouts before rerunning."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_reagent_limited
+  - entryId: hint_room6_insufficient_sample
+    title: "Labmate Hint: Recovered Amount"
+    body: "A small recovered specimen is an amount problem, not automatic proof of impurity. Trace product losses through excess warm solvent, filtration before crystals form, or a hot final wash before retrying the affected station."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_insufficient_sample
+  - entryId: hint_room6_short_warm
+    title: "Labmate Hint: Early Warm Stop"
+    body: "An early stop can leave starter mixed with product. Later purification separates materials, but does not establish that the reaction completed. Check the warm-stage status before making another vial."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_short_warm
+  - entryId: hint_room6_prolonged_warm
+    title: "Labmate Hint: Prolonged Warmth"
+    body: "A prolonged warm stage does not prove that the product disappeared. It means this aspirin research trial lacks the planned controlled-process history. The final quality check cannot replace that missing process evidence."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_prolonged_warm
+  - entryId: hint_room6_isolation
+    title: "Labmate Hint: Isolation Route"
+    body: "Add ice water to the current vial, then trace it through cooling and separation. A filter retains crystals only after they form; the filtrate is the liquid outlet. A no-crystal collector can be shown to Mentor but cannot be recrystallized into a sample."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_isolation
+  - entryId: hint_room6_filter_setup
+    title: "Labmate Hint: First Filter Setup"
+    body: "Fit paper in the first filter and connect the vacuum line before sending a sample through that branch. A missing piece stops the sample at the filter, so no result jar is made."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_filter_setup
+  - entryId: hint_room6_filter_paper
+    title: "Labmate Hint: Filter Paper Fit"
+    body: "Paper that is too small leaves an open edge in the first filter. The run can continue, but some solid escapes around it and the collector holds too little sample for the next bench."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_filter_paper
+  - entryId: hint_room6_polish_rinse
+    title: "Labmate Hint: Rinse Temperature"
+    body: "The first cold rinse is included when crude retained solid is collected at Station 4. The later, player-chosen wash occurs after Station 5's second filter; hot water there can dissolve more solid and lower the amount collected."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_rinse
+  - entryId: hint_room6_crude_rinse
+    title: "Labmate Hint: First Rinse"
+    body: "Collecting retained solid at Station 4 includes one brief cold first rinse. It remains a wet, crude jar that must travel by belt to recrystallization; the final wash comes after the second filter."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_crude_rinse
+  - entryId: hint_room6_polish_final_wash
+    title: "Labmate Hint: Final Wash"
+    body: "After Station 5's second filtration, fill the wash bottle from a rinse-water source, then use it on the crystals. Ice-cold water can remove soluble residue while limiting loss; hot water may dissolve more of the solid."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_final_wash
+  - entryId: hint_room6_polish_solvent
+    title: "Labmate Hint: Recrystallization Solvent"
+    body: "Add warm ethanol in small portions and watch the grains in the same vessel. Excess solvent after they dissolve can leave more product in solution after cooling and lower the recovered amount."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_solvent
+  - entryId: hint_room6_polish_recollect
+    title: "Labmate Hint: Recollecting Crystals"
+    body: "Add water at the cooling tray and let the same vessel cool until crystals reform before filtration. Filtering a still-clear solution sends dissolved material into the liquid outlet."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_recollect
+  - entryId: hint_room6_polish_wet
+    title: "Labmate Hint: Dry Before Checking"
+    body: "Residual solvent can spoil a melting-range observation. Dry the current crystal sample, then bring it to Mentor for the check."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_wet
+  - entryId: hint_room6_polish_missing
+    title: "Labmate Hint: First-Pass Crystals"
+    body: "The first filter separated crude crystals from liquid, and collecting them included the first cold rinse. Send that jar by belt to the connected bench for warm redissolution, water and cooling, second filtration, final wash, and drying. Then carry the current result to Mentor."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_polish_missing
+  - entryId: hint_room6_quality
+    title: "Labmate Hint: Quality Evidence"
+    body: "A broad or depressed range raises concern about the workup or remaining material. Review the rinse and recrystallization choices, dry the new sample, and compare it again. A narrow range shifted from the reference suggests an identity problem instead."
+    section: 4
+    sourceRoomId: room6
+    unlockType: 2
+    unlockId: hint_room6_quality
+  - entryId: note_room6_aspirin_case
+    title: "Connected Aspirin Trial Findings"
+    body: "The trial posted 1.0 g salicylic acid, 2 mL ethanoic anhydride, and five drops of a suitable acid catalyst before controlled warming. The actual measured batch made crude aspirin and ethanoic acid when its materials and conditions supported the reaction. Ice-water cooling, first filtration, and a cold rinse isolated crude crystals. Recrystallization, a second filter, final cold wash, and drying improved the same sample; Mentor's basic melting-range check supported identity and improved purity. The result is a research specimen for further assessment, not approval for patient use."
+    section: 2
+    unlockType: 0
+    unlockId: room6_level1
+  - entryId: progress_room6_level1
+    title: "Connected Aspirin Trial Reviewed"
+    body: "The current dry, checked aspirin sample was presented at Mentor's table and completed the connected trial. Mentor can explain the result here or when the chamber is revisited. All twelve prototype levels are complete; the journal and final chamber remain available."
+    section: 1
+    unlockType: 0
+    unlockId: room6_level1
