@@ -80,12 +80,16 @@ internal static class Stage2LabmateSceneSetup
             ConfigureHubRoute(hub);
             ConfigureHallRoutesAndMistakeSources(hall);
             ConfigureNavigationArea(
-                hub, new Vector2(30f, -0.5f), new Vector2(58f, 22f));
+                hub, new Vector2(30f, -0.5f), new Vector2(31f, 22f));
             ConfigureNavigationArea(
                 hall, new Vector2(35f, 30f), new Vector2(45f, 43f));
 
             Physics2D.SyncTransforms();
             ValidateRoutes(hub, hall);
+
+            NpcSpriteArtSetup.ApplyScene(bootstrap);
+            NpcSpriteArtSetup.ApplyScene(hub);
+            NpcSpriteArtSetup.ApplyScene(hall);
 
             EditorSceneManager.SaveScene(bootstrap);
             EditorSceneManager.SaveScene(hub);
@@ -181,6 +185,7 @@ internal static class Stage2LabmateSceneSetup
         AstarPath astar = GetOrAddComponent<AstarPath>(labmate);
         astar.scanOnStartup = false;
         astar.showNavGraphs = false;
+        astar.logPathResults = PathLog.OnlyErrors;
         if (astar.data == null)
         {
             astar.data = new AstarData();
@@ -281,8 +286,10 @@ internal static class Stage2LabmateSceneSetup
             new Vector2(29f, 5f),
             new[]
             {
-                new Vector2(21f, -6f),
-                new Vector2(30f, -6f),
+                // Pass north of the tool bench, then turn between it and the balance bench.
+                new Vector2(21f, -4.2f),
+                new Vector2(32.45f, -4.15f),
+                new Vector2(33.1f, -4.9f),
                 new Vector2(38f, -6.2f)
             });
         EditorSceneManager.MarkSceneDirty(hub);
@@ -329,13 +336,13 @@ internal static class Stage2LabmateSceneSetup
             "Route_room2_level2",
             "room2",
             "room2_level2",
-            new Vector2(29.5f, 34f),
+            new Vector2(26f, 35.25f),
             new Vector2(23.5f, 41f),
             new Vector2(16f, 16f),
             new[]
             {
-                new Vector2(29.5f, 34.5f),
-                new Vector2(16.5f, 34.5f),
+                new Vector2(29.5f, 38f),
+                new Vector2(16.5f, 38f),
                 new Vector2(16.5f, 45f),
                 new Vector2(29.5f, 45f)
             });
@@ -350,8 +357,8 @@ internal static class Stage2LabmateSceneSetup
             new Vector2(20f, 16f),
             new[]
             {
-                new Vector2(35f, 34.5f),
-                new Vector2(52.5f, 34.5f),
+                new Vector2(35f, 38f),
+                new Vector2(52.5f, 38f),
                 new Vector2(52.5f, 48.5f),
                 new Vector2(39f, 48.5f)
             });

@@ -26,12 +26,14 @@ internal static class ReactionSetupAssetSetup
         asset.targetStartingMaterialId = aspirin ? "salicylic_acid" : "benzoic_acid";
         asset.targetSecondReactantId = aspirin ? "ethanoic_anhydride" : "ethanol";
         asset.targetCatalystId = aspirin ? "phosphoric_acid" : "sulfuric_acid";
-        asset.acceptedCatalystIds = aspirin ? new[] { "phosphoric_acid", "sulfuric_acid" } : new[] { "sulfuric_acid" };
+        asset.acceptedCatalystIds = aspirin ? new[] { "phosphoric_acid" } : new[] { "sulfuric_acid" };
+        asset.catalystSourceIds = aspirin ? new[] { "phosphoric_acid", "water" } :
+            new[] { "sulfuric_acid", "water" };
         asset.startingMaterialOptions = aspirin ? new[] { "salicylic_acid", "benzoic_acid" } : new[] { "benzoic_acid" };
         asset.secondReactantOptions = aspirin ? new[] { "ethanoic_anhydride", "ethanoic_acid" } : new[] { "ethanol", "methanol" };
-        asset.initialStartingMaterialId = "benzoic_acid";
+        asset.initialStartingMaterialId = aspirin ? "" : "benzoic_acid";
         asset.startingMaterialLocked = !aspirin;
-        asset.initialSecondReactantId = aspirin ? "" : "methanol";
+        asset.initialSecondReactantId = "";
         asset.initialBathPlaced = !aspirin;
         asset.initialVesselPrepared = !aspirin;
         asset.runDurationSeconds = 6f;

@@ -10,6 +10,9 @@ using UnityEngine.SceneManagement;
 public static class PurificationLabSceneSetup
 {
     private const string LabPath = "Assets/EsterQuest/Scenes/Rooms/PurificationLab.unity";
+    private static readonly Vector2 IsolationDesk = new Vector2(18.45f, -4.9f);
+    private static readonly Vector2 WorkupDesk = new Vector2(58.75f, -6.8f);
+    private const float DeskStandGap = 2.5f;
     private const string HubPath = "Assets/EsterQuest/Scenes/Rooms/IntroductionHub.unity";
     private const string FinalPath = "Assets/EsterQuest/Scenes/Rooms/AspirinApplicationChamber.unity";
     private const float West = -14f, Divider = 22f, East = 62f, South = -18f, North = 12f;
@@ -25,6 +28,93 @@ public static class PurificationLabSceneSetup
         "ExitDoorToFinalChamber", "ExitToAspirinApplicationChamber",
         "Room5_FellowLabmate_Routes", "Room5_NavigationArea"
     };
+
+    [MenuItem("Tools/EsterQuest/Room 5/Apply Apparatus and Conveyor Art")]
+    public static void ApplyApparatusArt()
+    {
+        Scene lab = SceneManager.GetSceneByPath(LabPath);
+        bool openedHere = !lab.isLoaded;
+        if (openedHere) lab = EditorSceneManager.OpenScene(LabPath, OpenSceneMode.Additive);
+        try
+        {
+            if (lab.isDirty)
+                throw new InvalidOperationException("Save Room 5 before applying the apparatus art.");
+            BakeApparatusArt(lab);
+            EditorSceneManager.MarkSceneDirty(lab);
+            if (!EditorSceneManager.SaveScene(lab))
+                throw new InvalidOperationException("Could not save the Room 5 apparatus art.");
+            Debug.Log("Room 5 apparatus and conveyor art saved in both bays.");
+        }
+        finally
+        {
+            if (openedHere) EditorSceneManager.CloseScene(lab, true);
+        }
+    }
+
+    private static void BakeApparatusArt(Scene lab)
+    {
+        Transform isolation = Find(lab, "Room5_Level1")?.transform;
+        Transform workup = Find(lab, "Room5_Level2")?.transform;
+        if (isolation == null || workup == null)
+            throw new InvalidOperationException("Both Room 5 bays are required to apply the apparatus art.");
+        PurificationLabSceneArtwork.Bake(isolation, workup);
+    }
+
+    [MenuItem("Tools/EsterQuest/Room 5/Apply Checking Table Art")]
+    public static void ApplyCheckingTableArt()
+    {
+        Scene lab = SceneManager.GetSceneByPath(LabPath);
+        bool openedHere = !lab.isLoaded;
+        if (openedHere) lab = EditorSceneManager.OpenScene(LabPath, OpenSceneMode.Additive);
+        try
+        {
+            if (lab.isDirty)
+                throw new InvalidOperationException("Save Room 5 before applying the checking table art.");
+            foreach (string bayName in new[] { "Room5_Level1", "Room5_Level2" })
+            {
+                Transform bay = Find(lab, bayName)?.transform;
+                if (bay == null || !PurificationLabRuntimeUpgrade2D.EnsureInspectionTableArtwork(bay))
+                    throw new InvalidOperationException("Could not apply the checking table art in " + bayName);
+            }
+            EditorSceneManager.MarkSceneDirty(lab);
+            if (!EditorSceneManager.SaveScene(lab))
+                throw new InvalidOperationException("Could not save Room 5's checking table art.");
+            Debug.Log("Room 5 checking table art saved in both bays.");
+        }
+        finally
+        {
+            if (openedHere) EditorSceneManager.CloseScene(lab, true);
+        }
+    }
+
+    [MenuItem("Tools/EsterQuest/Room 5/Apply Control Art")]
+    public static void ApplyControlArt()
+    {
+        Scene lab = SceneManager.GetSceneByPath(LabPath);
+        bool openedHere = !lab.isLoaded;
+        if (openedHere) lab = EditorSceneManager.OpenScene(LabPath, OpenSceneMode.Additive);
+        try
+        {
+            if (lab.isDirty)
+                throw new InvalidOperationException("Save Room 5 before applying its control art.");
+
+            foreach (string bayName in new[] { "Room5_Level1", "Room5_Level2" })
+            {
+                Transform bay = Find(lab, bayName)?.transform;
+                if (bay == null) throw new InvalidOperationException(bayName + " is missing.");
+                PurificationLabRuntimeUpgrade2D.EnsureControlArtwork(bay);
+                PurificationLabRuntimeUpgrade2D.EnsureButtonObstacles(bay);
+            }
+            EditorSceneManager.MarkSceneDirty(lab);
+            if (!EditorSceneManager.SaveScene(lab))
+                throw new InvalidOperationException("Could not save the Room 5 control art.");
+            Debug.Log("Room 5 route levers and action buttons saved to the scene.");
+        }
+        finally
+        {
+            if (openedHere) EditorSceneManager.CloseScene(lab, true);
+        }
+    }
 
     [MenuItem("Tools/EsterQuest/Room 5/Apply Ester Workup")]
     public static void ApplyFromCommandLine()
@@ -46,6 +136,8 @@ public static class PurificationLabSceneSetup
             RoomCameraZoneSceneSetup.ConfigureScene(lab);
             Physics2D.SyncTransforms();
             Validate(lab);
+            NpcSpriteArtSetup.ApplyScene(lab);
+            BakeApparatusArt(lab);
             EditorSceneManager.MarkSceneDirty(lab);
             EditorSceneManager.SaveScene(lab);
             Debug.Log("Room 5 saved with aspirin isolation, ester workup, and D checking tables.");
@@ -165,8 +257,6 @@ public static class PurificationLabSceneSetup
             new Vector2(1f, 20.5f), wall, 2, true);
         Box(area, "DividerLower", new Vector2(Divider, (South + doorBottom) / 2f),
             new Vector2(1f, doorBottom - South), wall, 2, true);
-        Box(area, "DividerLabel", new Vector2(Divider, 10f),
-            new Vector2(1.3f, 1.2f), new Color(0.39f, 0.57f, 0.59f), 3, false);
     }
 
     private static PurificationBenchController2D Bay(Transform root, string name,
@@ -226,8 +316,15 @@ public static class PurificationLabSceneSetup
         SendControl(bay, bench, choices, world, sendPosition);
         OverviewControl(bay, bench, sendPosition + Vector2.left * 3f);
         ResetControl(bay, bench, world, choices, stage == PurificationChainStage.AspirinIsolation
-            ? new Vector2(left + 21f, -11.8f) : new Vector2(left + 8f, -11.5f));
+            ? new Vector2(left + 21f, -11.8f) : new Vector2(left + 20f, -14f));
         HintBoard(bay, bench, stage, centerX + 8f);
+        if (stage == PurificationChainStage.Extraction)
+            Child(bay, "Room5ProcessLayoutV2");
+        PurificationLabRuntimeUpgrade2D.EnsureControlArtwork(bay);
+        PurificationLabRuntimeUpgrade2D.EnsureButtonObstacles(bay);
+        PurificationLabRuntimeUpgrade2D.EnsureTrackObstacles(bay);
+        PurificationLabRuntimeUpgrade2D.EnsureProcessBoundaries(bay,
+            stage == PurificationChainStage.Extraction);
         return bench;
     }
 
@@ -257,7 +354,7 @@ public static class PurificationLabSceneSetup
         Box(filter, "FunnelStem", filtering + Vector2.down * 0.4f,
             new Vector2(0.5f, 0.85f), new Color(0.77f, 0.88f, 0.85f), 6, false);
         Selector(filter, choices, world, PurificationConveyorControlId.FilterOutlet,
-            new Vector2(filtering.x + 1f, -10.2f));
+            new Vector2(filtering.x, -10.2f));
 
         Transform receiver = Vessel(bay, "DirectReceiver", receiverPoint,
             "LIQUID RECEIVER", new Color(0.48f, 0.74f, 0.81f));
@@ -420,7 +517,7 @@ public static class PurificationLabSceneSetup
         WorkupSelector(bay, bench, world, PurificationEsterControlId.Drying,
             new Vector2(dryerPoint.x + 2f, -8.6f));
         WorkupSelector(bay, bench, world, PurificationEsterControlId.Distillation,
-            new Vector2(distillPoint.x + 1f, -8.6f));
+            new Vector2(distillPoint.x + 4f, -8f));
 
         Vessel(bay, "AqueousWasteReceiver", wastePoint, "AQUEOUS FRACTION",
             new Color(0.49f, 0.77f, 0.83f));
@@ -638,7 +735,7 @@ public static class PurificationLabSceneSetup
         reach.size = new Vector2(2f, 1.5f);
         Box(overview, "ViewButton", position, reach.size,
             new Color(0.25f, 0.5f, 0.68f), 7, false);
-        Label(overview, "ViewLabel", "VIEW", position,
+        Label(overview, "ViewLabel", "LOOK", position,
             4.5f, new Vector2(2.5f, 1f));
         GetOrAdd<PurificationWorldOverview2D>(overview.gameObject).Configure(bench);
     }
@@ -666,9 +763,11 @@ public static class PurificationLabSceneSetup
         board.position = new Vector3(x, North - 0.8f);
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(board.gameObject);
         solid.size = new Vector2(2.2f, 1.4f);
-        Box(board, "BoardFace", board.position, solid.size,
+        SpriteRenderer face = Box(board, "BoardFace", board.position, solid.size,
             new Color(0.28f, 0.55f, 0.63f), 5, false);
-        Label(board, "BoardLabel", "HINT", board.position, 3.8f, new Vector2(2.2f, 0.9f));
+        face.transform.position += Vector3.up * 0.8f;
+        TextMeshPro title = Label(board, "BoardLabel", "HINT", board.position, 3.8f, new Vector2(2.2f, 0.9f));
+        RoomHintBoard2D.ApplySharedArt(face, title.transform);
         GetOrAdd<PurificationHintBoard2D>(board.gameObject).Configure(bench, stage,
             stage == PurificationChainStage.AspirinIsolation
                 ? "hint_room5_aspirin_chain" : "hint_room5_extraction_chain");
@@ -677,9 +776,9 @@ public static class PurificationLabSceneSetup
     private static void ChemistD(Transform root)
     {
         Transform first = Child(root.Find("Room5_Level1"), "SeniorChemistDStand");
-        first.position = new Vector3(-10.5f, -12f);
+        first.position = IsolationDesk + Vector2.down * DeskStandGap;
         Transform second = Child(root.Find("Room5_Level2"), "SeniorChemistDStand");
-        second.position = new Vector3(38f, -12f);
+        second.position = WorkupDesk + Vector2.down * DeskStandGap;
         Transform npc = Child(root, "SeniorChemistD");
         npc.position = first.position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(npc.gameObject);
@@ -706,9 +805,24 @@ public static class PurificationLabSceneSetup
         Room5ChemistDDirector2D director = GetOrAdd<Room5ChemistDDirector2D>(npc.gameObject);
         director.Configure(interaction, first, second);
         InspectionTable(root.Find("Room5_Level1"), first.GetComponentInParent<PurificationBenchController2D>(),
-            director, new Vector2(-10.5f, -9.5f), new Vector2(3.2f, 1f), new Vector2(3.4f, 1.4f));
+            director, IsolationDesk, new Vector2(3.2f, 1f), new Vector2(3.4f, 1.4f));
         InspectionTable(root.Find("Room5_Level2"), second.GetComponentInParent<PurificationBenchController2D>(),
-            director, new Vector2(38f, -9.5f), new Vector2(3.2f, 1f), new Vector2(3.4f, 1.4f));
+            director, WorkupDesk, new Vector2(3.2f, 1f), new Vector2(3.4f, 1.4f));
+        GetOrAdd<NpcSpriteAnimator2D>(npc.gameObject).ConfigureIdleFacing(NpcSpriteAnimator2D.Direction.Up);
+    }
+
+    internal static void ApplyCheckingTablePlacement(Transform room)
+    {
+        Transform firstBay = room.Find("Room5_Level1");
+        Transform secondBay = room.Find("Room5_Level2");
+        firstBay.Find("ChemistDInspectionTable").position = IsolationDesk;
+        secondBay.Find("ChemistDInspectionTable").position = WorkupDesk;
+        firstBay.Find("SeniorChemistDStand").position = IsolationDesk + Vector2.down * DeskStandGap;
+        secondBay.Find("SeniorChemistDStand").position = WorkupDesk + Vector2.down * DeskStandGap;
+        Transform chemist = room.Find("SeniorChemistD");
+        chemist.position = firstBay.Find("SeniorChemistDStand").position;
+        if (chemist.TryGetComponent(out NpcSpriteAnimator2D animator))
+            animator.ConfigureIdleFacing(NpcSpriteAnimator2D.Direction.Up);
     }
 
     private static void Mentor(Transform finalBay)
@@ -754,6 +868,7 @@ public static class PurificationLabSceneSetup
             3.5f, new Vector2(4.5f, 0.8f));
         label.color = new Color(0.96f, 0.95f, 0.87f);
         GetOrAdd<Room5InspectionTable2D>(table.gameObject).Configure(bench, director);
+        PurificationLabRuntimeUpgrade2D.EnsureInspectionTableArtwork(bay);
     }
 
     private static void Routes(Transform root)

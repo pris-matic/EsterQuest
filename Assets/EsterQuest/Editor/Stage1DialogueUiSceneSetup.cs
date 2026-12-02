@@ -12,10 +12,14 @@ internal static class Stage1DialogueUiSceneSetup
         "Assets/EsterQuest/Scenes/Bootstrap.unity";
     private const string MenuPath =
         "Tools/EsterQuest/Stage 1/Apply Dialogue Placeholder UI";
+    private const string DialogueFramePath =
+        "Assets/EsterQuest/OwnAssets/DialogueUI/dialogueFrame.png";
+    private const string PortraitFramePath =
+        "Assets/EsterQuest/OwnAssets/DialogueUI/portraitFrame.png";
     private static readonly Color BorderColor =
         new Color(0.08f, 0.10f, 0.12f, 1f);
     private static readonly Color InteriorColor =
-        new Color(0.98f, 0.98f, 0.97f, 1f);
+        new Color(214f / 255f, 201f / 255f, 166f / 255f, 1f);
     private static readonly Color TextColor =
         new Color(0.10f, 0.14f, 0.17f, 1f);
 
@@ -85,8 +89,8 @@ internal static class Stage1DialogueUiSceneSetup
             gameUi.transform, "DialogueRoot");
         root.gameObject.SetActive(true);
         SetRect(root, Vector2.zero, new Vector2(1f, 0f),
-            new Vector2(0.5f, 0f), Vector2.zero,
-            new Vector2(-160f, 180f));
+            new Vector2(0.5f, 0f), new Vector2(0f, 8f),
+            new Vector2(-32f, 78f));
 
         GameObject conversationObject = Find(scene, "DialogueBox");
         GameObject storyTextObject = Find(scene, "DialogueText");
@@ -111,42 +115,48 @@ internal static class Stage1DialogueUiSceneSetup
         Undo.SetTransformParent(
             conversation, root, "Parent fixed conversation box");
         SetRect(conversation, Vector2.zero, new Vector2(1f, 0f),
-            new Vector2(0.5f, 0f), new Vector2(86f, 0f),
-            new Vector2(-172f, 180f));
-        ConfigureImage(conversationObject, BorderColor);
+            new Vector2(0.5f, 0f), new Vector2(37f, 0f),
+            new Vector2(-74f, 78f));
+        ConfigureFrameImage(conversationObject, DialogueFramePath,
+            Image.Type.Sliced, 2f);
 
         RectTransform conversationInterior =
             GetOrCreateImageChild(conversation, "DialogueInterior",
                 InteriorColor);
         SetStretch(conversationInterior,
-            new Vector2(3f, 3f), new Vector2(-3f, -3f));
+            new Vector2(5f, 5f), new Vector2(-5f, -5f));
         conversationInterior.SetAsFirstSibling();
 
         RectTransform portrait =
             GetOrCreateImageChild(root, "PortraitBox", BorderColor);
         SetRect(portrait, Vector2.zero, Vector2.zero, Vector2.zero,
-            Vector2.zero, new Vector2(160f, 180f));
+            Vector2.zero, new Vector2(68f, 68f));
+        ConfigureFrameImage(portrait.gameObject, PortraitFramePath,
+            Image.Type.Simple);
         portrait.SetAsFirstSibling();
 
         RectTransform portraitInterior =
             GetOrCreateImageChild(
-                portrait, "PortraitInterior", InteriorColor);
+                portrait, "PortraitInterior", Color.white);
         SetStretch(portraitInterior,
-            new Vector2(3f, 3f), new Vector2(-3f, -3f));
+            new Vector2(5.5f, 5.5f), new Vector2(-5.5f, -5.5f));
         RectTransform portraitName =
             GetOrCreateTextChild(portraitInterior, "Speaker_Name");
         SetStretch(portraitName,
-            new Vector2(10f, 10f), new Vector2(-10f, -10f));
+            new Vector2(4f, 4f), new Vector2(-4f, -4f));
         TextMeshProUGUI speakerLabel =
             portraitName.GetComponent<TextMeshProUGUI>();
-        ConfigureText(speakerLabel, storyText, 17f,
+        ConfigureText(speakerLabel, storyText, 10f,
             TextAlignmentOptions.Center, "Portrait placeholder");
+        speakerLabel.enableAutoSizing = true;
+        speakerLabel.fontSizeMin = 8f;
+        speakerLabel.fontSizeMax = 10f;
         speakerLabel.color = TextColor;
 
         RectTransform viewport =
             GetOrCreateRectChild(conversation, "DialogueViewport");
         SetStretch(viewport,
-            new Vector2(12f, 40f), new Vector2(-12f, -12f));
+            new Vector2(10f, 17f), new Vector2(-10f, -5f));
         if (viewport.GetComponent<RectMask2D>() == null)
         {
             Undo.AddComponent<RectMask2D>(viewport.gameObject);
@@ -158,8 +168,8 @@ internal static class Stage1DialogueUiSceneSetup
         SetRect(storyText.rectTransform,
             new Vector2(0f, 1f), Vector2.one,
             new Vector2(0.5f, 1f), Vector2.zero,
-            new Vector2(-16f, 18f));
-        ConfigureText(storyText, storyText, 18f,
+            new Vector2(-4f, 14f));
+        ConfigureText(storyText, storyText, 12f,
             TextAlignmentOptions.TopLeft, storyText.text);
         storyText.overflowMode = TextOverflowModes.Overflow;
         storyText.color = TextColor;
@@ -167,13 +177,40 @@ internal static class Stage1DialogueUiSceneSetup
         RectTransform hint =
             GetOrCreateTextChild(conversation, "KeyHint");
         SetRect(hint, Vector2.zero, new Vector2(1f, 0f),
-            new Vector2(0.5f, 0f), new Vector2(0f, 7f),
-            new Vector2(-32f, 24f));
+            new Vector2(0.5f, 0f), new Vector2(0f, 5f),
+            new Vector2(-24f, 11f));
         TextMeshProUGUI hintLabel =
             hint.GetComponent<TextMeshProUGUI>();
-        ConfigureText(hintLabel, storyText, 14f,
+        ConfigureText(hintLabel, storyText, 9f,
             TextAlignmentOptions.MidlineLeft, "Press E to close");
+        hintLabel.enableAutoSizing = true;
+        hintLabel.fontSizeMin = 8f;
+        hintLabel.fontSizeMax = 9f;
         hintLabel.color = TextColor;
+
+        GameObject objectiveObject = Find(scene, "ObjectivePanel");
+        GameObject objectiveTextObject = Find(scene, "ObjectiveText");
+        if (objectiveObject != null && objectiveTextObject != null)
+        {
+            RectTransform objectiveRect =
+                objectiveObject.GetComponent<RectTransform>();
+            TextMeshProUGUI objectiveLabel =
+                objectiveTextObject.GetComponent<TextMeshProUGUI>();
+            if (objectiveRect != null && objectiveLabel != null)
+            {
+                SetRect(objectiveRect, new Vector2(0f, 1f),
+                    new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(12f, -12f), new Vector2(272f, 48f));
+                SetStretch(objectiveLabel.rectTransform,
+                    new Vector2(10f, 8f), new Vector2(-10f, -8f));
+                Undo.RecordObject(objectiveLabel, "Compact objective text");
+                objectiveLabel.fontSize = 13f;
+                objectiveLabel.enableAutoSizing = true;
+                objectiveLabel.fontSizeMin = 10f;
+                objectiveLabel.fontSizeMax = 13f;
+                objectiveLabel.overflowMode = TextOverflowModes.Ellipsis;
+            }
+        }
 
         DialogueBoxUI controller =
             root.GetComponent<DialogueBoxUI>();
@@ -197,6 +234,27 @@ internal static class Stage1DialogueUiSceneSetup
             viewport;
         serialized.FindProperty("dialogueHint").objectReferenceValue =
             hintLabel;
+        SetPortrait(serialized, "playerPortrait", "mcNeutral.png");
+        SetPortrait(serialized, "playerThinkingPortrait", "mcThinking.png");
+        SetPortrait(serialized, "playerHappyPortrait", "mcHappy.png");
+        SetPortrait(serialized, "mentorPortrait", "mentorNeutral.png");
+        SetPortrait(serialized, "mentorThinkingPortrait", "mentorThinking.png");
+        SetPortrait(serialized, "mentorHappyPortrait", "mentorHappy.png");
+        SetPortrait(serialized, "labmatePortrait", "labmateNeutral.png");
+        SetPortrait(serialized, "labmateThinkingPortrait", "labmateThinking.png");
+        SetPortrait(serialized, "labmateHappyPortrait", "labmateHappy.png");
+        SetPortrait(serialized, "seniorChemistAPortrait",
+            "seniorChemistANeutral.png.png");
+        SetPortrait(serialized, "seniorChemistAHappyPortrait",
+            "seniorChemistAHappy.png");
+        SetPortrait(serialized, "seniorChemistBPortrait",
+            "seniorChemistBNeutral.png");
+        SetPortrait(serialized, "seniorChemistBHappyPortrait",
+            "seniorChemistBHappy.png");
+        SetPortrait(serialized, "seniorChemistCPortrait",
+            "seniorChemistCNeutral.png");
+        SetPortrait(serialized, "seniorChemistCHappyPortrait",
+            "seniorChemistCHappy.png");
         serialized.FindProperty("playerController").objectReferenceValue =
             player.GetComponent<PlayerController>();
         serialized.FindProperty("playerInteractor").objectReferenceValue =
@@ -303,6 +361,28 @@ internal static class Stage1DialogueUiSceneSetup
         image.raycastTarget = false;
     }
 
+    private static void ConfigureFrameImage(
+        GameObject target, string assetPath, Image.Type type,
+        float pixelsPerUnitMultiplier = 1f)
+    {
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        if (sprite == null)
+            throw new InvalidOperationException(
+                $"Dialogue frame art is missing: {assetPath}");
+
+        Image image = target.GetComponent<Image>();
+        if (image == null)
+            throw new InvalidOperationException(
+                $"{target.name} is missing its Image component.");
+
+        Undo.RecordObject(image, $"Set {target.name} frame art");
+        image.sprite = sprite;
+        image.type = type;
+        image.pixelsPerUnitMultiplier = pixelsPerUnitMultiplier;
+        image.color = Color.white;
+        image.raycastTarget = false;
+    }
+
     private static void ConfigureText(
         TextMeshProUGUI target, TMP_Text fontSource,
         float fontSize, TextAlignmentOptions alignment,
@@ -315,6 +395,17 @@ internal static class Stage1DialogueUiSceneSetup
         target.alignment = alignment;
         target.text = content;
         target.raycastTarget = false;
+    }
+
+    private static void SetPortrait(
+        SerializedObject controller, string propertyName, string fileName)
+    {
+        string path = "Assets/EsterQuest/OwnAssets/Portraits/" + fileName;
+        Sprite portrait = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        if (portrait == null)
+            throw new InvalidOperationException(
+                $"Dialogue portrait is missing: {path}");
+        controller.FindProperty(propertyName).objectReferenceValue = portrait;
     }
 
     private static void SetRect(

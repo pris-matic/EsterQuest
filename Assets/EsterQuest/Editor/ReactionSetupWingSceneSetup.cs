@@ -52,9 +52,11 @@ public static class ReactionSetupWingSceneSetup
             ReactionSetupDefinition level1 = Load("Room4Level1");
             ReactionSetupDefinition level2 = Load("Room4Level2");
             BuildWing(wing, level1, level2);
+            Room4StationArtSetup.Apply(wing);
             RoomCameraZoneSceneSetup.ConfigureScene(wing);
             Physics2D.SyncTransforms();
             Validate(wing);
+            NpcSpriteArtSetup.ApplyScene(wing);
             EditorSceneManager.MarkSceneDirty(wing);
             EditorSceneManager.SaveScene(wing);
             Debug.Log("Room 4 setup complete: ethyl benzoate and aspirin synthesis, NPCs, " +
@@ -96,7 +98,8 @@ public static class ReactionSetupWingSceneSetup
 
         var remove = new List<GameObject>();
         foreach (Transform child in root)
-            if (child != entrance) remove.Add(child.gameObject);
+            if (child != entrance && child.name != "RoomSurfaceArt")
+                remove.Add(child.gameObject);
         foreach (GameObject child in remove)
             UnityEngine.Object.DestroyImmediate(child);
         remove.Clear();
@@ -212,11 +215,12 @@ public static class ReactionSetupWingSceneSetup
                 new Vector2(1f, 18f), "room4", definition.levelId,
                 definition.objective, controller);
 
-        WallHint(bay, center + 6f, guided,
+        WallHint(bay, center + 6f,
             guided ? "hint_room4_level1_wall" : "hint_room4_level2_wall");
         BuildRig(bay, controller, center, guided);
         if (!guided) BuildPushApparatus(bay, controller, center);
         BuildReagents(bay, controller, center, guided);
+        BuildJarLoading(bay, controller, left, width, center);
         BuildOutputShelf(bay, controller, center, !guided);
         BuildInspectionTable(bay, center, guided);
         return controller;
@@ -232,8 +236,9 @@ public static class ReactionSetupWingSceneSetup
         Box(rig, "ApparatusSupport", supportPosition, new Vector2(2.8f, 1.85f),
             new Color(0.42f, 0.49f, 0.53f), 3, true);
         Transform support = rig.Find("ApparatusSupport");
-        // A solid support would stop the loose bath before it reaches this footprint.
-        support.GetComponent<BoxCollider2D>().isTrigger = true;
+        // Actors walk around the occupied bath footprint. The loose apparatus
+        // ignores this one collider so it can still reach the docking point.
+        support.GetComponent<BoxCollider2D>().isTrigger = false;
         Transform installedBath = Child(support, "InstalledBath");
         installedBath.position = supportPosition;
         Visual(installedBath, "OuterRim", new Vector2(2.5f, 1.5f),
@@ -251,6 +256,13 @@ public static class ReactionSetupWingSceneSetup
         Visual(installedVessel, "GlassLip", new Vector2(1.32f, 0.15f),
             new Color(0.27f, 0.51f, 0.62f), 7)
             .transform.localPosition = new Vector3(0, 0.5f);
+        SpriteRenderer contents = Visual(installedVessel, "Contents",
+            new Vector2(0.75f, 0.38f), new Color(0.8f, 0.82f, 0.71f), 8);
+        contents.transform.localPosition = new Vector3(0, -0.18f);
+        SpriteRenderer transfer = Visual(installedVessel, "TransferBeat",
+            new Vector2(0.28f, 0.48f), new Color(0.64f, 0.82f, 0.78f), 9);
+        transfer.transform.localPosition = new Vector3(-0.12f, 0.84f);
+        transfer.enabled = false;
         Transform emptyVessel = Child(support, "EmptyVesselOutline");
         emptyVessel.position = supportPosition;
         Visual(emptyVessel, "Outline", new Vector2(1.1f, 0.9f),
@@ -275,8 +287,18 @@ public static class ReactionSetupWingSceneSetup
             new Color(0.78f, 0.73f, 0.53f), 4);
         GetOrAdd<ReactionSetupVessel2D>(vesselSocket.gameObject)
             .Configure(controller, installedVessel.gameObject, emptyVessel.gameObject);
+        Transform liftReach = Child(vesselSocket, "LiftReach");
+        liftReach.position = supportPosition + new Vector2(1.5f, -2f);
+        BoxCollider2D liftCollider = GetOrAdd<BoxCollider2D>(liftReach.gameObject);
+        liftCollider.isTrigger = true;
+        liftCollider.size = new Vector2(1f, 0.8f);
+        Visual(liftReach, "LiftHandleArtSlot", new Vector2(0.7f, 0.3f),
+            new Color(0.78f, 0.73f, 0.53f), 5);
         Label(rig, "VesselSocketLabel", "VESSEL", vesselSocket.position + Vector3.up * 1.12f,
             0.76f, new Vector2(2.4f, 0.6f), 1f);
+        Label(rig, "StopHeatGuide", "E LIFT VESSEL / HEATER TO PARKED",
+            new Vector2(vesselSocket.position.x, 0.35f), 0.58f,
+            new Vector2(6.6f, 0.58f), 1f);
         var bounds = GetOrAdd<BoxCollider2D>(Child(rig, "HeaterRail").gameObject);
         bounds.transform.position = new Vector2(center - 1f, 2f);
         bounds.isTrigger = true; bounds.size = new Vector2(5.8f, 1.4f);
@@ -337,7 +359,6 @@ public static class ReactionSetupWingSceneSetup
         presenter.ConfigureEffects(glow, bubblesLeft, bubblesRight); presenter.ConfigureOwner(controller);
         Control(rig, controller, "Run", ReactionSetupControlAction.Run, new Vector2(center - 2f, -8f), "RUN");
         Control(rig, controller, "Reset", ReactionSetupControlAction.Reset, new Vector2(center + 5f, -8f), "RESET");
-        BuildTargetBlueprint(rig, center, guided);
     }
 
     private static void BuildReagents(Transform bay,
@@ -352,8 +373,12 @@ public static class ReactionSetupWingSceneSetup
                 new Vector2(center - 5.5f, -5.4f), ReactionSetupReagentKind.SecondReactant, 5f,
                 "CH3-OH; one carbon", "");
             Reagent(shelf, "SulfuricAcid", "sulfuric_acid", "Sulfuric acid", "H2SO4",
-                new Vector2(center - 1f, -4f), ReactionSetupReagentKind.Catalyst, 6f,
-                "Acid catalyst; not consumed by the modeled reaction", "");
+                new Vector2(center - 1f, -4f), ReactionSetupReagentKind.Catalyst, 3f,
+                "Acid catalyst; not consumed by the modeled reaction", "", controller);
+            Reagent(shelf, "WaterCatalystDecoy", "water", "Water", "H2O",
+                new Vector2(center + 2f, -4f), ReactionSetupReagentKind.Catalyst, 2.6f,
+                "Water is not an acid catalyst", "", controller);
+            Dropper(shelf, controller, new Vector2(center + 5f, -5.3f));
         } else {
             Reagent(shelf, "SalicylicAcid", "salicylic_acid", "Salicylic acid", "C7H6O3",
                 new Vector2(center - 7f, -2f), ReactionSetupReagentKind.StartingMaterial, 5f,
@@ -368,19 +393,85 @@ public static class ReactionSetupWingSceneSetup
                 new Vector2(center - 1.5f, -5f), ReactionSetupReagentKind.SecondReactant, 5.2f,
                 "CH3-C(=O)-OH", "");
             Reagent(shelf, "PhosphoricAcid", "phosphoric_acid", "Phosphoric acid", "H3PO4",
-                new Vector2(center - 4f, -8f), ReactionSetupReagentKind.Catalyst, 6f,
-                "O=P(OH)3; acid catalyst", "");
+                new Vector2(center + 7f, 2f), ReactionSetupReagentKind.Catalyst, 3.3f,
+                "O=P(OH)3; acid catalyst", "", controller);
+            Reagent(shelf, "WaterCatalystDecoy", "water", "Water", "H2O",
+                new Vector2(center + 10f, 2f), ReactionSetupReagentKind.Catalyst, 2.6f,
+                "Water is not an acid catalyst", "", controller);
+            Dropper(shelf, controller, new Vector2(center + 7f, -1.7f));
         }
-        ReagentPort(shelf, controller, "StartingMaterialPort", ReactionSetupReagentKind.StartingMaterial,
-            "benzoic_acid", new Vector2(center - (guided ? 7f : 5.5f), 4.7f), false, 6f,
-            guided ? "C6H5-COOH; ring with COOH" : "Compare the ring groups with the aspirin target.",
-            guided ? "C6H5-COOH" : "");
-        ReagentPort(shelf, controller, "SecondReactantPort", ReactionSetupReagentKind.SecondReactant,
-            guided ? "methanol" : "", new Vector2(center + 7f, 4.7f), false, 6f,
-            guided ? "CH3-OH; one carbon" : "Compare the donor structure with the aspirin target.",
-            guided ? "CH3-OH" : "");
         ReagentPort(shelf, controller, "CatalystPort", ReactionSetupReagentKind.Catalyst,
-            "", new Vector2(center + 6f, -2f), false, 6f);
+            "", new Vector2(center + (guided ? 6f : 3f), guided ? -2f : -1.7f), false, 6f);
+    }
+
+    private static void BuildJarLoading(Transform bay,
+        ReactionSetupController controller, float left, float width, float center)
+    {
+        Transform boundsRoot = Child(bay, "JarCarryBounds");
+        boundsRoot.position = new Vector2(left + width / 2f, FloorCenterY);
+        BoxCollider2D bounds = GetOrAdd<BoxCollider2D>(boundsRoot.gameObject);
+        bounds.isTrigger = true;
+        bounds.size = new Vector2(width - 0.5f, FloorDepth - 1f);
+
+        Transform held = Child(bay, "HeldJarArt");
+        SpriteRenderer heldBody = Visual(held, "Body", new Vector2(0.55f, 0.7f),
+            Color.white, 16);
+        Visual(held, "Neck", new Vector2(0.23f, 0.18f), Color.white, 16)
+            .transform.localPosition = new Vector3(0f, 0.43f);
+        Visual(held, "Cap", new Vector2(0.34f, 0.12f),
+            new Color(0.25f, 0.31f, 0.35f), 17)
+            .transform.localPosition = new Vector3(0f, 0.56f);
+
+        Transform rig = bay.Find("ReactionRig");
+        // Keep used jars in the open west pocket. The front aisle at y=6.5
+        // and the straight approach to the result shelf must stay clear.
+        Vector2 standPosition = new Vector2(center - 6.8f, 2.3f);
+        Box(rig, "UsedJarStand", standPosition, new Vector2(4.7f, 1.2f),
+            new Color(0.62f, 0.49f, 0.35f), 4, true);
+        Transform stand = rig.Find("UsedJarStand");
+        Label(stand, "StandCaption", "ADDED TO VESSEL",
+            standPosition + Vector2.up * 1.9f, 0.63f, new Vector2(4.7f, 0.5f), 1f);
+        SpriteRenderer startingJar = UsedJar(stand, "StartingJar",
+            standPosition + Vector2.left * 1f + Vector2.up * 0.48f);
+        SpriteRenderer secondJar = UsedJar(stand, "SecondJar",
+            standPosition + Vector2.right * 1f + Vector2.up * 0.48f);
+        TextMeshPro startingLabel = Label(stand, "StartingLabel", "EMPTY",
+            standPosition + Vector2.left * 1f + Vector2.up * 1.35f,
+            0.48f, new Vector2(2.2f, 0.5f), 1f);
+        TextMeshPro secondLabel = Label(stand, "SecondLabel", "EMPTY",
+            standPosition + Vector2.right * 1f + Vector2.up * 1.35f,
+            0.48f, new Vector2(2.2f, 0.5f), 1f);
+
+        ReactionSetupJarCarry2D carry = GetOrAdd<ReactionSetupJarCarry2D>(bay.gameObject);
+        carry.Configure(controller, bounds, heldBody);
+        carry.BindUsedStand(startingJar, startingLabel, secondJar, secondLabel);
+        foreach (ReactionSetupReagent reagent in
+            bay.GetComponentsInChildren<ReactionSetupReagent>(true))
+            if (reagent.Kind != ReactionSetupReagentKind.Catalyst)
+                reagent.BindJarCarry(carry);
+        ReactionSetupVessel2D vessel = rig.Find("SupportedVessel")
+            .GetComponent<ReactionSetupVessel2D>();
+        vessel.BindJarCarry(carry,
+            rig.Find("ApparatusSupport/InstalledVessel/Contents")
+                .GetComponent<SpriteRenderer>(),
+            rig.Find("ApparatusSupport/InstalledVessel/TransferBeat")
+                .GetComponent<SpriteRenderer>());
+        held.gameObject.SetActive(false);
+    }
+
+    private static SpriteRenderer UsedJar(Transform stand, string name,
+        Vector2 position)
+    {
+        Transform jar = Child(stand, name);
+        jar.position = position;
+        SpriteRenderer body = Visual(jar, "Body", new Vector2(0.55f, 0.6f),
+            Color.white, 6);
+        Visual(jar, "Neck", new Vector2(0.24f, 0.16f), Color.white, 6)
+            .transform.localPosition = new Vector3(0f, 0.38f);
+        Visual(jar, "Cap", new Vector2(0.34f, 0.12f),
+            new Color(0.25f, 0.31f, 0.35f), 7)
+            .transform.localPosition = new Vector3(0f, 0.5f);
+        return body;
     }
 
     private static void BuildPushApparatus(Transform bay,
@@ -439,34 +530,16 @@ public static class ReactionSetupWingSceneSetup
             controller, kind, support, bounds, 0.65f);
     }
 
-    private static void BuildTargetBlueprint(Transform rig, float center, bool guided)
-    {
-        Transform blueprint = Child(rig, "TargetBlueprint");
-        blueprint.position = new Vector2(center, -11.5f);
-        Visual(blueprint, "Panel", new Vector2(16f, 4.5f),
-            new Color(0.86f, 0.9f, 0.9f), 2);
-        Label(blueprint, "Prompt", guided ? "ETHYL BENZOATE TARGET — INSPECT" : "ASPIRIN TARGET — INSPECT",
-            new Vector2(center, -9.95f), 0.7f, new Vector2(14f, 0.5f), 1f);
-        Label(blueprint, "TargetStructure",
-            guided ? "C6H5-C(=O)-O-CH2CH3" :
-                "START: C6H4(OH)-COOH\nTARGET: C6H4(OC(=O)CH3)-COOH",
-            new Vector2(center, -11.1f), 0.62f, new Vector2(14f, 1.3f), 1f);
-        BoxCollider2D inspect = GetOrAdd<BoxCollider2D>(blueprint.gameObject);
-        inspect.isTrigger = true;
-        inspect.size = new Vector2(2f, 1f);
-        InteractableObject card = GetOrAdd<InteractableObject>(blueprint.gameObject);
-        SetString(card, "promptText", "Press E to inspect target structure");
-        SetString(card, "interactionMessage", guided
-            ? "Target: ethyl benzoate, C6H5-C(=O)-O-CH2-CH3. The alcohol-derived part attached to oxygen has two carbons. Compare this with the currently placed alcohol and shelf candidates; Run checks your proposal."
-            : "Aspirin target: salicylic-acid ring oxygen becomes ring-O-C(=O)-CH3. The ring oxygen stays attached and the carboxylic acid group, COOH, remains. Compare the candidate starting structures and acetyl donors before Run.");
-    }
-
     private static void BuildOutputShelf(Transform bay,
         ReactionSetupController controller, float center, bool aspirinBay)
     {
         Transform shelf = Child(bay, "OutputShelf");
         float x = center + (aspirinBay ? 9f : 7f);
         shelf.position = new Vector2(x, 8f);
+        // The output platform stays solid; the extra tall guard is omitted.
+        Box(shelf, "OutputProcessFootprint", new Vector2(x, 8.6f),
+            new Vector2(6.6f, 2f),
+            new Color(0.34f, 0.43f, 0.48f), 3, true);
         Box(shelf, "Shelf", new Vector2(x, 8f), new Vector2(6.6f, 0.4f),
             new Color(0.4f, 0.5f, 0.56f), 3, false);
         Label(shelf, "ShelfLabel", "RUN OUTPUT — INSPECT",
@@ -481,8 +554,10 @@ public static class ReactionSetupWingSceneSetup
         Transform vial = Child(shelf, "CrudeAspirinVial");
         vial.position = new Vector2(x, 8.95f);
         BoxCollider2D collider = GetOrAdd<BoxCollider2D>(vial.gameObject);
-        collider.size = new Vector2(0.85f, 1.1f);
-        SpriteRenderer visual = Visual(vial, "VialVisual", collider.size,
+        collider.isTrigger = true;
+        collider.size = new Vector2(1.5f, 3f);
+        collider.offset = new Vector2(0f, -0.7f);
+        SpriteRenderer visual = Visual(vial, "VialVisual", new Vector2(0.85f, 1.1f),
             new Color(0.86f, 0.73f, 0.32f), 7);
         Visual(vial, "VialCap", new Vector2(0.55f, 0.18f),
             new Color(0.3f, 0.34f, 0.38f), 8).transform.localPosition = new Vector3(0, 0.62f);
@@ -495,7 +570,8 @@ public static class ReactionSetupWingSceneSetup
         Transform jar = Child(shelf, name);
         jar.position = position;
         BoxCollider2D reach = GetOrAdd<BoxCollider2D>(jar.gameObject);
-        reach.size = new Vector2(1.5f, 1.5f);
+        reach.size = new Vector2(1.5f, 3f);
+        reach.offset = new Vector2(0f, -0.7f);
         reach.isTrigger = true;
         Visual(jar, "JarArtSlot", new Vector2(1.5f, 1.5f), color, 7);
         Visual(jar, "StructureLabelArtSlot", new Vector2(1.05f, 0.56f),
@@ -542,7 +618,8 @@ public static class ReactionSetupWingSceneSetup
     private static void Reagent(Transform parent, string name,
         string id, string label, string formula, Vector2 position,
         ReactionSetupReagentKind kind, float labelWidth = 4.2f,
-        string structureDescription = null, string structureFormula = null)
+        string structureDescription = null, string structureFormula = null,
+        ReactionSetupController catalystSourceOwner = null)
     {
         Transform item = Child(parent, name);
         item.position = position;
@@ -570,8 +647,27 @@ public static class ReactionSetupWingSceneSetup
                 position + Vector2.right *
                     (kind == ReactionSetupReagentKind.StartingMaterial ? -3.8f : 3.8f),
                 1.05f, new Vector2(4.5f, 1.2f), 1f);
-        GetOrAdd<ReactionSetupReagent>(item.gameObject)
-            .Configure(id, label, kind, formula, structureDescription);
+        ReactionSetupReagent reagent = GetOrAdd<ReactionSetupReagent>(item.gameObject);
+        reagent.Configure(id, label, kind, formula, structureDescription);
+        if (kind == ReactionSetupReagentKind.Catalyst)
+            reagent.BindCatalystSource(catalystSourceOwner);
+    }
+
+    private static void Dropper(Transform parent,
+        ReactionSetupController owner, Vector2 position)
+    {
+        Transform tray = Child(parent, "CatalystDropperTray");
+        tray.position = position;
+        BoxCollider2D reach = GetOrAdd<BoxCollider2D>(tray.gameObject);
+        reach.isTrigger = true;
+        reach.size = new Vector2(1.5f, 1.2f);
+        Visual(tray, "DropperTrayArt", new Vector2(1.3f, 0.7f),
+            new Color(0.57f, 0.7f, 0.78f), 5);
+        TextMeshPro label = Label(tray, "DropperStatus", "DROPPER\nEMPTY",
+            position + Vector2.up * 1.2f, 0.8f,
+            new Vector2(3f, 1.1f), 1.25f);
+        GetOrAdd<ReactionSetupDropper2D>(tray.gameObject)
+            .Configure(owner, label);
     }
 
     private static void ReagentPort(Transform parent,
@@ -626,24 +722,19 @@ public static class ReactionSetupWingSceneSetup
             .Configure(controller, action);
     }
 
-    private static void WallHint(Transform bay, float x,
-        bool guided, string entryId)
+    private static void WallHint(Transform bay, float x, string entryId)
     {
         Transform board = Child(bay, "WallHintBoard");
         board.position = new Vector3(x, North);
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(board.gameObject);
         solid.isTrigger = false;
         solid.size = new Vector2(2.3f, 1.1f);
-        Visual(board, "BoardBox", solid.size,
+        SpriteRenderer face = Visual(board, "BoardBox", solid.size,
             new Color(0.24f, 0.53f, 0.66f), 5);
-        Label(board, "BoardLabel", "HINT",
+        TextMeshPro title = Label(board, "BoardLabel", "HINT",
             new Vector2(x, North), 0.7f, new Vector2(2f, 0.7f));
-        InteractableObject note = GetOrAdd<InteractableObject>(board.gameObject);
-        SetString(note, "promptText", "Press E to read reaction note");
-        SetString(note, "interactionMessage", guided
-            ? "The target is ethyl benzoate. Compare the alcohol-derived part of the target with the bottle structures. The bath and vessel are already arranged. Add an acid catalyst, warm the setup, then compare the product with the target."
-            : "Compare the target's ring groups and the group supplied by the second reactant. Put the proposed mixture in a vessel and arrange controlled warming before testing it. Cooling has a different role after the reaction.");
-        SetString(note, "journalEntryId", entryId);
+        RoomHintBoard2D.ApplySharedArt(face, title.transform);
+        RoomHintBoard2D.ConfigureDiscoveryBoard(board.gameObject, entryId);
     }
 
     private static NpcInkInteractable BuildNpc(Transform parent, string name,
@@ -679,12 +770,13 @@ public static class ReactionSetupWingSceneSetup
         return interaction;
     }
 
-    private static void BuildRoutes(Transform root)
+    internal static void BuildRoutes(Transform root)
     {
         Transform routes = Child(root, "Room4_FellowLabmate_Routes");
         Route(routes, "room4_level0", -7.4f, -4.5f, -1.5f);
-        Route(routes, "room4_level1", -1.5f, 15.5f, -12.1f);
-        Route(routes, "room4_level2", 20.5f, 43.5f, -12.1f);
+        // Run the companion's lower lane in front of the south storage row.
+        Route(routes, "room4_level1", -1.5f, 15.5f, -11.1f);
+        Route(routes, "room4_level2", 20.5f, 43.5f, -11.1f);
     }
 
     private static void Route(Transform root, string levelId,
@@ -780,7 +872,8 @@ public static class ReactionSetupWingSceneSetup
             Count<ReactionSetupBath2D>(wing) != 2 ||
             Count<ReactionSetupVessel2D>(wing) != 2 ||
             Count<ReactionSetupPushApparatus2D>(wing) != 3 ||
-            Count<ReactionSetupReagentPort>(wing) != 6 ||
+            Count<ReactionSetupReagentPort>(wing) != 2 ||
+            Count<ReactionSetupJarCarry2D>(wing) != 2 ||
             Count<ReactionSetupControl>(wing) != 4 ||
             Count<Room4CrudeSample2D>(wing) != 1 ||
             Count<ReactionSetupSiteMarker2D>(wing) != 0 ||
@@ -919,6 +1012,7 @@ public static class ReactionSetupWingSceneSetup
         serialized.FindProperty(field).boolValue = value;
         serialized.ApplyModifiedPropertiesWithoutUndo();
     }
+
 
     private static void SetObject(UnityEngine.Object target,
         string field, UnityEngine.Object value)

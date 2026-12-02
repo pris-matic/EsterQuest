@@ -74,6 +74,27 @@ public class PurificationConveyorChoicesTests
     }
 
     [Test]
+    public void SwitchingFromFilterFirstBackToCoolRequiresAUsableFilterOutlet()
+    {
+        var choices = new PurificationConveyorChoices(PurificationChainStage.AspirinIsolation);
+        choices.SetFeed(AspirinFeedChoice.Filter);
+        choices.SetFilterOutlet(AspirinFilterChoice.FiltrateToCool);
+
+        choices.SetFeed(AspirinFeedChoice.Cool);
+        choices.SetCoolOutlet(AspirinCoolChoice.Filter);
+        var route = choices.BuildRoute(PurificationWash.None, PurificationWash.None,
+            PurificationSourceMethod.Extraction);
+
+        Assert.That(choices.FirstMissing(route),
+            Is.EqualTo(PurificationConveyorControlId.FilterOutlet),
+            "SEND must name the filter switch after its old filter-first branch becomes unusable.");
+        choices.SetFilterOutlet(AspirinFilterChoice.SolidToProduct);
+        route = choices.BuildRoute(PurificationWash.None, PurificationWash.None,
+            PurificationSourceMethod.Extraction);
+        Assert.That(PurificationRouteValidator.Validate(route).IsComplete, Is.True);
+    }
+
+    [Test]
     public void InactiveAspirinSelectorsAreNotMissing()
     {
         var choices = new PurificationConveyorChoices(PurificationChainStage.AspirinIsolation);

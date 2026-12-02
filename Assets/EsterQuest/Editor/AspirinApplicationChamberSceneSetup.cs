@@ -57,8 +57,13 @@ public static class AspirinApplicationChamberSceneSetup
         try
         {
             ConfigureScene(room, rebuild);
+            Transform trial = Find(room, "Room6_ConnectedTrial");
+            if (trial != null && trial.parent.Find(Room6StationRoomsSetup.LayoutName) != null &&
+                trial.Find(AspirinTrialBeltArtwork2D.RootName) == null)
+                Room6ConveyorSceneArtwork.Bake(trial);
             Physics2D.SyncTransforms();
             Validate(room);
+            NpcSpriteArtSetup.ApplyScene(room);
             EditorSceneManager.MarkSceneDirty(room);
             if (!EditorSceneManager.SaveScene(room))
                 throw new InvalidOperationException("Room 6 scene could not be saved.");
@@ -107,6 +112,7 @@ public static class AspirinApplicationChamberSceneSetup
             : AspirinTrialRoomBuilder2D.Build(root);
         if (connected != null)
         {
+            InteractiveTableSceneArt.ApplyAspirinTrial(connected.transform);
             RoomCameraZoneSceneSetup.ConfigureScene(scene);
             return;
         }
@@ -481,12 +487,73 @@ public static class AspirinApplicationChamberSceneSetup
         if (trial != null)
         {
             if (trial.GetComponent<AspirinTrialController2D>() == null ||
-                trial.GetComponentsInChildren<AspirinTrialModel2D>(true).Length != 6 ||
-                trial.GetComponentsInChildren<AspirinTrialDock2D>(true).Length != 2 ||
-                trial.GetComponentsInChildren<AspirinTrialRail2D>(true).Length != 10 ||
+                trial.GetComponentsInChildren<AspirinTrialStarterRackItem2D>(true).Length != 4 ||
+                trial.GetComponentsInChildren<AspirinTrialModel2D>(true).Length != 4 ||
+                trial.GetComponentsInChildren<AspirinTrialDock2D>(true).Length != 1 ||
+                trial.Find("StarterDispatchPad")?.GetComponent<AspirinTrialControl2D>() == null ||
+                trial.Find("PreparationBalance") == null ||
+                trial.Find("PreparationIntake")?.GetComponent<AspirinTrialPreparationBench2D>() == null ||
+                trial.Find("PreparationAddStarter")?.GetComponent<AspirinTrialPreparationBench2D>() == null ||
+                trial.Find("PreparationLoad")?.GetComponent<AspirinTrialPreparationBench2D>() == null ||
+                trial.Find("ReactionFlaskIntake")?.GetComponent<AspirinTrialPreparationBench2D>() == null ||
+                trial.GetComponentsInChildren<AspirinTrialHandoffBelt2D>(true).Length != 4 ||
+                trial.Find("CrudeDiagnosticBelt") != null ||
+                trial.Find("PolishedToMentorBelt") != null ||
+                trial.GetComponentsInChildren<AspirinTrialDosingStand2D>(true).Length < 7 ||
+                trial.Find("CatalystPhosphoricBottle")?.GetComponent<AspirinTrialDosingStand2D>() == null ||
+                trial.Find("CatalystWaterBottle")?.GetComponent<AspirinTrialDosingStand2D>() == null ||
+                trial.Find("CatalystChargeTray")?.GetComponent<AspirinTrialDosingStand2D>() == null ||
+                trial.Find("Push_WarmBath")?.GetComponent<AspirinTrialPushApparatus2D>() == null ||
+                trial.Find("Push_ReactionVessel")?.GetComponent<AspirinTrialPushApparatus2D>() == null ||
+                trial.Find("Station4VialReceiver")?.GetComponent<BoxCollider2D>() == null ||
+                trial.Find("Station4IceWaterSource")?.GetComponent<AspirinTrialIceWater2D>() == null ||
+                trial.Find("Station4QuenchReceiver")?.GetComponent<AspirinTrialIceWater2D>() == null ||
+                trial.Find("Station4PaperFeedLever")?.GetComponent<AspirinTrialFilterSetup2D>() == null ||
+                trial.Find("Station4VacuumCoupler")?.GetComponent<AspirinTrialFilterSetup2D>() == null ||
+                trial.Find("Station4MatchingPaperFeedRail")?.GetComponent<AspirinTrialRail2D>() == null ||
+                trial.Find("Station4SmallPaperFeedRail")?.GetComponent<AspirinTrialRail2D>() == null ||
+                trial.Find("Station4ReceivingFlask")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("Station4EarlyReceivingFlask")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("Station4FittedPaper")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("Station4EarlyFittedPaper")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("Station4VacuumHose")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("Station4EarlyVacuumHose")?.GetComponent<SpriteRenderer>() == null ||
+                trial.Find("IceWaterAddition")?.gameObject.activeInHierarchy == true ||
+                trial.Find("CrudeColdRinse") != null ||
+                trial.Find("CrudeHotRinse") != null ||
+                trial.Find("WorkupWarmEthanol")?.GetComponent<AspirinTrialWorkupStation2D>() == null ||
+                trial.Find("WorkupCooling")?.GetComponent<AspirinTrialWorkupStation2D>() == null ||
+                trial.Find("WorkupFilter")?.GetComponent<AspirinTrialWorkupStation2D>() == null ||
+                trial.Find("WorkupColdRinseWater")?.GetComponent<AspirinTrialWorkupStation2D>() == null ||
+                trial.Find("WorkupHotRinseWater")?.GetComponent<AspirinTrialWorkupStation2D>() == null ||
+                trial.Find("WorkupSpecimenVisual")?.GetComponent<AspirinTrialWorkupVisual2D>() == null ||
+                trial.Find("WorkupFinalColdWash") != null ||
+                trial.Find("WorkupFinalHotWash") != null ||
+                trial.Find("Station4ProcessGuard")?.GetComponent<BoxCollider2D>() == null ||
+                trial.Find("Room6LowerRowSightline") != null ||
+                root.GetComponent<Room6InteriorViewportLimit2D>() == null ||
+                trial.Find("StructureAnalyzer") != null ||
+                trial.Find("SiteChoice") != null ||
+                trial.Find("WorkupColdRinse") != null ||
+                trial.GetComponentsInChildren<AspirinTrialRail2D>(true).Length != 12 ||
                 trial.GetComponentsInChildren<AspirinTrialReviewTable2D>(true).Length != 1 ||
                 trial.GetComponentsInChildren<AspirinCaseEndScreen2D>(true).Length != 1)
                 throw new InvalidOperationException("Connected Room 6 trial wiring is incomplete.");
+            if (Vector2.Distance(trial.Find("PartnerDock").position,
+                    trial.Find("VesselArtSlot").position) > 5f)
+                throw new InvalidOperationException("Room 6 partner dock is not beside the vessel.");
+            FellowLabmateRoute2D trialRoute = root.Find("Route_room6_level1")
+                ?.GetComponent<FellowLabmateRoute2D>();
+            string trialRouteError = "missing route";
+            if (trialRoute == null || !trialRoute.Validate(out trialRouteError))
+                throw new InvalidOperationException("Room 6 labmate route: " + trialRouteError);
+            FellowLabmateNavigationArea2D trialNavigation =
+                root.Find("Room6_NavigationArea")
+                    ?.GetComponent<FellowLabmateNavigationArea2D>();
+            string trialNavigationError = "missing navigation area";
+            if (trialNavigation == null ||
+                !trialNavigation.Validate(out trialNavigationError))
+                throw new InvalidOperationException("Room 6 navigation: " + trialNavigationError);
             return;
         }
         Transform caseRoot = root?.Find("Room6_Capstone");

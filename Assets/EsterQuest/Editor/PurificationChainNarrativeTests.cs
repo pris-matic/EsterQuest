@@ -11,16 +11,15 @@ public sealed class PurificationChainNarrativeTests
     private const string DialoguePath = "Assets/EsterQuest/Dialogue/Ink/EsterQuestDialogue.json";
 
     [Test]
-    public void RoomFiveIntroductionsTeachTheWorldControls()
+    public void RoomFiveIntroductionsSetTheTaskWithoutRecitingTheRoute()
     {
         string first = Opening("senior_chemist_d_room5_arrival").ToLowerInvariant();
         string second = Opening("mentor_purification_final").ToLowerInvariant();
-        Assert.That(first, Does.Contain("cool"));
-        Assert.That(first, Does.Contain("filter"));
-        Assert.That(second, Does.Contain("five levers"));
+        Assert.That(first, Does.Contain("crude aspirin"));
+        Assert.That(first, Does.Contain("result jar"));
+        Assert.That(second, Does.Contain("workup"));
         Assert.That(second, Does.Contain("result jar"));
-        Assert.That(second, Does.Not.Contain("walk to an outlet"));
-        Assert.That(second, Does.Not.Contain("walk to an input"));
+        Assert.That(second, Does.Not.Contain("bypass"));
     }
 
     [Test]
@@ -29,14 +28,13 @@ public sealed class PurificationChainNarrativeTests
         string first = Opening("senior_chemist_d_room5_arrival").ToLowerInvariant();
         string second = Opening("mentor_purification_final").ToLowerInvariant();
         Assert.That(first, Does.Contain("aspirin"));
-        Assert.That(first, Does.Contain("cool"));
-        Assert.That(first, Does.Contain("filter"));
+        Assert.That(first, Does.Contain("route"));
         Assert.That(first, Does.Not.Contain("benzoic acid crystals"));
         Assert.That(first, Does.Not.Contain("walk along"));
         Assert.That(second, Does.Contain("methyl benzoate"));
         Assert.That(second, Does.Contain("benzoic acid"));
         Assert.That(second, Does.Contain("water"));
-        Assert.That(second, Does.Contain("removed already"));
+        Assert.That(second, Does.Contain("prepared vial"));
         Assert.That(second, Does.Not.Contain("crude aspirin mixture"));
         Assert.That(second, Does.Not.Contain("bypass pre-filter"));
     }
@@ -75,8 +73,8 @@ public sealed class PurificationChainNarrativeTests
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.FiltrateCollected, "filtrate"),
             (PurificationChainStage.AspirinIsolation, PurificationOutcome.MixedProductCollected, "both"),
             (PurificationChainStage.Extraction, PurificationOutcome.EsterWrongLayer, "aqueous"),
-            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldReduced, "yield"),
-            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldAndWaste, "handling"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldReduced, "through hydrolysis"),
+            (PurificationChainStage.Extraction, PurificationOutcome.EsterYieldAndWaste, "unnecessary final distillation"),
             (PurificationChainStage.Extraction, PurificationOutcome.EsterResidualAcid, "benzoic acid"),
             (PurificationChainStage.Extraction, PurificationOutcome.EsterWet, "water"),
             (PurificationChainStage.Extraction, PurificationOutcome.EsterUnnecessaryFilter, "filter"),

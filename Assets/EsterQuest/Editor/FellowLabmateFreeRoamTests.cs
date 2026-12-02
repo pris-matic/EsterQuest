@@ -361,6 +361,129 @@ public sealed class FellowLabmateFreeRoamTests
         yield return new ExitPlayMode();
     }
 
+    [UnityTest]
+    public IEnumerator Room4GraphKeepsRandomRoutesOffTheEntireHeaterRail()
+    {
+        yield return new EnterPlayMode();
+        Scene original = SceneManager.GetActiveScene();
+        Scene room = SceneManager.CreateScene("Room 4 heater rail navigation test");
+        SceneManager.SetActiveScene(room);
+        var areaObject = new GameObject("Navigation area");
+        var railObject = new GameObject("Heater rail");
+        var heater = new GameObject("Heater carriage");
+        var labmate = new GameObject("Fellow labmate");
+        try
+        {
+            var area = areaObject.AddComponent<BoxCollider2D>();
+            area.isTrigger = true;
+            area.size = new Vector2(20f, 12f);
+            areaObject.AddComponent<FellowLabmateNavigationArea2D>()
+                .Configure(area, 0.5f, (1 << 0) | (1 << 3));
+            var rail = railObject.AddComponent<BoxCollider2D>();
+            rail.isTrigger = true;
+            rail.size = new Vector2(8f, 1.4f);
+            heater.AddComponent<BoxCollider2D>().size = new Vector2(1.8f, 1.2f);
+            heater.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            heater.AddComponent<PushableObject>();
+            heater.AddComponent<ReactionSetupHeaterCarriage2D>()
+                .Configure(null, rail, new Vector2(-3f, 0f), new Vector2(3f, 0f));
+
+            labmate.transform.position = new Vector2(0f, -4f);
+            labmate.AddComponent<BoxCollider2D>().size = Vector2.one;
+            labmate.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            labmate.AddComponent<AstarPath>();
+            labmate.AddComponent<Seeker>();
+            labmate.AddComponent<AIPath>();
+            var navigator = labmate.AddComponent<FellowLabmateAStarNavigator2D>();
+            Assert.That(navigator.ScanForScene(room), Is.True);
+            Assert.That(navigator.IsReachable(labmate.transform.position,
+                new Vector2(2f, 0f)), Is.False,
+                "The empty stretch of moving-heater rail must be excluded from random paths.");
+            Assert.That(navigator.IsReachable(labmate.transform.position,
+                new Vector2(5f, 3f)), Is.True,
+                "The labmate must still roam elsewhere in the chamber.");
+        }
+        finally
+        {
+            SceneManager.SetActiveScene(original);
+            Object.Destroy(labmate);
+            Object.Destroy(heater);
+            Object.Destroy(railObject);
+            Object.Destroy(areaObject);
+        }
+        yield return SceneManager.UnloadSceneAsync(room);
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
+    public IEnumerator LabmateMovesToNearbyClearFloorWhenRoom4HeaterOverlapsIt()
+    {
+        yield return new EnterPlayMode();
+        Scene original = SceneManager.GetActiveScene();
+        Scene room = SceneManager.CreateScene("Room 4 heater overlap test");
+        SceneManager.SetActiveScene(room);
+        var routeObject = new GameObject("Room 4 route");
+        var areaObject = new GameObject("Navigation area");
+        var railObject = new GameObject("Heater rail");
+        var heater = new GameObject("Heater carriage");
+        var labmate = new GameObject("Fellow labmate");
+        try
+        {
+            var routeBounds = routeObject.AddComponent<BoxCollider2D>();
+            routeBounds.isTrigger = true;
+            routeBounds.size = new Vector2(20f, 12f);
+            Transform entry = new GameObject("Entry").transform;
+            entry.SetParent(routeObject.transform);
+            var route = routeObject.AddComponent<FellowLabmateRoute2D>();
+            route.Configure("room4", "room4_level1", entry, routeBounds,
+                new[] { entry });
+            var area = areaObject.AddComponent<BoxCollider2D>();
+            area.isTrigger = true;
+            area.size = new Vector2(20f, 12f);
+            areaObject.AddComponent<FellowLabmateNavigationArea2D>()
+                .Configure(area, 0.5f, (1 << 0) | (1 << 3));
+            var rail = railObject.AddComponent<BoxCollider2D>();
+            rail.isTrigger = true;
+            rail.size = new Vector2(8f, 1.4f);
+            var heaterBody = heater.AddComponent<BoxCollider2D>();
+            heaterBody.size = new Vector2(1.8f, 1.2f);
+            heater.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            heater.AddComponent<PushableObject>();
+            heater.AddComponent<ReactionSetupHeaterCarriage2D>()
+                .Configure(null, rail, new Vector2(-3f, 0f), new Vector2(3f, 0f));
+
+            labmate.transform.position = new Vector2(-3f, 0f);
+            var labmateBody = labmate.AddComponent<BoxCollider2D>();
+            labmateBody.size = Vector2.one;
+            labmate.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            var follower = labmate.AddComponent<FellowLabmateFollower2D>();
+            var director = labmate.AddComponent<FellowLabmateDirector2D>();
+            Set(director, "currentRoute", route);
+            Set(director, "follower", follower);
+            Physics2D.SyncTransforms();
+            Assert.That(labmateBody.Distance(heaterBody).isOverlapped, Is.True);
+            typeof(FellowLabmateDirector2D).GetMethod("FixedUpdate", PrivateInstance)
+                .Invoke(director, null);
+            Physics2D.SyncTransforms();
+            Assert.That(labmateBody.Distance(heaterBody).isOverlapped, Is.False,
+                "A returning heater must not leave the labmate wedged inside it.");
+            Assert.That(Vector2.Distance(labmate.transform.position,
+                new Vector2(-3f, 0f)),
+                Is.LessThan(3f), "Recovery should be a small local displacement.");
+        }
+        finally
+        {
+            SceneManager.SetActiveScene(original);
+            Object.Destroy(labmate);
+            Object.Destroy(heater);
+            Object.Destroy(railObject);
+            Object.Destroy(areaObject);
+            Object.Destroy(routeObject);
+        }
+        yield return SceneManager.UnloadSceneAsync(room);
+        yield return new ExitPlayMode();
+    }
+
     private static void Set(object target, string field, object value)
     {
         typeof(FellowLabmateDirector2D).GetField(field, PrivateInstance)

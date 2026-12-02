@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -14,12 +15,11 @@ public static class EsterificationChambersSceneSetup
     private const string HubPath =
         "Assets/EsterQuest/Scenes/Rooms/IntroductionHub.unity";
     private const string RootName = "Room3-Esterification_Chambers";
-    private const float EntranceWidth = 6f;
-    private const float FirstChamberWidth = 23f;
-    private const float ChamberWidth = 29f;
-    private const float NorthEdge = 5f;
-    private const float SouthEdge = -17.75f;
-    private const float PuzzleContentShiftY = -6f;
+    private const float EntranceWidth = Room3LayoutGeometry.EntranceWidth;
+    private const float FirstChamberWidth = Room3LayoutGeometry.ChamberWidth;
+    private const float ChamberWidth = Room3LayoutGeometry.ChamberWidth;
+    private const float NorthEdge = Room3LayoutGeometry.NorthEdge;
+    private const float SouthEdge = Room3LayoutGeometry.SouthEdge;
     private const float FloorDepth = NorthEdge - SouthEdge;
     private const float FloorCenterY = (NorthEdge + SouthEdge) / 2f;
     private const float TotalWidth = EntranceWidth + FirstChamberWidth +
@@ -28,6 +28,7 @@ public static class EsterificationChambersSceneSetup
 
     private static Sprite square;
     private static Material squareMaterial;
+    private static (Sprite Neutral, Sprite Acid, Sprite Alcohol) structureHexagons;
 
     [MenuItem("Tools/EsterQuest/Room 3/Apply Esterification Chambers Setup")]
     public static void ApplyFromCommandLine()
@@ -57,15 +58,18 @@ public static class EsterificationChambersSceneSetup
 
             square = reference.sprite;
             squareMaterial = reference.sharedMaterial;
+            structureHexagons = LoadStructureHexagons();
             ReactionPuzzleDefinition[] puzzles = LoadDefinitions();
             Transform root = PrepareRoot(room);
             BuildEnvironment(root);
             BuildProgression(root, puzzles);
+            Room3StationArtSetup.Apply(room);
             BuildRoutes(root);
             BuildNavigation(root);
             RoomCameraZoneSceneSetup.ConfigureScene(room);
             Physics2D.SyncTransforms();
             Validate(room);
+            NpcSpriteArtSetup.ApplyScene(room);
             EditorSceneManager.MarkSceneDirty(room);
             EditorSceneManager.SaveScene(room);
             Debug.Log("Room 3 setup complete: entrance, three reaction " +
@@ -86,6 +90,14 @@ public static class EsterificationChambersSceneSetup
                 SceneManager.SetActiveScene(previous);
             }
         }
+    }
+
+    private static (Sprite Neutral, Sprite Acid, Sprite Alcohol) LoadStructureHexagons()
+    {
+        const string path = "Assets/EsterQuest/OwnAssets/Puzzles/hexagons.png";
+        Sprite[] tiles = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+        Sprite FindTile(string name) => tiles.Single(tile => tile.name == name);
+        return (FindTile("hexagons_0"), FindTile("hexagons_1"), FindTile("hexagons_2"));
     }
 
     private static ReactionPuzzleDefinition[] LoadDefinitions()
@@ -194,6 +206,17 @@ public static class EsterificationChambersSceneSetup
         Transform spawn = Child(entrance, "PlayerSpawn");
         spawn.position = new Vector3(3f, 0f, 0f);
         spawn.gameObject.tag = "PlayerSpawn";
+        Transform entranceDoor = Child(spawn, "EntranceDoorClosed");
+        entranceDoor.localPosition = new Vector3(-3f, 0f, 0f);
+        entranceDoor.localScale = new Vector3(1f, 2f, 1f);
+        SpriteRenderer doorVisual = GetOrAdd<SpriteRenderer>(entranceDoor.gameObject);
+        doorVisual.sprite = square;
+        doorVisual.sharedMaterial = squareMaterial;
+        doorVisual.color = new Color(0.65f, 0.3f, 0.12f);
+        doorVisual.sortingOrder = 8;
+        BoxCollider2D doorBody = GetOrAdd<BoxCollider2D>(entranceDoor.gameObject);
+        doorBody.isTrigger = false;
+        doorBody.size = Vector2.one;
         LevelManager entranceManager = GetOrAdd<LevelManager>(
             entrance.gameObject);
         Room3EntranceObjectiveState entranceObjective =
@@ -243,41 +266,25 @@ public static class EsterificationChambersSceneSetup
         Transform root, string name, int level,
         ReactionPuzzleDefinition definition, float left)
     {
-        float width = level == 1 ? FirstChamberWidth : ChamberWidth;
-        float layoutLeft = left - (level == 1 ? 1f : 0f);
-        float layoutRise = (level == 1 ? 1f : 0f) +
-            PuzzleContentShiftY;
-        float center = layoutLeft + width / 2f;
-        float workCenter = center + (level == 1 ? 1f : 0f);
+        float width = ChamberWidth;
+        float workCenter = left + 19f;
         Transform chamber = Child(root, name);
         ConfigureChamber(chamber, definition,
             new Vector2(left + 1.5f, 0f), width);
-        ScentHintBoard(chamber,
-            new Vector2(layoutLeft + width - 3f, NorthEdge),
-            level == 1
-                ? "Expected scent: fruity, sometimes solvent-like."
-                : level == 2
-                    ? "Expected scent: fruity, pear-like."
-                    : "Expected scent: wintergreen-like.",
-            $"disc_room3_scent_hint_level{level}");
+        StructureHintBoard(chamber,
+            new Vector2(left + 38f, NorthEdge), $"disc_room3_scent_hint_level{level}");
         ReactionPuzzleController controller = GetOrAdd<ReactionPuzzleController>(
             Child(chamber, "ReactionModel").gameObject);
 
         Transform movement = Child(chamber, "PushMovementBounds");
-        movement.position = new Vector3(center, 1.5f + layoutRise, 0f);
+        movement.position = new Vector3(left + width / 2f, -2f, 0f);
         BoxCollider2D movementBounds = GetOrAdd<BoxCollider2D>(movement.gameObject);
         movementBounds.isTrigger = true;
-        movementBounds.size = new Vector2(width - 2f, 12.8f);
+        movementBounds.size = new Vector2(width - 2f, 12f);
 
         if (definition.slots == null || definition.slots.Length != 2)
             throw new InvalidOperationException(
                 $"{definition.name} needs acid and alcohol input slots.");
-        int inputCount = definition.slots[0].acceptedComponentIds.Length +
-            definition.slots[1].acceptedComponentIds.Length;
-        float rowStart = layoutLeft + (level == 1 ? 2f : 4f);
-        float rowEnd = layoutLeft + width - (level == 1 ? 6f : 7f);
-        float rowSpacing = (rowEnd - rowStart) / (inputCount - 1);
-        int rowIndex = 0;
         var pushed = new List<ReactionPushToken>();
         var seenIds = new HashSet<string>(StringComparer.Ordinal);
         for (int roleIndex = 0; roleIndex < definition.slots.Length; roleIndex++)
@@ -294,16 +301,18 @@ public static class EsterificationChambersSceneSetup
                 if (component == null)
                     throw new InvalidOperationException(
                         $"{definition.name} lacks pushed input {componentId}.");
-                Vector2 position = new Vector2(
-                    rowStart + rowIndex++ * rowSpacing,
-                    2.5f + layoutRise);
+                float rowX = roleIndex == 0
+                    ? left + (accepted.Length == 1 ? 8f : 4.5f + index * 5f)
+                    : left + (accepted.Length == 2 ? 31.5f + index * 5f
+                        : 29f + index * 5f);
+                Vector2 position = new Vector2(rowX, 2f);
                 pushed.Add(PushToken(chamber, movementBounds, component,
                     position));
             }
         }
 
         Transform zoneObject = Child(chamber, "ReactionInputZone");
-        zoneObject.position = new Vector3(workCenter, -2f + layoutRise, 0f);
+        zoneObject.position = new Vector3(left + 21f, -3f, 0f);
         BoxCollider2D zoneCollider = GetOrAdd<BoxCollider2D>(zoneObject.gameObject);
         zoneCollider.isTrigger = true;
         zoneCollider.size = new Vector2(4f, 2.5f);
@@ -311,64 +320,182 @@ public static class EsterificationChambersSceneSetup
             new Color(0.35f, 0.83f, 0.88f, 0.22f), 0);
         TextMeshPro zoneLabel = Label(zoneObject, "StatusLabel",
             "Push one acid and one alcohol to the marked docks",
-            new Vector2(workCenter, -3.7f + layoutRise), 1.05f,
-            new Vector2(13f, 1f));
+            new Vector2(workCenter, 0f), 1.05f,
+            new Vector2(22f, 1f));
         ReactionCombinationZone zone = GetOrAdd<ReactionCombinationZone>(
             zoneObject.gameObject);
         zone.Configure(definition, zoneLabel);
+        zone.SetStructureAssemblyMode(true);
         InputDock(zoneObject, zone, definition.slots[0].slotId,
             "AcidDock", "ACID",
-            new Vector2(workCenter - 1f, -2f + layoutRise));
+            new Vector2(left + 6f, -3f));
         InputDock(zoneObject, zone, definition.slots[1].slotId,
             "AlcoholDock", "ALCOHOL",
-            new Vector2(workCenter + 1f, -2f + layoutRise));
+            new Vector2(left + 34f, -3f));
 
         ReactionTransformationPresenter presenter =
-            BuildPresenter(chamber, definition, workCenter, layoutRise);
-        ActionStation(chamber, controller, ReactionStationAction.RunModel,
-            new Vector2(layoutLeft + 3f, -1.5f + layoutRise));
-        ActionStation(chamber, controller, ReactionStationAction.Reset,
-            new Vector2(layoutLeft + 3f, -5f + layoutRise));
-        if (level == 3)
-            BuildMentor(chamber, new Vector2(left + 3f, 2.6f));
-
+            BuildPresenter(chamber, definition, left + 35f, -15.4f);
         controller.Configure(definition, Array.Empty<ReactionSlot>(), zone,
             presenter, Array.Empty<ReactionComponentToken>(),
             pushed.ToArray());
+        ReactionStructureBench2D bench = BuildStructureBench(chamber,
+            controller, zone, definition, workCenter, level);
+        controller.AttachStructureBench(bench);
+        ActionStation(chamber, controller, ReactionStationAction.RunModel,
+            new Vector2(left + 33f, -10.7f));
+        ActionStation(chamber, controller, ReactionStationAction.Reset,
+            new Vector2(left + 38f, -10.7f));
+        if (level == 3)
+            BuildMentor(chamber, new Vector2(TotalWidth - 4f, -3.4f));
         WireEntryObjective(chamber, definition, controller);
-        BuildCheckTable(chamber, controller, layoutLeft, width,
-            layoutRise);
+        BuildCheckTable(chamber, controller,
+            new Vector2(left + 39f, -6f));
         return chamber;
+    }
+
+    private static ReactionStructureBench2D BuildStructureBench(
+        Transform chamber, ReactionPuzzleController controller,
+        ReactionCombinationZone zone, ReactionPuzzleDefinition definition,
+        float center, int level)
+    {
+        Transform root = Child(chamber, "StructureAssemblyBench");
+        ReactionStructureBench2D bench = GetOrAdd<ReactionStructureBench2D>(
+            root.gameObject);
+        Label(root, "BenchTitle", level == 1
+                ? "BUILD ESTER"
+                : "BUILD ESTER + WATER",
+            new Vector2(center, -2f), 1f,
+            new Vector2(18f, 1f));
+        TextMeshPro acidWhole = Label(root, "WholeAcid",
+            "WHOLE ACID\nAWAITING CART",
+            new Vector2(center - 13f, -5.2f), 1f,
+            new Vector2(7f, 1.8f));
+        TextMeshPro alcoholWhole = Label(root, "WholeAlcohol",
+            "WHOLE ALCOHOL\nAWAITING CART",
+            new Vector2(center + 15f, -5.2f), 1f,
+            new Vector2(7f, 1.8f));
+        TextMeshPro status = Label(root, "AssemblyStatus",
+            "Dock either reactant to reveal its own parts.",
+            new Vector2(center, -4.6f), 1f,
+            new Vector2(18f, 1.2f));
+        TextMeshPro runStatus = Label(root, "RunStatus",
+            "Dock either reactant to reveal its own parts.",
+            new Vector2(center + 14f, -19.2f), 1f,
+            new Vector2(11f, 1.8f));
+        TextMeshPro carriedPiece = Label(root, "CarriedPiece",
+            string.Empty, new Vector2(center, -3.3f), 1f,
+            new Vector2(10f, 1.2f));
+        Label(root, "AcidTrayHeading", "ACID PARTS · E TO SELECT",
+            new Vector2(center - 13f, -6.9f), 1f,
+            new Vector2(13f, 0.9f));
+        Label(root, "AlcoholTrayHeading", "ALCOHOL PARTS · E TO SELECT",
+            new Vector2(center + 12f, -6.9f), 1f,
+            new Vector2(13f, 0.9f));
+        var pieceControls = new ReactionStructureWorldControl2D[(int)ReactionStructurePieceRole.AlcoholSide + 1];
+        for (int index = 0; index < pieceControls.Length; index++)
+        {
+            var role = (ReactionStructurePieceRole)index;
+            bool acidRole = role <= ReactionStructurePieceRole.PhenolicOH;
+            int sideIndex = acidRole ? (int)role : (int)role - 4;
+            Vector2 at = acidRole
+                ? role == ReactionStructurePieceRole.PhenolicOH
+                    ? new Vector2(center - 13f, -10.7f)
+                    : new Vector2(center - 15f + sideIndex * 3f, -8.6f)
+                : new Vector2(center + 9f + sideIndex * 3f, -8.6f);
+            pieceControls[(int)role] = StructureControl(root, bench,
+                "LooseGroup_" + role, ReactionStructureControlKind.Piece,
+                (int)role, at, "?", acidRole
+                    ? new Color(0.90f, 0.65f, 0.48f)
+                    : new Color(0.54f, 0.77f, 0.91f),
+                new Vector2(2.35f, 1.65f));
+        }
+        Label(root, "EsterHeading", level == 1
+                ? "ESTER LINK"
+                : level == 2 ? "MATCH TARGET" : "NO TARGET",
+            new Vector2(center, -5.8f), 1f,
+            new Vector2(11f, 1f));
+        Transform diagramRoot = Child(root, "MoleculeDiagram");
+        diagramRoot.position = new Vector3(center, Room3StationArtSetup.AssemblyY, 0f);
+        ReactionStructureDiagram2D diagram =
+            GetOrAdd<ReactionStructureDiagram2D>(diagramRoot.gameObject);
+        diagram.Configure(squareMaterial, null, structureHexagons.Neutral,
+            structureHexagons.Acid, structureHexagons.Alcohol);
+        var sockets = new List<ReactionStructureWorldControl2D>();
+        var layout = new ReactionStructureDiagramLayout(null);
+        for (int index = 0; index <= (int)ReactionStructureSocket.WaterH; index++)
+        {
+            var socket = (ReactionStructureSocket)index;
+            if (socket == ReactionStructureSocket.ProductPhenolicOH && level != 3)
+                continue;
+            Vector2 position = diagramRoot.TransformPoint(layout.CenterAt(socket));
+            sockets.Add(StructureControl(root, bench,
+                "Socket_" + socket, ReactionStructureControlKind.Socket,
+                (int)socket, position,
+                "+", socket == ReactionStructureSocket.WaterOH ||
+                    socket == ReactionStructureSocket.WaterH
+                    ? new Color(0.35f, 0.73f, 0.76f, 0.45f)
+                    : new Color(0.42f, 0.71f, 0.49f, 0.45f),
+                new Vector2(0.65f, 0.65f)));
+        }
+        Label(root, "WaterHeading", level == 1
+                ? "WATER FORMS FROM ACID OH + ALCOHOL H"
+                : "WATER · ACCOUNT FOR THE REMOVED OH AND H",
+            new Vector2(center, -14.55f), 1f,
+            new Vector2(17f, 1f));
+        bench.Configure(zone, definition, controller, status, runStatus,
+            carriedPiece, level, acidWhole,
+            alcoholWhole, pieceControls, sockets.ToArray(), diagram);
+        return bench;
+    }
+
+    private static ReactionStructureWorldControl2D StructureControl(
+        Transform parent, ReactionStructureBench2D bench, string name,
+        ReactionStructureControlKind kind, int index,
+        Vector2 position, string caption, Color color, Vector2 size)
+    {
+        Transform root = Child(parent, name);
+        root.position = position;
+        BoxCollider2D trigger = GetOrAdd<BoxCollider2D>(root.gameObject);
+        trigger.isTrigger = true;
+        trigger.size = size + new Vector2(0.3f, 0.3f);
+        SpriteRenderer tile = Visual(root, "Tile", size, color, 5);
+        TextMeshPro label = Label(root, "Caption", caption, position,
+            kind == ReactionStructureControlKind.Socket ? 0.35f : 1f,
+            size - new Vector2(0.2f, 0.1f));
+        ReactionStructureWorldControl2D control =
+            GetOrAdd<ReactionStructureWorldControl2D>(root.gameObject);
+        control.Configure(bench, kind, index, label, tile, color);
+        return control;
     }
 
     private static ReactionTransformationPresenter BuildPresenter(
         Transform chamber, ReactionPuzzleDefinition definition,
-        float center, float layoutRise)
+        float center, float shelfY)
     {
         Transform output = Child(chamber, "OutputShelf");
-        Box(output, "Shelf", new Vector2(center, -5.5f + layoutRise),
+        Box(output, "Shelf", new Vector2(center, shelfY),
             new Vector2(10f, 0.5f), new Color(0.48f, 0.60f, 0.68f), 3,
             true);
         Label(output, "ShelfLabel", "ESTER + WATER OUTPUT",
-            new Vector2(center, -4.5f + layoutRise), 1.1f,
+            new Vector2(center, shelfY + 1.7f), 1.1f,
             new Vector2(10f, 1f));
         Transform presenterObject = Child(output, "Transformation");
         ReactionTransformationPresenter presenter = GetOrAdd<
             ReactionTransformationPresenter>(presenterObject.gameObject);
         TextMeshPro note = Label(presenterObject, "RepresentationNote",
-            string.Empty, new Vector2(center, -7.1f + layoutRise), 1f,
-            new Vector2(20f, 1f));
+            string.Empty, new Vector2(center - 2f, shelfY - 2.2f), 1f,
+            new Vector2(14f, 1.8f));
         TextMeshPro acidFragment = Label(presenterObject,
             "AcidFragmentLabel", string.Empty,
-            new Vector2(center - 5.5f, -2.8f + layoutRise), 1f,
+            new Vector2(center - 7f, shelfY + 2.9f), 1f,
             new Vector2(5f, 0.8f));
         TextMeshPro alcoholFragment = Label(presenterObject,
             "AlcoholFragmentLabel", string.Empty,
-            new Vector2(center, -2.8f + layoutRise), 1f,
+            new Vector2(center - 2f, shelfY + 2.9f), 1f,
             new Vector2(5f, 0.8f));
         TextMeshPro retainedGroup = Label(presenterObject,
             "RetainedGroupLabel", string.Empty,
-            new Vector2(center + 5.5f, -2.8f + layoutRise), 1f,
+            new Vector2(center + 3f, shelfY + 2.9f), 1f,
             new Vector2(5f, 0.8f));
         ReactionTransformationDefinition target = definition.TargetRecipe;
         if (target == null || target.productComponentIds.Length != 2)
@@ -382,28 +509,28 @@ public static class EsterificationChambersSceneSetup
             Transform model = Child(presenterObject,
                 index == 0 ? "EsterSampleTemplate" : "WaterOutput");
             model.position = new Vector3(center - 2.5f + index * 5f,
-                -4.5f + layoutRise, 0f);
+                shelfY + 0.8f, 0f);
             Visual(model, "Box", new Vector2(1.5f, 1.5f),
                 new Color(0.3f, 0.72f, 0.38f), 6);
             SolidBody(model, new Vector2(1.5f, 1.5f));
             Label(model, "NameLabel",
                 product.displayName + "\n" + product.formula,
-                new Vector2(model.position.x, -6f + layoutRise), 1.15f,
+                new Vector2(model.position.x, shelfY - 1.3f), 1.15f,
                 new Vector2(5f, 1.2f));
             visuals[index] = model.gameObject;
         }
         Transform leftovers = Child(presenterObject, "LeftoverReactantCues");
         Color fadedReactant = new Color(0.43f, 0.49f, 0.52f, 0.48f);
         Box(leftovers, "AcidSilhouette",
-            new Vector2(center - 5f, -5f + layoutRise),
+            new Vector2(center - 5f, shelfY + 0.5f),
             new Vector2(1.1f, 1.1f),
             fadedReactant, 4, false);
         Box(leftovers, "AlcoholSilhouette",
-            new Vector2(center - 2f, -5f + layoutRise),
+            new Vector2(center - 2f, shelfY + 0.5f),
             new Vector2(1.1f, 1.1f),
             fadedReactant, 4, false);
         Label(leftovers, "CueLabel", "SOME REACTANTS MAY REMAIN",
-            new Vector2(center - 3.5f, -8.5f + layoutRise), 1f,
+            new Vector2(center - 3.5f, shelfY - 2.5f), 1f,
             new Vector2(12f, 0.9f));
         leftovers.gameObject.SetActive(false);
         presenter.Configure(note, visuals, leftovers.gameObject,
@@ -412,12 +539,10 @@ public static class EsterificationChambersSceneSetup
     }
 
     private static void BuildCheckTable(Transform chamber,
-        ReactionPuzzleController controller, float left, float width,
-        float layoutRise)
+        ReactionPuzzleController controller, Vector2 position)
     {
         Transform table = Child(chamber, "SeniorChemistB_CheckTable");
-        table.position = new Vector3(left + width - 3f,
-            3f + layoutRise, 0f);
+        table.position = position;
         BoxCollider2D reach = GetOrAdd<BoxCollider2D>(table.gameObject);
         reach.isTrigger = true;
         reach.size = new Vector2(3f, 3f);
@@ -490,11 +615,11 @@ public static class EsterificationChambersSceneSetup
         paths[0] = new ChemistTravelRoute { waypoints =
             new[] {
                 Waypoint(firstPath, "LeaveEntrance", 4.5f, 1.5f),
-                Waypoint(firstPath, "EnterLevel1", 11f, 1.5f),
+                Waypoint(firstPath, "EnterLevel1", EntranceWidth + 2f, 0f),
                 Waypoint(firstPath, "CrossLevel1",
-                    positions[0].position.x - 3f, 1.5f),
+                    positions[0].position.x + 1f, 0f),
                 Waypoint(firstPath, "BesideTable",
-                    positions[0].position.x - 3f, 1.5f),
+                    positions[0].position.x + 1f, positions[0].position.y),
                 positions[0]
             } };
         for (int destination = 1; destination < paths.Length; destination++)
@@ -505,13 +630,15 @@ public static class EsterificationChambersSceneSetup
             Transform path = Child(pathRoot, "ToTable" + (destination + 1));
             paths[destination] = new ChemistTravelRoute { waypoints =
                 new[] {
-                    Waypoint(path, "LeaveTable", divider - 1.125f, 1.5f),
-                    Waypoint(path, "Approach", divider - 1.125f, 0f),
+                    Waypoint(path, "LeaveTable", divider - 2f,
+                        positions[destination - 1].position.y),
+                    Waypoint(path, "Approach", divider - 2f, 0f),
                     Waypoint(path, "Door", divider, 0f),
                     Waypoint(path, "BeyondDoor", divider + 1.5f, 0f),
-                    Waypoint(path, "ClearInputs", divider + 1.5f, 1.5f),
-                    Waypoint(path, "TableApproach", targetX - 3f, 1.5f),
-                    Waypoint(path, "BesideTable", targetX - 3f, 1.5f),
+                    Waypoint(path, "ClearInputs", divider + 1.5f, 0f),
+                    Waypoint(path, "TableApproach", targetX + 2f, 0f),
+                    Waypoint(path, "BesideTable", targetX + 2f,
+                        positions[destination].position.y),
                     positions[destination]
                 } };
         }
@@ -535,23 +662,20 @@ public static class EsterificationChambersSceneSetup
         return point;
     }
 
-    private static void ScentHintBoard(Transform parent,
-        Vector2 position, string message, string journalEntryId)
+    private static void StructureHintBoard(Transform parent,
+        Vector2 position, string journalEntryId)
     {
         Transform board = Child(parent, "ScentHintBoard");
         board.position = position;
         BoxCollider2D solid = GetOrAdd<BoxCollider2D>(board.gameObject);
         solid.isTrigger = false;
         solid.size = new Vector2(1.2f, 0.7f);
-        Visual(board, "Box", solid.size,
+        SpriteRenderer face = Visual(board, "Box", solid.size,
             new Color(0.28f, 0.56f, 0.68f), 4);
-        Label(board, "Title", "S",
+        TextMeshPro title = Label(board, "Title", "S",
             position, 0.65f, new Vector2(1.2f, 0.7f));
-        InteractableObject interactable = GetOrAdd<InteractableObject>(
-            board.gameObject);
-        SetString(interactable, "promptText", "Press E to read scent note");
-        SetString(interactable, "interactionMessage", message);
-        SetString(interactable, "journalEntryId", journalEntryId);
+        RoomHintBoard2D.ApplySharedArt(face, title.transform);
+        RoomHintBoard2D.ConfigureDiscoveryBoard(board.gameObject, journalEntryId);
     }
 
     private static void ConfigureChamber(
@@ -748,16 +872,11 @@ public static class EsterificationChambersSceneSetup
                 : new Color(0.65f, 0.63f, 0.3f), 5);
         Label(station, "ActionLabel",
             action == ReactionStationAction.RunModel
-                ? "HEATER" : "RESET",
+                ? "RUN MODEL" : "RESET",
             position + new Vector2(0f, -1.3f), 1.2f,
             new Vector2(4f, 1.5f));
-        TextMeshPro heaterState = action == ReactionStationAction.RunModel
-            ? Label(station, "HeaterStateLabel", "Heater: OFF",
-                position + new Vector2(0f, 1.15f), 1f,
-                new Vector2(4f, 0.8f))
-            : null;
         GetOrAdd<ReactionPuzzleActionStation>(station.gameObject)
-            .Configure(controller, action, playerThought, heaterState);
+            .Configure(controller, action, playerThought);
     }
 
     private static void BuildMentor(Transform chamber, Vector2 position)
@@ -815,25 +934,23 @@ public static class EsterificationChambersSceneSetup
         Transform routes = Child(root, "Stage3_FellowLabmate_Routes");
         Route(routes, "room3_level0", 2f, -5.5f,
             EntranceWidth - 1.5f);
+        // Start the south lanes beyond each chamber's furniture group.
+        float[] laneStartOffsets = { 8.5f, 14.5f, 18f };
         for (int level = 1; level <= 3; level++)
         {
             float chamberLeft = level == 1 ? EntranceWidth :
                 EntranceWidth + FirstChamberWidth +
                 (level - 2) * ChamberWidth;
-            if (level == 1)
-                chamberLeft -= 1f;
-            float chamberWidth = level == 1 ? FirstChamberWidth :
-                ChamberWidth;
             Route(routes, $"room3_level{level}",
-                chamberLeft + 2.5f,
-                -14.25f,
-                chamberLeft + chamberWidth - 2.5f);
+                chamberLeft + laneStartOffsets[level - 1],
+                -18f,
+                chamberLeft + 32f);
         }
     }
 
     private static void Route(
         Transform root, string levelId,
-        float left, float y, float right)
+        float left, float y, float right, float height = 4f)
     {
         Transform route = Child(root, "Route_" + levelId);
         Transform entry = Child(route, "CompanionEntry");
@@ -843,7 +960,7 @@ public static class EsterificationChambersSceneSetup
         BoxCollider2D bounds =
             GetOrAdd<BoxCollider2D>(boundsObject.gameObject);
         bounds.isTrigger = true;
-        bounds.size = new Vector2(right - left + 2f, 4f);
+        bounds.size = new Vector2(right - left + 2f, height);
         Transform first = Child(route, "Waypoint_1");
         Transform second = Child(route, "Waypoint_2");
         first.position = new Vector3(left + 0.5f, y, 0f);

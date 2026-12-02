@@ -70,6 +70,10 @@ internal static class Stage1NpcSceneSetup
                 sampleSquare.sprite,
                 sampleSquare.sharedMaterial);
 
+            NpcSpriteArtSetup.ApplyScene(bootstrap);
+            NpcSpriteArtSetup.ApplyScene(introductionHub);
+            NpcSpriteArtSetup.ApplyScene(functionalGroupHall);
+
             EditorSceneManager.SaveScene(bootstrap);
             EditorSceneManager.SaveScene(introductionHub);
             EditorSceneManager.SaveScene(functionalGroupHall);
@@ -230,17 +234,32 @@ internal static class Stage1NpcSceneSetup
         patrol.Configure(new[] { leftWaypoint, rightWaypoint }, 1.2f);
         EditorUtility.SetDirty(patrol);
 
-        ConfigureNpc(
+        GameObject chemistB = ConfigureNpc(
             placeholderRoot,
             "SeniorChemist_B_Placeholder",
             "Senior Chemist B",
             "At the chemical table",
             "senior_chemist_b",
-            new Vector3(25.7f, 3.5f, 0f),
+            new Vector3(26.61f, 7.05f, 0f),
             new Color(0.28f, 0.68f, 0.24f),
             squareSprite,
             squareMaterial
         );
+        ConfigureIdleFacing(chemistB, NpcSpriteAnimator2D.Direction.Down);
+
+        SpriteRenderer table = FindGameObject(scene, "ChemicalTableTop")
+            ?.GetComponent<SpriteRenderer>();
+        if (table != null)
+        {
+            SpriteRenderer body = chemistB.transform.Find("Body_Box")
+                .GetComponent<SpriteRenderer>();
+            Undo.RecordObject(body, "Layer Senior Chemist B behind the chemical table");
+            body.sortingOrder = table.sortingOrder - 1;
+
+            Transform label = chemistB.transform.Find("NPC_Label");
+            Undo.RecordObject(label, "Position label below the chemical table");
+            label.localPosition = new Vector3(0f, -2.75f, 0f);
+        }
 
         ConfigureNpc(
             placeholderRoot,
@@ -254,19 +273,28 @@ internal static class Stage1NpcSceneSetup
             squareMaterial
         );
 
-        ConfigureNpc(
+        GameObject chemistD = ConfigureNpc(
             placeholderRoot,
             "SeniorChemist_D_Placeholder",
             "Senior Chemist D",
             "Checking sample records",
             "senior_chemist_d",
-            new Vector3(18.5f, 3.5f, 0f),
+            new Vector3(16.5f, 3.45f, 0f),
             new Color(0.55f, 0.38f, 0.73f),
             squareSprite,
             squareMaterial
         );
+        ConfigureIdleFacing(chemistD, NpcSpriteAnimator2D.Direction.Up);
 
         EditorSceneManager.MarkSceneDirty(scene);
+    }
+
+    private static void ConfigureIdleFacing(GameObject npc,
+        NpcSpriteAnimator2D.Direction direction)
+    {
+        NpcSpriteAnimator2D animator = GetOrAddComponent<NpcSpriteAnimator2D>(npc);
+        Undo.RecordObject(animator, "Set NPC idle facing");
+        animator.ConfigureIdleFacing(direction);
     }
 
     private static void ConfigureFunctionalGroupHall(

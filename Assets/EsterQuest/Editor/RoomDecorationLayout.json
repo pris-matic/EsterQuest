@@ -1,0 +1,4132 @@
+{
+  "rooms": [
+    {
+      "number": 1,
+      "scene": "IntroductionHub",
+      "clusters": [
+        {
+          "name": "TeachingStorage",
+          "x": 16.5,
+          "y": 5.25,
+          "parts": [
+            {
+              "sprite": "varietyAssets_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "DemonstrationBench",
+          "x": 19.3,
+          "y": -7.4,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": -0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": -1.64494,
+              "y": 0.42225,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_1",
+              "x": -0.56629,
+              "y": 0.42225,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_2",
+              "x": 0.51236,
+              "y": 0.42225,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.59101,
+              "y": 0.3695,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "RecordsBench",
+          "x": 42.3,
+          "y": -2.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.624,
+              "y": 0.426,
+              "scale": 5.52,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.636,
+              "y": 0.456,
+              "scale": 5.225,
+              "order": -7
+            },
+            {
+              "sprite": "backgroundAssets_7",
+              "x": 0,
+              "y": -0.0285,
+              "scale": 5.7,
+              "order": -6
+            }
+          ],
+          "solid": true
+        },
+        {
+          "name": "PreparationSideCounter",
+          "x": 44,
+          "y": 0.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 0.0,
+              "y": 0.81,
+              "scale": 3.96,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.0,
+              "y": -0.072,
+              "scale": 3.96,
+              "order": -7
+            }
+          ],
+          "solid": true
+        },
+        {
+          "name": "WallRecords",
+          "x": 43,
+          "y": 5.25,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.68,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.05,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.63,
+              "y": -0.08,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "WestToolCounter",
+          "x": 16.5,
+          "y": -3.8,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": 0.0,
+              "y": 0.81,
+              "scale": 3.96,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": -0.072,
+              "scale": 3.96,
+              "order": -7
+            }
+          ],
+          "solid": true
+        },
+        {
+          "name": "SouthBalanceBench",
+          "x": 23.67,
+          "y": -7.4,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -0.66,
+              "y": 0.456,
+              "scale": 3.91875,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.66,
+              "y": 0.39,
+              "scale": 4.8,
+              "order": -7
+            },
+            {
+              "sprite": "backgroundAssets_7",
+              "x": 0,
+              "y": -0.0285,
+              "scale": 5.7,
+              "order": -6
+            }
+          ],
+          "solid": true
+        },
+        {
+          "name": "EastFireExtinguisher",
+          "x": 40.7,
+          "y": 7.7,
+          "parts": [
+            {
+              "sprite": "tinyAssets_20",
+              "x": 0,
+              "y": 0,
+              "scale": 4,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "NorthSupplyShelf",
+          "x": 22,
+          "y": 5.25,
+          "parts": [
+            {
+              "sprite": "moreFurniture_11",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.6
+            }
+          ]
+        },
+        {
+          "name": "NorthReferenceShelf",
+          "x": 30.2,
+          "y": 5.25,
+          "parts": [
+            {
+              "sprite": "varietyAssets_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "HubWallCabinet",
+          "x": 29.2,
+          "y": 9.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_1",
+              "x": 0,
+              "y": 0,
+              "scale": 4.7,
+              "order": -13
+            },
+            {
+              "sprite": "moreFurniture_24",
+              "x": 2.3,
+              "y": 0.04,
+              "scale": 4.2,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "HubWallShelf",
+          "x": 42.6,
+          "y": 9.4,
+          "parts": [
+            {
+              "sprite": "moreFurniture_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "SouthBalanceStool",
+          "x": 24.85,
+          "y": -8.68,
+          "parts": [
+            {
+              "sprite": "moreFurniture_20",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -8,
+              "floorDepth": 0.31
+            }
+          ]
+        },
+        {
+          "name": "CenterReferenceBench",
+          "x": 27.96,
+          "y": -1.94,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0,
+              "y": 0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_6",
+              "x": -2.731,
+              "y": 0.428,
+              "scale": 3.09737,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -1.0404,
+              "y": 0.428,
+              "scale": 3.67812,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.0729,
+              "y": 0.4115,
+              "scale": 4.8356,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 2.6985,
+              "y": 0.45372,
+              "scale": 4.4755,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "WestMiddleToolBench",
+          "x": 27.96,
+          "y": -5.25,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0,
+              "y": 0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -2.731,
+              "y": 0.428,
+              "scale": 4.20357,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -1.1379,
+              "y": 0.428,
+              "scale": 4.20357,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.8616,
+              "y": 0.44755,
+              "scale": 4.5784,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 2.6985,
+              "y": 0.428,
+              "scale": 4.52692,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "NorthGlasswareBench",
+          "x": 19.8,
+          "y": 5.7,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.52,
+              "y": 0.43,
+              "scale": 4.35,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.58,
+              "y": 0.44,
+              "scale": 4.25,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "HubTeachingRack",
+          "x": 33.66,
+          "y": 5.25,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "HubReferenceCabinet",
+          "x": 36.45,
+          "y": 5.17,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "HubTeachingWallShelf",
+          "x": 22.45,
+          "y": 9.4,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scene": "FunctionalGroupHall",
+      "clusters": [
+        {
+          "name": "Bay1RecordsBench",
+          "x": 17.2,
+          "y": 19.15,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.624,
+              "y": 0.426,
+              "scale": 5.52,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.636,
+              "y": 0.456,
+              "scale": 5.225,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthStorage",
+          "x": 16.9,
+          "y": 49.2,
+          "parts": [
+            {
+              "sprite": "varietyAssets_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2SideCounter",
+          "x": 30.3,
+          "y": 47.6,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 0.0,
+              "y": 0.81,
+              "scale": 3.96,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.0,
+              "y": -0.072,
+              "scale": 3.96,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3NorthStorage",
+          "x": 49.7,
+          "y": 47.2,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.72,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.03,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SideCounter",
+          "x": 54.4,
+          "y": 43.8,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": 0.81,
+              "scale": 3.96,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.0,
+              "y": -0.072,
+              "scale": 3.96,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryWallRecords",
+          "x": 53.2,
+          "y": 29.2,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.68,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.05,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.63,
+              "y": -0.08,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryBareBench",
+          "x": 52,
+          "y": 19.15,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.624,
+              "y": 0.426,
+              "scale": 5.52,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.636,
+              "y": 0.456,
+              "scale": 5.225,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthToolBench",
+          "x": 30.5,
+          "y": 19.15,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -0.66,
+              "y": 0.456,
+              "scale": 3.91875,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.66,
+              "y": 0.39,
+              "scale": 4.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2WestSafety",
+          "x": 15.18,
+          "y": 43.2,
+          "parts": [
+            {
+              "sprite": "tinyAssets_20",
+              "x": 0,
+              "y": 0,
+              "scale": 4,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthRecords",
+          "x": 16.5,
+          "y": 36.15,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.0,
+              "y": 0.81,
+              "scale": 3.96,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": -0.072,
+              "scale": 3.96,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1CenterStudyBench",
+          "x": 25.95,
+          "y": 24.29,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_6",
+              "x": -1.71074,
+              "y": 0.412,
+              "scale": 2.98158,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.58894,
+              "y": 0.37588,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.53285,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 1.65465,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2CenterReferenceBench",
+          "x": 23,
+          "y": 44.4,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.64,
+              "y": 0.403,
+              "scale": 5.067,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.64,
+              "y": 0.454,
+              "scale": 5.067,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3CenterSafetyBench",
+          "x": 46.8,
+          "y": 41.48,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": -0.64,
+              "y": 0.458,
+              "scale": 4.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.64,
+              "y": 0.454,
+              "scale": 5.067,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryDemonstrationAnalyzer",
+          "x": 38.6,
+          "y": 30.35,
+          "parts": [
+            {
+              "sprite": "analyzersTwo_0",
+              "x": 0,
+              "y": 0,
+              "scale": 3.61,
+              "order": -8,
+              "floorDepth": 0.7
+            },
+            {
+              "sprite": "analyzersTwo_1",
+              "x": 0,
+              "y": 0,
+              "scale": 3.61,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryCenterBalanceBench",
+          "x": 49,
+          "y": 29.7,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -0.64,
+              "y": 0.456,
+              "scale": 3.91875,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.64,
+              "y": 0.403,
+              "scale": 5.067,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "HallWallCabinet",
+          "x": 29.8,
+          "y": 51.05,
+          "parts": [
+            {
+              "sprite": "moreFurniture_10",
+              "x": 0,
+              "y": 0,
+              "scale": 5.5,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "HallWallShelf",
+          "x": 50.2,
+          "y": 50.8,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "HallWallVent",
+          "x": 32.66,
+          "y": 51.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_2",
+              "x": 0,
+              "y": 0,
+              "scale": 4.7,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "EntryPreparationBench",
+          "x": 42.35,
+          "y": 28.35,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0,
+              "y": 0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_6",
+              "x": -2.731,
+              "y": 0.428,
+              "scale": 3.09737,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -1.0404,
+              "y": 0.428,
+              "scale": 3.67812,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.0729,
+              "y": 0.4115,
+              "scale": 4.8356,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 2.6985,
+              "y": 0.45372,
+              "scale": 4.4755,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryReadingBench",
+          "x": 42.35,
+          "y": 23.95,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0,
+              "y": 0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": -2.7635,
+              "y": 0.44138,
+              "scale": 4.6812,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -1.0566,
+              "y": 0.4218,
+              "scale": 4.8356,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_8",
+              "x": 1.0241,
+              "y": 0.43134,
+              "scale": 4.4755,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 2.7797,
+              "y": 0.4218,
+              "scale": 4.9385,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "EntryEastSupplyLocker",
+          "x": 53.22,
+          "y": 25.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_5",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.59
+            }
+          ]
+        },
+        {
+          "name": "Bay1WestStorage",
+          "x": 27.98,
+          "y": 19.72,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "HallFormulaWallShelf",
+          "x": 22.1,
+          "y": 50.92,
+          "parts": [
+            {
+              "sprite": "moreFurniture_0",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay3NorthSupplyRack",
+          "x": 53.16,
+          "y": 47.21,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "EntryLowerSupplyCabinet",
+          "x": 53.4,
+          "y": 23.03,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthWallGlassCabinet",
+          "x": 20.05,
+          "y": 33.46,
+          "parts": [
+            {
+              "sprite": "moreFurniture_10",
+              "x": 0,
+              "y": 0,
+              "scale": 5.1,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthWallNotebookShelf",
+          "x": 30.44,
+          "y": 33.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.45,
+              "order": -8
+            },
+            {
+              "sprite": "moreFurniture_14",
+              "x": 0.35,
+              "y": 0.54,
+              "scale": 3.1,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthGlasswareBench",
+          "x": 19.9,
+          "y": 29.72,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.75,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.69,
+              "y": 0.43,
+              "scale": 4.15,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.52,
+              "y": 0.41,
+              "scale": 3.95,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1WestSideCabinet",
+          "x": 15.53,
+          "y": 29.68,
+          "parts": [
+            {
+              "sprite": "moreFurniture_8",
+              "x": 0,
+              "y": 0,
+              "scale": 5.55,
+              "order": -8,
+              "floorDepth": 0.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "scene": "EsterificationChambers",
+      "clusters": [
+        {
+          "name": "Bay1NorthToolStorage",
+          "x": 18.8,
+          "y": 3.12,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthBench",
+          "x": 3.27,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "moreFurniture_12",
+              "x": 0,
+              "y": 0,
+              "scale": 6,
+              "order": -8,
+              "floorDepth": 0.74
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.45,
+              "y": 0.51,
+              "scale": 4.55,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.43,
+              "y": 0.39,
+              "scale": 4.0,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthRecords",
+          "x": 66.7,
+          "y": 3.16,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.68,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.05,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.63,
+              "y": -0.08,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3NorthStorage",
+          "x": 103.1,
+          "y": 3.2,
+          "parts": [
+            {
+              "sprite": "varietyAssets_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthPreparation",
+          "x": 26.15,
+          "y": 3.05,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.66,
+              "y": 0.4685,
+              "scale": 4.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.58,
+              "y": 0.4815,
+              "scale": 4.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1GlasswareTable",
+          "x": 17.4,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": -1.58,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_5",
+              "x": -0.68,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.26,
+              "y": 0.41925,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_8",
+              "x": 1.37,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SampleStorage",
+          "x": 34.48,
+          "y": -14.54,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 4.8,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_11",
+              "x": -0.95,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_13",
+              "x": -0.37,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_12",
+              "x": 0.64,
+              "y": -0.21,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 1.19,
+              "y": -0.24,
+              "scale": 4.1,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthSupplyShelf",
+          "x": 73.57,
+          "y": 3.23,
+          "parts": [
+            {
+              "sprite": "moreFurniture_5",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.59
+            }
+          ]
+        },
+        {
+          "name": "Bay2ComparisonTable",
+          "x": 63.25,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_6",
+              "x": -0.65,
+              "y": 0.456,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.65,
+              "y": 0.5445,
+              "scale": 4.5,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2TrayTable",
+          "x": 87.02,
+          "y": -14.8,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_23",
+              "x": 0.0,
+              "y": 0.729,
+              "scale": 3.564,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_15",
+              "x": 0.0,
+              "y": -0.0648,
+              "scale": 3.564,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3NorthRecordsBench",
+          "x": 111.6,
+          "y": 3.06,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": -1.59,
+              "y": 0.43725,
+              "scale": 4.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_7",
+              "x": -0.92,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.76,
+              "y": 0.41,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": 1.63,
+              "y": 0.412,
+              "scale": 3.54062,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SamplePreparation",
+          "x": 108.31,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -0.68,
+              "y": 0.456,
+              "scale": 4.47857,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.58,
+              "y": 0.4755,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "ChamberOneWallCabinet",
+          "x": 26.52,
+          "y": 4.72,
+          "parts": [
+            {
+              "sprite": "moreFurniture_4",
+              "x": 0,
+              "y": 0,
+              "scale": 5.3,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "ChamberTwoWallShelf",
+          "x": 65.5,
+          "y": 4.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_0",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "ChamberThreeWallCabinet",
+          "x": 111.7,
+          "y": 4.72,
+          "parts": [
+            {
+              "sprite": "moreFurniture_16",
+              "x": 0,
+              "y": 0,
+              "scale": 5.3,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "WestSolventCabinet",
+          "x": 1.2,
+          "y": -14.54,
+          "parts": [
+            {
+              "sprite": "moreFurniture_8",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthWorktableChair",
+          "x": 2.75,
+          "y": -16.02,
+          "parts": [
+            {
+              "sprite": "moreFurniture_21",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -8,
+              "floorDepth": 0.37
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareCabinet",
+          "x": 2.62,
+          "y": -11.58,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareBench",
+          "x": 9.38,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.5153,
+              "y": 0.43082,
+              "scale": 4.4072,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.5051,
+              "y": 0.4457,
+              "scale": 4.1596,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5942,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.545,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1IslandRearCabinet",
+          "x": 13.37,
+          "y": -14.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_7",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthPreparationBench",
+          "x": 56.0,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -3.516,
+              "y": 0.42825,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": -1.85817,
+              "y": 0.44925,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.04532,
+              "y": 0.45935,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 1.76752,
+              "y": 0.42825,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_2",
+              "x": 3.58037,
+              "y": 0.44925,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SouthPreparationBench",
+          "x": 98.15,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "roomTeachingIsland",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.35,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -3.6,
+              "y": 0.45935,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -1.85817,
+              "y": 0.43835,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -0.04532,
+              "y": 0.42825,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 1.76752,
+              "y": 0.42825,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 3.58037,
+              "y": 0.44925,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SouthStorage",
+          "x": 104.42,
+          "y": -14.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthReagentRack",
+          "x": 22.15,
+          "y": 3.19,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthReagentRack",
+          "x": 70.5,
+          "y": 3.17,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay3NorthReagentRack",
+          "x": 106.85,
+          "y": 3.2,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "ChamberTwoWallRack",
+          "x": 70.2,
+          "y": 4.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_0",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "ChamberOneWallShelf",
+          "x": 22.15,
+          "y": 4.92,
+          "parts": [
+            {
+              "sprite": "moreFurniture_0",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthSupplyCabinet",
+          "x": 21.48,
+          "y": -14.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthReferenceTable",
+          "x": 30.75,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_6",
+              "x": -0.65,
+              "y": 0.456,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.65,
+              "y": 0.5445,
+              "scale": 4.5,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthSampleRack",
+          "x": 75.2,
+          "y": -14.54,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 4.8,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_11",
+              "x": -0.95,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_13",
+              "x": -0.37,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_12",
+              "x": 0.64,
+              "y": -0.21,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 1.19,
+              "y": -0.24,
+              "scale": 4.1,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthSupplyTable",
+          "x": 79.03,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.66,
+              "y": 0.4685,
+              "scale": 4.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.58,
+              "y": 0.4815,
+              "scale": 4.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SouthSampleRack",
+          "x": 116.3,
+          "y": -14.54,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 4.8,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_11",
+              "x": -0.95,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_13",
+              "x": -0.37,
+              "y": 0.61,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_12",
+              "x": 0.64,
+              "y": -0.21,
+              "scale": 4.1,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 1.19,
+              "y": -0.24,
+              "scale": 4.1,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay3SouthSupplyTable",
+          "x": 120.13,
+          "y": -14.83,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.66,
+              "y": 0.4685,
+              "scale": 4.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.58,
+              "y": 0.4815,
+              "scale": 4.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2EastSideCabinet",
+          "x": 89.02,
+          "y": -14.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_9",
+              "x": 0,
+              "y": 0,
+              "scale": 5.5,
+              "order": -8,
+              "floorDepth": 0.72
+            }
+          ]
+        },
+        {
+          "name": "Bay3EastSideCabinet",
+          "x": 131.03,
+          "y": -14.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_9",
+              "x": 0,
+              "y": 0,
+              "scale": 5.5,
+              "order": -8,
+              "floorDepth": 0.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "scene": "ReactionSetupWing",
+      "clusters": [
+        {
+          "name": "Bay1WestEquipment",
+          "x": -7.54,
+          "y": 10.02,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlassware",
+          "x": -4.68,
+          "y": -13.56,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.55,
+              "y": 0.4185,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.54,
+              "y": 0.3955,
+              "scale": 4.6,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthToolCounter",
+          "x": -8.84,
+          "y": 6.82,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2EastStorage",
+          "x": 43.5,
+          "y": 5.05,
+          "parts": [
+            {
+              "sprite": "moreFurniture_11",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.6
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthRecords",
+          "x": 40.66,
+          "y": -13.56,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.52,
+              "y": 0.3725,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.53,
+              "y": 0.4185,
+              "scale": 4.6,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "SharedDividerSafetyKit",
+          "x": 5.96,
+          "y": -13.56,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_4",
+              "x": -0.48,
+              "y": 0.45,
+              "scale": 3.15,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.58,
+              "y": 0.4,
+              "scale": 3.6,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthGlasswareBench",
+          "x": 34.65,
+          "y": -13.56,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.55,
+              "y": 0.37,
+              "scale": 4.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.52,
+              "y": 0.37,
+              "scale": 4.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthBookBench",
+          "x": 27.02,
+          "y": -13.56,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.52,
+              "y": 0.3725,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.53,
+              "y": 0.4185,
+              "scale": 4.6,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "SetupWallStorage",
+          "x": -3.4,
+          "y": 11.66,
+          "parts": [
+            {
+              "sprite": "moreFurniture_10",
+              "x": 0,
+              "y": 0,
+              "scale": 5.5,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "SetupWallShelf",
+          "x": 28.8,
+          "y": 11.62,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            },
+            {
+              "sprite": "moreFurniture_14",
+              "x": 0.33,
+              "y": 0.52,
+              "scale": 2.8,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "EastSideCabinet",
+          "x": 45.03,
+          "y": -13.24,
+          "parts": [
+            {
+              "sprite": "moreFurniture_9",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "Bay1GlasswareStagingBench",
+          "x": -3.4,
+          "y": 9.82,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 4.52,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.5,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.55,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 0.52,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.49,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2GlasswareStagingBench",
+          "x": 21.85,
+          "y": 8.25,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 4.52,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.5,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.55,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_2",
+              "x": 0.52,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.49,
+              "y": 0.35,
+              "scale": 3.4,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "SetupSecondWallCabinet",
+          "x": 32.42,
+          "y": 11.66,
+          "parts": [
+            {
+              "sprite": "moreFurniture_4",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 4.8,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareRack",
+          "x": -7.86,
+          "y": -13.43,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 4.1,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthSupplyCabinet",
+          "x": 37.8,
+          "y": -13.24,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "SetupFirstWallShelf",
+          "x": 4.7,
+          "y": 11.83,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareBench",
+          "x": 10.15,
+          "y": -13.62,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.46,
+              "y": 0.42,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.4,
+              "y": 0.41,
+              "scale": 4.05,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.32,
+              "y": 0.41,
+              "scale": 4.36,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareCabinet",
+          "x": 13.68,
+          "y": -13.24,
+          "parts": [
+            {
+              "sprite": "moreFurniture_11",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthRecordsStationBench",
+          "x": 29.01,
+          "y": 8.25,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -1.45,
+              "y": 0.41,
+              "scale": 4.05,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": -0.35,
+              "y": 0.39,
+              "scale": 4.18,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": 1.3,
+              "y": 0.42,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthRecordsStationCabinet",
+          "x": 25.45,
+          "y": 8.54,
+          "parts": [
+            {
+              "sprite": "moreFurniture_5",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        },
+        {
+          "name": "Bay1WestSideCabinet",
+          "x": -9.04,
+          "y": 3.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_8",
+              "x": 0,
+              "y": 0,
+              "scale": 5.55,
+              "order": -8,
+              "floorDepth": 0.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "scene": "PurificationLab",
+      "clusters": [
+        {
+          "name": "Bay1NorthGlassStorage",
+          "x": -10,
+          "y": 9.1,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.72,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.03,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthEquipment",
+          "x": 59,
+          "y": 9.1,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthSafetyCounter",
+          "x": 58,
+          "y": -16.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthFiltrationShelf",
+          "x": 0.8,
+          "y": 9.15,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Bay1NortheastSupplyShelf",
+          "x": 17.5,
+          "y": 9.15,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.72,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthPrepCounter",
+          "x": 8.5,
+          "y": -16.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_26",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthwestGlassShelf",
+          "x": 26.8,
+          "y": 9.15,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.03,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthSupplyCounter",
+          "x": 34.5,
+          "y": -16.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "IsolationWallShelf",
+          "x": -9.0,
+          "y": 11.85,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            },
+            {
+              "sprite": "moreFurniture_13",
+              "x": 1.45,
+              "y": 0.04,
+              "scale": 4.2,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "IsolationWallCabinet",
+          "x": 2.0,
+          "y": 11.94,
+          "parts": [
+            {
+              "sprite": "moreFurniture_10",
+              "x": 0,
+              "y": 0,
+              "scale": 4.25,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "WorkupWallCabinet",
+          "x": 34.8,
+          "y": 11.95,
+          "parts": [
+            {
+              "sprite": "moreFurniture_16",
+              "x": 0,
+              "y": 0,
+              "scale": 4.1,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "WorkupWallShelf",
+          "x": 57.5,
+          "y": 11.85,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            },
+            {
+              "sprite": "moreFurniture_17",
+              "x": 1.45,
+              "y": 0.04,
+              "scale": 4.2,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "IsolationBin",
+          "x": -0.8,
+          "y": -16.53,
+          "parts": [
+            {
+              "sprite": "moreFurniture_23",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -8,
+              "floorDepth": 0.37
+            }
+          ]
+        },
+        {
+          "name": "IsolationWallNotice",
+          "x": -6.35,
+          "y": 11.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_18",
+              "x": 0,
+              "y": 0,
+              "scale": 4.1,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthGlasswareBench",
+          "x": -5.4,
+          "y": 9.08,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.4712,
+              "y": 0.4327,
+              "scale": 4.2788,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.4904,
+              "y": 0.4327,
+              "scale": 4.0385,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5769,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.5,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthwestSupplyBench",
+          "x": 30.99,
+          "y": 9.13,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.4712,
+              "y": 0.4327,
+              "scale": 4.2788,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.4904,
+              "y": 0.4327,
+              "scale": 4.0385,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5769,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.5,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthReferenceShelf",
+          "x": 34.94,
+          "y": 9.13,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NortheastSupplyBench",
+          "x": 54.57,
+          "y": 9.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -1.6154,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.6731,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.5096,
+              "y": 0.4327,
+              "scale": 4.2788,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.5962,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthRecords",
+          "x": -4.05,
+          "y": -16.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.4564,
+              "y": 0.4284,
+              "scale": 4.2361,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.4855,
+              "y": 0.4284,
+              "scale": 3.9981,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5712,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.485,
+              "y": 0.41372,
+              "scale": 4.3312,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthSupplyRack",
+          "x": 13.91,
+          "y": 9.14,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthSupplyCabinet",
+          "x": 10.98,
+          "y": 9.16,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.8,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthGlasswareBench",
+          "x": 2.37,
+          "y": -16.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.61204,
+              "y": 0.40831,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.55497,
+              "y": 0.38731,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.50211,
+              "y": 0.36631,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 1.55919,
+              "y": 0.40831,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthSupplyRack",
+          "x": 50.2,
+          "y": 8.8,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthSupplyCabinet",
+          "x": 47.21,
+          "y": 8.8,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.8,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthGlasswareBench",
+          "x": 52.75,
+          "y": -16.13,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.51335,
+              "y": 0.39874,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_16",
+              "x": -0.52099,
+              "y": 0.412,
+              "scale": 2.575,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.47137,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_12",
+              "x": 1.46373,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1ServiceIslandBench",
+          "x": -10.25,
+          "y": -16.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.4712,
+              "y": 0.4327,
+              "scale": 4.2788,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.4904,
+              "y": 0.4327,
+              "scale": 4.0385,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5769,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.5,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1ServiceIslandCabinet",
+          "x": 19.2,
+          "y": -15.95,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        },
+        {
+          "name": "Bay1NorthDryGlassRack",
+          "x": 5.64,
+          "y": 9.14,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.72,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.03,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthQualityBench",
+          "x": 13.15,
+          "y": -16.05,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.51335,
+              "y": 0.39874,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_16",
+              "x": -0.52099,
+              "y": 0.412,
+              "scale": 2.575,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.47137,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_12",
+              "x": 1.46373,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay1SouthQualityCabinet",
+          "x": 17.03,
+          "y": -15.75,
+          "parts": [
+            {
+              "sprite": "moreFurniture_11",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        },
+        {
+          "name": "Bay2ServiceIslandBench",
+          "x": 39.45,
+          "y": -16.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.61204,
+              "y": 0.40831,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.55497,
+              "y": 0.38731,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.50211,
+              "y": 0.36631,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 1.55919,
+              "y": 0.40831,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2ServiceIslandCabinet",
+          "x": 43.45,
+          "y": -15.9,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.25,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Bay2NorthRecordsBench",
+          "x": 41.08,
+          "y": 9.1,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.4564,
+              "y": 0.4284,
+              "scale": 4.2361,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.4855,
+              "y": 0.4284,
+              "scale": 3.9981,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": 0.5712,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.485,
+              "y": 0.41372,
+              "scale": 4.3312,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthPrepBench",
+          "x": 26.2,
+          "y": -16.05,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_28",
+              "x": -1.6154,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_3",
+              "x": -0.6731,
+              "y": 0.412,
+              "scale": 4.04643,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": 0.5096,
+              "y": 0.4327,
+              "scale": 4.2788,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_0",
+              "x": 1.5962,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Bay2SouthPrepCabinet",
+          "x": 29.78,
+          "y": -15.75,
+          "parts": [
+            {
+              "sprite": "moreFurniture_5",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "scene": "AspirinApplicationChamber",
+      "clusters": [
+        {
+          "name": "Station1TeachingStorage",
+          "x": -40,
+          "y": 15.5,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -8,
+              "floorDepth": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Station1RecordsCounter",
+          "x": -41,
+          "y": 7.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station2RecordsShelf",
+          "x": -17.3,
+          "y": 13.7,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.68,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.05,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.63,
+              "y": -0.08,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station2BalanceCounter",
+          "x": -16,
+          "y": 10.5,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_27",
+              "x": -0.54,
+              "y": 0.456,
+              "scale": 3.91875,
+              "order": -7
+            },
+            {
+              "sprite": "varietyAssets_20",
+              "x": 0.52,
+              "y": 0.422,
+              "scale": 4.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station3EquipmentShelf",
+          "x": 8.6,
+          "y": 19.4,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Station3SafetyCabinet",
+          "x": 38.2,
+          "y": 18.2,
+          "parts": [
+            {
+              "sprite": "moreFurniture_5",
+              "x": 0,
+              "y": 0,
+              "scale": 6.0,
+              "order": -9,
+              "floorDepth": 0.59
+            }
+          ]
+        },
+        {
+          "name": "Station4FilterStorage",
+          "x": 37,
+          "y": -28.4,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.72,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.03,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.67,
+              "y": -0.1,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station4GlassBench",
+          "x": 31.49,
+          "y": -28.88,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_30",
+              "x": -0.51257,
+              "y": 0.27088,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.46375,
+              "y": 0.39688,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station5CleanGlassware",
+          "x": -10.98,
+          "y": -29,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.55,
+              "y": 0.4185,
+              "scale": 4.6,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.54,
+              "y": 0.3955,
+              "scale": 4.6,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station5NotesCounter",
+          "x": 1.5,
+          "y": -29.2,
+          "parts": [
+            {
+              "sprite": "backgroundAssets_1",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.0,
+              "y": 0.675,
+              "scale": 3.3,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.0,
+              "y": -0.06,
+              "scale": 3.3,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station6RecordsShelf",
+          "x": -40,
+          "y": -13,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0,
+              "y": 0,
+              "scale": 5,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.68,
+              "y": 0.76,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": 0.05,
+              "y": 0.78,
+              "scale": 3.8,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.63,
+              "y": -0.08,
+              "scale": 3.8,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "ApplicationWallCabinet",
+          "x": -28.5,
+          "y": 22.7,
+          "parts": [
+            {
+              "sprite": "moreFurniture_16",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "ApplicationWallShelf",
+          "x": 24.7,
+          "y": 22.55,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -13
+            },
+            {
+              "sprite": "moreFurniture_15",
+              "x": 1.45,
+              "y": 0.04,
+              "scale": 4.2,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "Station3WallFirstAid",
+          "x": 38.04,
+          "y": 22.65,
+          "parts": [
+            {
+              "sprite": "moreFurniture_19",
+              "x": 0,
+              "y": 0,
+              "scale": 5.2,
+              "order": -13
+            }
+          ]
+        },
+        {
+          "name": "QuietBenchChair",
+          "x": -42.32,
+          "y": -28.38,
+          "parts": [
+            {
+              "sprite": "moreFurniture_22",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -8,
+              "floorDepth": 0.37
+            }
+          ]
+        },
+        {
+          "name": "Station6QuietBench",
+          "x": -39.25,
+          "y": -27.55,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": -1.7163,
+              "y": 0.41962,
+              "scale": 4.5938,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -0.6562,
+              "y": 0.4139,
+              "scale": 4.7452,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_8",
+              "x": 0.6361,
+              "y": 0.412,
+              "scale": 4.35769,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.7264,
+              "y": 0.4139,
+              "scale": 4.8462,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station6WriteUpBench",
+          "x": -33.6,
+          "y": -27.55,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": 0,
+              "y": 0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": -1.6457,
+              "y": 0.4341,
+              "scale": 4.7452,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_10",
+              "x": -0.6159,
+              "y": 0.42265,
+              "scale": 4.5433,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.6159,
+              "y": 0.4341,
+              "scale": 4.8462,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station6WriteUpCabinet",
+          "x": -42.3,
+          "y": -25.42,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0,
+              "y": 0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.66
+            }
+          ]
+        },
+        {
+          "name": "Station6WriteUpChair",
+          "x": -30.66,
+          "y": -27.7,
+          "parts": [
+            {
+              "sprite": "moreFurniture_21",
+              "x": 0,
+              "y": 0,
+              "scale": 5.4,
+              "order": -8,
+              "floorDepth": 0.37
+            }
+          ]
+        },
+        {
+          "name": "Station1SupplyRack",
+          "x": -36.9,
+          "y": 15.49,
+          "parts": [
+            {
+              "sprite": "varietyAssets_5",
+              "x": 0.025,
+              "y": 0.025,
+              "scale": 5.0,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Station2WallShelfLeft",
+          "x": -16.85,
+          "y": 22.72,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Station2WallShelfRight",
+          "x": -14.89,
+          "y": 22.72,
+          "parts": [
+            {
+              "sprite": "moreFurniture_3",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8
+            }
+          ]
+        },
+        {
+          "name": "Station3GlasswareRack",
+          "x": 12.08,
+          "y": 19.41,
+          "parts": [
+            {
+              "sprite": "varietyAssets_2",
+              "x": 0.0,
+              "y": -0.025,
+              "scale": 5.0,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -0.73,
+              "y": 0.59,
+              "scale": 4.0,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": 0.22,
+              "y": 0.59,
+              "scale": 4.0,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 0.8,
+              "y": -0.23,
+              "scale": 4.0,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station4GlasswareCabinet",
+          "x": 33.91,
+          "y": -28.5,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        },
+        {
+          "name": "Station5SupplyBench",
+          "x": -6.53,
+          "y": -29.0,
+          "parts": [
+            {
+              "sprite": "room1ExtendedBench",
+              "x": -0.0,
+              "y": 0.0,
+              "scale": 5.15,
+              "order": -8
+            },
+            {
+              "sprite": "tinyAssets_14",
+              "x": -1.61204,
+              "y": 0.40831,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_29",
+              "x": -0.55497,
+              "y": 0.38731,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_30",
+              "x": 0.50211,
+              "y": 0.26131,
+              "scale": 4.2,
+              "order": -7
+            },
+            {
+              "sprite": "tinyAssets_9",
+              "x": 1.55919,
+              "y": 0.36631,
+              "scale": 4.2,
+              "order": -7
+            }
+          ]
+        },
+        {
+          "name": "Station6ReferenceCabinet",
+          "x": -36.96,
+          "y": -13,
+          "parts": [
+            {
+              "sprite": "moreFurniture_6",
+              "x": 0.0,
+              "y": 0.0,
+              "scale": 5.7,
+              "order": -8,
+              "floorDepth": 0.68
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

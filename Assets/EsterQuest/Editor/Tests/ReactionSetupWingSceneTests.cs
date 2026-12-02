@@ -61,14 +61,18 @@ public sealed class ReactionSetupWingSceneTests
     }
 
     [Test]
-    public void EachBayHasOneVesselOneHeaterThreeRolesAndNoFlowMachine()
+    public void EachBayHasOneVesselOneHeaterAndDirectJarLoading()
     {
         foreach (int level in new[] { 1, 2 }) {
             Transform bay = Find(wing, "Room4_Level" + level);
             Assert.That(bay.GetComponentsInChildren<ReactionSetupHeaterCarriage2D>(true), Has.Length.EqualTo(1));
             Assert.That(bay.GetComponentsInChildren<ReactionSetupBath2D>(true), Has.Length.EqualTo(1));
             Assert.That(bay.GetComponentsInChildren<ReactionSetupVessel2D>(true), Has.Length.EqualTo(1));
-            Assert.That(bay.GetComponentsInChildren<ReactionSetupReagentPort>(true), Has.Length.EqualTo(3));
+            Assert.That(bay.GetComponentsInChildren<ReactionSetupReagentPort>(true), Has.Length.EqualTo(1));
+            Assert.That(bay.GetComponent<ReactionSetupJarCarry2D>(), Is.Not.Null);
+            Assert.That(bay.Find("ReactionRig/UsedJarStand"), Is.Not.Null);
+            Assert.That(bay.Find("ReagentShelf/StartingMaterialPort"), Is.Null);
+            Assert.That(bay.Find("ReagentShelf/SecondReactantPort"), Is.Null);
             Assert.That(bay.GetComponentsInChildren<ReactionSetupControl>(true), Has.Length.EqualTo(2));
             foreach (Transform item in bay.GetComponentsInChildren<Transform>(true))
                 Assert.That(item.name, Does.Not.Contain("Bridge").And.Not.Contain("Trap").And.Not.Contain("Condenser"));
@@ -77,11 +81,8 @@ public sealed class ReactionSetupWingSceneTests
             Assert.That(carriage.GetComponent<Collider2D>().isTrigger, Is.False);
             Assert.That(carriage.GetComponent<Rigidbody2D>().bodyType, Is.EqualTo(RigidbodyType2D.Kinematic));
             Assert.That(carriage.GetComponent<InteractableObject>(), Is.Null);
-            var ports = bay.GetComponentsInChildren<ReactionSetupReagentPort>(true);
-            foreach (var port in ports) {
-                bool locked = level == 1 && port.Kind == ReactionSetupReagentKind.StartingMaterial;
-                Assert.That(port.IsLocked, Is.EqualTo(locked));
-            }
+            Assert.That(bay.GetComponentInChildren<ReactionSetupReagentPort>(true).Kind,
+                Is.EqualTo(ReactionSetupReagentKind.Catalyst));
         }
     }
 
@@ -120,17 +121,18 @@ public sealed class ReactionSetupWingSceneTests
                     Assert.That(piece.GetComponent<BoxCollider2D>().isTrigger, Is.False);
                     Assert.That(piece.gameObject.layer, Is.EqualTo(3));
                 }
-                Assert.That(support.GetComponent<BoxCollider2D>().isTrigger, Is.True,
-                    "The support cannot block a bath pushed toward its snap point.");
+                Assert.That(support.GetComponent<BoxCollider2D>().isTrigger, Is.False,
+                    "The support must block actors; the pushable bath ignores this collider when docking.");
                 Assert.That(Vector2.Distance(loose[0].transform.position,
                     loose[1].transform.position), Is.GreaterThan(4f));
             }
             Assert.That(System.Array.Exists(bay.GetComponentsInChildren<ReactionSetupReagent>(true),
-                item => item.ReagentId == "water"), Is.False,
-                "Bath water is an apparatus medium, never a selectable reactant.");
+                item => item.ReagentId == "water" &&
+                    item.Kind == ReactionSetupReagentKind.Catalyst), Is.True,
+                "The separate water bottle is a runnable catalyst-source decoy; bath water remains inside the apparatus.");
         }
     }
-    [Test] public void ReagentBottlesStayGroupedWithoutLosingTheirRoleColors()
+    [Test] public void ReagentBottlesStayGroupedAndUseTheirTabletopArt()
     {
         foreach (int level in new[] { 1, 2 })
         {
@@ -142,13 +144,18 @@ public sealed class ReactionSetupWingSceneTests
                 left = Mathf.Min(left, bottle.transform.position.x);
                 right = Mathf.Max(right, bottle.transform.position.x);
             }
-            Assert.That(right - left, Is.LessThanOrEqualTo(level == 1 ? 6f : 11f));
+            Assert.That(right - left, Is.LessThanOrEqualTo(level == 1 ? 8f : 17.25f));
             if (level == 2)
             {
                 var acid = System.Array.Find(bottles, b => b.ReagentId == "salicylic_acid");
                 var catalyst = System.Array.Find(bottles, b => b.ReagentId == "phosphoric_acid");
-                Assert.That(acid.transform.Find("BottleBox").GetComponent<SpriteRenderer>().color,
-                    Is.Not.EqualTo(catalyst.transform.Find("BottleBox").GetComponent<SpriteRenderer>().color));
+                Assert.That(catalyst.transform.position.x, Is.GreaterThan(37f),
+                    "The catalyst supply must leave the vessel approach clear.");
+                Assert.That(acid.Kind, Is.EqualTo(ReactionSetupReagentKind.StartingMaterial));
+                Assert.That(catalyst.Kind, Is.EqualTo(ReactionSetupReagentKind.Catalyst));
+                Assert.That(acid.TabletopArt?.name, Is.EqualTo("JARS_34"));
+                Assert.That(catalyst.TabletopArt, Is.EqualTo(acid.TabletopArt),
+                    "The approved acid mini represents both of these bottles on the tabletop.");
             }
         }
     }
@@ -188,27 +195,25 @@ public sealed class ReactionSetupWingSceneTests
     }
 
     [Test]
-    public void GuidedBayStartsWithFixedBenzoicAcidAndEditableMethanol()
+    public void GuidedBayStartsWithFixedBenzoicAcidAndNoAlcoholAdded()
     {
         Transform bay = Find(wing, "Room4_Level1");
         ReactionSetupReagent[] bottles = bay.GetComponentsInChildren<ReactionSetupReagent>(true);
         Assert.That(Array.ConvertAll(bottles, item => item.ReagentId),
-            Is.EquivalentTo(new[] { "ethanol", "methanol", "sulfuric_acid" }));
+            Is.EquivalentTo(new[] { "ethanol", "methanol", "sulfuric_acid", "water" }));
 
         ReactionSetupController controller = bay.GetComponentInChildren<ReactionSetupController>(true);
+        controller.Configure(controller.Definition);
         Assert.That(controller.Definition.levelId, Is.EqualTo("room4_level1"));
         Assert.That(controller.Definition.targetStartingMaterialId, Is.EqualTo("benzoic_acid"));
         Assert.That(new SerializedObject(controller.Definition)
             .FindProperty("targetSecondReactantId")?.stringValue,
             Is.EqualTo("ethanol"));
-        var acid = bay.Find("ReagentShelf/StartingMaterialPort")
-            .GetComponent<ReactionSetupReagentPort>();
-        var alcohol = bay.Find("ReagentShelf/SecondReactantPort")
-            .GetComponent<ReactionSetupReagentPort>();
-        Assert.That(acid.IsLocked, Is.True);
-        Assert.That(acid.OccupantId, Is.EqualTo("benzoic_acid"));
-        Assert.That(alcohol.IsLocked, Is.False);
-        Assert.That(alcohol.OccupantId, Is.EqualTo("methanol"));
+        Assert.That(controller.Configuration.startingMaterialId, Is.EqualTo("benzoic_acid"));
+        Assert.That(controller.Configuration.secondReactantId, Is.Empty);
+        Assert.That(bay.Find("ReagentShelf/Methanol").gameObject.activeSelf, Is.True);
+        Assert.That(bay.Find("ReactionRig/UsedJarStand/StartingLabel")
+            .GetComponent<TextMeshPro>().text, Does.Contain("BENZOIC ACID"));
     }
 
     [Test]
@@ -216,42 +221,38 @@ public sealed class ReactionSetupWingSceneTests
     {
         Transform bay = Find(wing, "Room4_Level1");
         var shelf = bay.Find("ReagentShelf");
-        string starting = shelf.Find("StartingMaterialPort/StructureLabel")
-            ?.GetComponent<TextMeshPro>().text;
-        string alcohol = shelf.Find("SecondReactantPort/StructureLabel")
-            ?.GetComponent<TextMeshPro>().text;
-        Assert.That(starting, Does.Contain("COOH"));
-        Assert.That(alcohol, Does.Contain("OH"));
-        Assert.That(shelf.Find("StartingMaterialPort/PortLabel")
-            .GetComponent<TextMeshPro>().text, Does.Contain("benzoic acid"));
-        Assert.That(shelf.Find("SecondReactantPort/PortLabel")
-            .GetComponent<TextMeshPro>().text, Does.Contain("methanol"));
+        Assert.That(shelf.Find("Methanol").GetComponent<ReactionSetupReagent>()
+            .StructureDescription, Does.Contain("one carbon"));
+        Assert.That(shelf.Find("Ethanol").GetComponent<ReactionSetupReagent>()
+            .StructureDescription, Does.Contain("two carbons"));
         var result = bay.Find("ReactionRig/SetupDisplay/Result")
             .GetComponent<TextMeshPro>();
         Assert.That(result.text, Does.Not.Contain("ETHANOL IS CORRECT"));
     }
 
     [Test]
-    public void IndependentAssemblyHasFiveBottlesAndUnverifiedBenzoicAcid()
+    public void IndependentAssemblyHasSixBottlesAndAnEmptyVessel()
     {
         Transform bay = Find(wing, "Room4_Level2");
         ReactionSetupReagent[] bottles = bay.GetComponentsInChildren<ReactionSetupReagent>(true);
-        Assert.That(bottles, Has.Length.EqualTo(5));
+        Assert.That(bottles, Has.Length.EqualTo(6));
         var ids = new HashSet<string>();
         foreach (ReactionSetupReagent bottle in bottles) ids.Add(bottle.ReagentId);
         Assert.That(ids, Is.EquivalentTo(new[] {
             "salicylic_acid", "benzoic_acid", "ethanoic_anhydride",
-            "ethanoic_acid", "phosphoric_acid" }));
+            "ethanoic_acid", "phosphoric_acid", "water" }));
 
         ReactionSetupController controller = bay.GetComponentInChildren<ReactionSetupController>(true);
+        controller.Configure(controller.Definition);
         Assert.That(controller.Definition.levelId, Is.EqualTo("room4_level2"));
-        Assert.That(controller.Definition.initialStartingMaterialId, Is.EqualTo("benzoic_acid"));
+        Assert.That(controller.Definition.initialStartingMaterialId, Is.Empty);
         Assert.That(new SerializedObject(controller.Definition)
             .FindProperty("initialSecondReactantId")?.stringValue, Is.Empty);
         Assert.That(controller.Definition.initialVesselPrepared, Is.False);
-        Assert.That(bay.Find("ReagentShelf/StartingMaterialPort")
-            .GetComponent<ReactionSetupReagentPort>().OccupantId,
-            Is.EqualTo("benzoic_acid"));
+        Assert.That(controller.Configuration.startingMaterialId, Is.Empty);
+        Assert.That(controller.Configuration.secondReactantId, Is.Empty);
+        Assert.That(bay.Find("ReactionRig/UsedJarStand/StartingLabel")
+            .GetComponent<TextMeshPro>().text, Is.EqualTo("EMPTY"));
     }
 
     [Test]
@@ -281,29 +282,33 @@ public sealed class ReactionSetupWingSceneTests
         Physics2D.SyncTransforms();
         Transform rig = Find(wing, "Room4_Level2").Find("ReactionRig");
         Transform blueprint = rig.Find("TargetBlueprint");
-        Assert.That(blueprint, Is.Not.Null);
-        string comparison = blueprint.Find("TargetStructure")
+        Assert.That(blueprint, Is.Null);
+        string comparison = rig.Find("SetupDisplay/StructureReadout")
             .GetComponent<TextMeshPro>().text;
-        Assert.That(comparison, Does.Contain("START: C6H4(OH)-COOH")
-            .And.Contain("TARGET: C6H4(OC(=O)CH3)-COOH"));
-        Assert.That(blueprint.GetComponentsInChildren<ReactionSetupSiteMarker2D>(true),
+        Assert.That(comparison, Is.EqualTo("TARGET STRUCTURE"));
+        var diagram = rig.Find("SetupDisplay/AnalyzerArtSlots/ResultStructure").GetComponent<SpriteRenderer>();
+        Assert.That(diagram.enabled, Is.True);
+        Assert.That(diagram.sprite.name, Is.EqualTo("room4Aspirin"));
+        Assert.That(rig.GetComponentsInChildren<ReactionSetupSiteMarker2D>(true),
             Is.Empty);
     }
 
     [Test]
-    public void BothWallHintsExplainTheTaskWithoutNamingAnswerBottles()
+    public void BothWallHintsFileTheTaskClueWithoutNamingAnswerBottles()
     {
+        JournalEntryData journal = AssetDatabase.LoadAssetAtPath<JournalEntryData>(
+            "Assets/EsterQuest/Data/JournalEntryData.asset");
         foreach (int level in new[] { 1, 2 }) {
             Transform board = Find(wing, "Room4_Level" + level).Find("WallHintBoard");
-            var note = board.GetComponent<InteractableObject>();
-            string message = new SerializedObject(note)
-                .FindProperty("interactionMessage").stringValue;
+            var note = board.GetComponent<RoomHintBoard2D>();
+            Assert.That(note, Is.Not.Null);
+            string message = journal.GetEntry(note.HintKey).body;
             Assert.That(message, Does.Not.Contain("Salicylic")
                 .And.Not.Contain("Ethanoic")
                 .And.Not.Contain("Phosphoric"));
             Assert.That(message, Does.Contain(level == 1
-                ? "compare the product with the target"
-                : "Cooling has a different role after the reaction"));
+                ? "bath water surrounds it"
+                : "cooling is used after").IgnoreCase);
         }
     }
 
@@ -362,7 +367,8 @@ public sealed class ReactionSetupWingSceneTests
             TextMeshPro result = rig.Find("SetupDisplay/Result")
                 .GetComponent<TextMeshPro>();
             Assert.That(result, Is.Not.Null);
-            Assert.That(result.rectTransform.sizeDelta.x, Is.GreaterThanOrEqualTo(6.5f));
+            Assert.That(result.enableAutoSizing, Is.True);
+            Assert.That(result.rectTransform.sizeDelta.x, Is.InRange(4.5f, 5.2f));
             Transform display = rig.Find("SetupDisplay");
             Assert.That(display.GetComponent<ReactionSetupResultInspect2D>(), Is.Not.Null);
             foreach (string slot in new[] { "Housing", "IdleDisplay",
@@ -511,10 +517,14 @@ public sealed class ReactionSetupWingSceneTests
 
     private static Rect LabelRect(Transform item)
     {
-        RectTransform rect = item.GetComponent<TextMeshPro>().rectTransform;
-        Vector2 size = Vector2.Scale(rect.sizeDelta, rect.lossyScale);
-        return new Rect(item.position.x - size.x / 2f,
-            item.position.y - size.y / 2f, size.x, size.y);
+        TextMeshPro label = item.GetComponent<TextMeshPro>();
+        label.ForceMeshUpdate(true, true);
+        Bounds glyphs = label.textBounds;
+        Vector3 min = item.TransformPoint(glyphs.min);
+        Vector3 max = item.TransformPoint(glyphs.max);
+        return Rect.MinMaxRect(Mathf.Min(min.x, max.x),
+            Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x),
+            Mathf.Max(min.y, max.y));
     }
 
     private static Rect ColliderRect(Transform item)

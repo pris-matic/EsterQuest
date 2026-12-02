@@ -193,6 +193,36 @@ public sealed class Room5ProcessCameraTests
     }
 
     [Test]
+    public void CrossingAnActivationGapKeepsTheLastWallBounds()
+    {
+        RoomCameraZone2D initialZone = binder.CurrentZone;
+        Assert.That(initialZone, Is.Not.Null);
+        player.transform.position = new Vector3(19f, -7f, 0f);
+        Physics2D.SyncTransforms();
+
+        binder.EvaluatePlayerPosition();
+
+        Assert.That(binder.CurrentZone, Is.SameAs(initialZone),
+            "A brief door gap must not release the camera confiner.");
+        Assert.That(binder.GetComponent<CinemachineConfiner2D>().BoundingShape2D,
+            Is.SameAs(initialZone.VisibleWallBounds));
+    }
+
+    [Test]
+    public void InitialPositionInAnActivationGapUsesTheNearestChamber()
+    {
+        RoomCameraZone2D nearest = binder.CurrentZone;
+        player.transform.position = new Vector3(19f, -7f, 0f);
+        Physics2D.SyncTransforms();
+
+        binder.RebindActiveScene();
+
+        Assert.That(binder.CurrentZone, Is.SameAs(nearest));
+        Assert.That(binder.GetComponent<CinemachineConfiner2D>().BoundingShape2D,
+            Is.SameAs(nearest.VisibleWallBounds));
+    }
+
+    [Test]
     public void PlaybackFrameIncludesEquipmentArtBeyondTheFirstTrack()
     {
         artTexture = new Texture2D(1, 1);

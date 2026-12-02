@@ -49,6 +49,53 @@ public sealed class PurificationControlFocusTests
     }
 
     [Test]
+    public void SharedArrowFollowsTheSelectedTargetAndHidesWhenInteractionLocks()
+    {
+        GameObject player = New("Player", Vector2.zero);
+        var interactor = player.AddComponent<PlayerInteractor2D>();
+        var ui = player.AddComponent<InteractionUI>();
+        typeof(PlayerInteractor2D).GetField("interactionUI", BindingFlags.Instance | BindingFlags.NonPublic)
+            .SetValue(interactor, ui);
+
+        GameObject lever = New("Lever", Vector2.right);
+        var reach = lever.AddComponent<BoxCollider2D>();
+        reach.isTrigger = true;
+        lever.AddComponent<InteractableObject>();
+        var npc = New("Chemist", Vector2.right * 3f);
+        var talk = npc.AddComponent<BoxCollider2D>();
+        talk.isTrigger = true;
+        npc.AddComponent<NpcInkInteractable>();
+        var portrait = Art(npc, "NpcArt", Color.white);
+        portrait.transform.localPosition = Vector3.up;
+        var sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one / 2f, 1f);
+        portrait.sprite = sprite;
+        try
+        {
+            Trigger(interactor, reach);
+            Trigger(interactor, talk);
+            FindNearest(interactor);
+            UpdateFocusCue(interactor);
+            var marker = player.transform.Find("Interaction Arrow")?.GetComponent<SpriteRenderer>();
+            Assert.That(marker, Is.Not.Null);
+            Assert.That(marker.enabled, Is.True);
+            Assert.That(marker.transform.position.x, Is.EqualTo(lever.transform.position.x).Within(0.001f));
+
+            player.transform.position = npc.transform.position;
+            FindNearest(interactor);
+            UpdateFocusCue(interactor);
+            Assert.That(marker.transform.position.x, Is.EqualTo(npc.transform.position.x).Within(0.001f));
+            Assert.That(marker.transform.position.y, Is.GreaterThan(portrait.bounds.max.y));
+
+            interactor.SetInteractionLocked(ui, true);
+            Assert.That(marker.enabled, Is.False);
+        }
+        finally
+        {
+            Object.DestroyImmediate(sprite);
+        }
+    }
+
+    [Test]
     public void AspirinMissingWarningReturnsAfterFocusMovesAway()
     {
         GameObject lever = New("Feed selector", Vector2.zero);
@@ -116,6 +163,12 @@ public sealed class PurificationControlFocusTests
     private static void FindNearest(PlayerInteractor2D player)
     {
         typeof(PlayerInteractor2D).GetMethod("FindNearestInteractable",
+            BindingFlags.Instance | BindingFlags.NonPublic).Invoke(player, null);
+    }
+
+    private static void UpdateFocusCue(PlayerInteractor2D player)
+    {
+        typeof(PlayerInteractor2D).GetMethod("UpdatePrompt",
             BindingFlags.Instance | BindingFlags.NonPublic).Invoke(player, null);
     }
 }

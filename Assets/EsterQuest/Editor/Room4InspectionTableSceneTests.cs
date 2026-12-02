@@ -23,6 +23,16 @@ public sealed class Room4InspectionTableSceneTests
                 Transform stand = table.transform.Find("ChemistStand");
                 Assert.That(body, Is.Not.Null);
                 Assert.That(stand, Is.Not.Null);
+                var art = table.transform.Find("TableArtSlot").GetComponent<SpriteRenderer>();
+                Assert.That(art.sprite.name, Is.EqualTo("ChemistCDeskNarrow"));
+                Assert.That(art.bounds.size.x, Is.InRange(1.80f, 1.92f));
+                Assert.That(art.bounds.size.y, Is.InRange(3.4f, 3.6f));
+                Assert.That(art.transform.lossyScale.x,
+                    Is.EqualTo(art.transform.lossyScale.y).Within(0.001f));
+                Assert.That(art.sprite.texture.filterMode, Is.EqualTo(FilterMode.Point));
+                Assert.That(body.isTrigger, Is.False);
+                Assert.That(body.size.x, Is.LessThan(art.bounds.size.x * 0.8f));
+                Assert.That(body.size.y, Is.LessThan(art.bounds.size.y * 0.7f));
                 Assert.That(body.size.y, Is.GreaterThan(body.size.x),
                     "The checking table should be portrait in each bay.");
                 Assert.That(stand.position.x,

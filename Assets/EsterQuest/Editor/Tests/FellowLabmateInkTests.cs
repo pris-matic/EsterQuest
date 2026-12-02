@@ -57,9 +57,10 @@ public class FellowLabmateInkTests
 
         Story story = (Story)GetPrivateField(controller, "story");
         SetProgressionContextForTest("room2", "room2_level1");
-        InvokePrivate(controller, "PushGameContextToInk", new object[] { null });
+        InvokePrivate(controller, "PushGameContextToInk", null, "fellow_labmate");
 
-        Assert.That((int)story.variablesState["mistake_count"], Is.EqualTo(2));
+        Assert.That((int)story.variablesState["mistake_count"], Is.EqualTo(1),
+            "A new mistake key starts at its first hint tier.");
         Assert.That(
             (string)story.variablesState["last_mistake"],
             Is.EqualTo("room2_l1_acid:propanone"));
@@ -71,12 +72,16 @@ public class FellowLabmateInkTests
         Story story = StartLabmateStory("room1_level1", 0, string.Empty);
         string opening = ContinueUntilChoices(story);
 
-        Assert.That(opening, Does.Contain("I'll be around while we explore"));
+        Assert.That(opening, Does.Contain("samples"));
         Assert.That(story.currentChoices.Count, Is.EqualTo(2));
+        Assert.That(story.currentChoices[0].text,
+            Does.Contain("What did you notice?"));
+        Assert.That(story.currentChoices[1].text,
+            Does.Contain("Let's keep looking."));
 
         story.ChooseChoiceIndex(1);
         string ending = ContinueToEnd(story);
-        Assert.That(ending, Does.Contain("See you"));
+        Assert.That(ending, Does.Contain("keep an eye on the samples"));
         Assert.That(story.canContinue, Is.False);
         Assert.That(story.currentChoices, Is.Empty);
     }
@@ -88,7 +93,7 @@ public class FellowLabmateInkTests
     [TestCase(
         "room2_level2",
         "room2_l2_alcohol:phenol",
-        "attached to")]
+        "on the ring")]
     [TestCase(
         "room2_level3",
         "salicylic:arene:cyclohexane",
@@ -113,7 +118,28 @@ public class FellowLabmateInkTests
         string hint = ContinueUntilChoices(story);
 
         Assert.That(hint, Does.Contain(expectedText).IgnoreCase);
-        Assert.That(story.currentChoices.Count, Is.EqualTo(2));
+        Assert.That(story.currentChoices, Is.Empty,
+            "The response should finish without offering the same hint again.");
+    }
+
+    [Test]
+    public void LabmateReactsToNewMistakesAndDoesNotReplayTheSameGreeting()
+    {
+        const string level = "room4_level2";
+        Story story = StartLabmateStory(level, 1, level + ":wrong_acetyl_donor");
+        string donor = ContinueUntilChoices(story);
+        Assert.That(donor, Does.Contain("donor").IgnoreCase);
+        story.ChooseChoiceIndex(1);
+        ContinueToEnd(story);
+
+        story.ChoosePathString("fellow_labmate");
+        Assert.That(ContinueUntilChoices(story), Is.Not.EqualTo(donor));
+        story.ChooseChoiceIndex(1);
+        ContinueToEnd(story);
+
+        story.variablesState["last_mistake"] = level + ":missing_catalyst";
+        story.ChoosePathString("fellow_labmate");
+        Assert.That(ContinueUntilChoices(story), Does.Contain("dropper").IgnoreCase);
     }
 
     [Test]
@@ -126,16 +152,18 @@ public class FellowLabmateInkTests
         story.ChoosePathString("mentor_functional_group_final");
         string opening = ContinueUntilChoices(story);
 
-        Assert.That(opening, Does.Contain("arene").IgnoreCase);
-        Assert.That(opening, Does.Contain("hydroxyl").IgnoreCase);
-        Assert.That(opening, Does.Contain("carboxylic acid").IgnoreCase);
+        Assert.That(opening, Does.Contain("three features").IgnoreCase);
+        Assert.That(opening, Does.Contain("salicylic acid").IgnoreCase);
         Assert.That(story.currentChoices.Count, Is.EqualTo(3));
 
         story.ChooseChoiceIndex(1);
         string submissionHelp = ContinueUntilChoices(story);
         Assert.That(
             submissionHelp,
-            Does.Contain("three submission tables").IgnoreCase);
+            Does.Contain("press E at its matching table").IgnoreCase);
+        Assert.That(
+            submissionHelp,
+            Does.Contain("all three tables before using the Salicylic Acid Analyzer").IgnoreCase);
         Assert.That(
             submissionHelp,
             Does.Not.Contain("methylbenzene").IgnoreCase);
@@ -148,7 +176,7 @@ public class FellowLabmateInkTests
     }
 
     [Test]
-    public void UnknownMistakeUsesFallbackAndCanExit()
+    public void UnknownMistakeUsesFallbackThenEnds()
     {
         Story story = StartLabmateStory(
             "room2_level2",
@@ -160,8 +188,6 @@ public class FellowLabmateInkTests
         string fallback = ContinueUntilChoices(story);
         Assert.That(fallback, Does.Contain("current analyzer"));
 
-        story.ChooseChoiceIndex(1);
-        ContinueToEnd(story);
         Assert.That(story.canContinue, Is.False);
         Assert.That(story.currentChoices, Is.Empty);
     }

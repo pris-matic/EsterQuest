@@ -79,13 +79,12 @@ public class FellowLabmateSceneTests
             .GetComponent<SpriteRenderer>();
         SpriteRenderer placeholder = labmate.transform.Find("Body_Box")
             .GetComponent<SpriteRenderer>();
-        Assert.That(placeholder.sprite, Is.SameAs(reference.sprite));
+        Assert.That(placeholder.sprite?.name, Is.EqualTo("labmateSprite_0"));
         Assert.That(placeholder.sharedMaterial,
             Is.SameAs(reference.sharedMaterial));
-        Assert.That(placeholder.bounds.size.x,
-            Is.EqualTo(1f).Within(0.01f));
-        Assert.That(placeholder.bounds.size.y,
-            Is.EqualTo(1f).Within(0.01f));
+        Assert.That(labmate.GetComponent<NpcSpriteAnimator2D>(), Is.Not.Null);
+        Assert.That(placeholder.transform.localScale,
+            Is.EqualTo(new Vector3(6f, 6f, 1f)));
 
         SerializedObject npc = new SerializedObject(
             labmate.GetComponent<NpcInkInteractable>());
@@ -136,10 +135,44 @@ public class FellowLabmateSceneTests
     }
 
     [Test]
-    public void PlayerStartsAreUnchangedAndLabmateBeginsNearTheMentor()
+    public void HubLabmateRouteAndNavigationMatchThePlayableRoom()
+    {
+        FellowLabmateRoute2D route = Find(hub, "Route_room1_level1")
+            .GetComponent<FellowLabmateRoute2D>();
+        FellowLabmateNavigationArea2D navigation =
+            ComponentsInScene<FellowLabmateNavigationArea2D>(hub)[0];
+        RoomCameraZone2D cameraZone = Find(hub, "CameraZone_hub")
+            .GetComponent<RoomCameraZone2D>();
+        Vector3 mentorPosition = Find(hub,
+            "Mentor_Introduction_Placeholder").transform.position;
+        Vector3 labmateStart = Find(bootstrap,
+            "FellowLabmate_Placeholder").transform.position;
+
+        Assert.That(Vector3.Distance(route.CompanionEntry.position,
+            mentorPosition), Is.LessThan(3f));
+        Assert.That(labmateStart, Is.EqualTo(route.CompanionEntry.position));
+        Assert.That(cameraZone.Contains(route.CompanionEntry.position),
+            Is.True);
+        foreach (Transform waypoint in route.Waypoints)
+            Assert.That(cameraZone.Contains(waypoint.position), Is.True,
+                waypoint.name);
+        Assert.That(Mathf.Abs(navigation.Bounds.center.x -
+            cameraZone.ActivationRegion.bounds.center.x),
+            Is.LessThan(2f));
+        Assert.That(navigation.Bounds.size.x,
+            Is.LessThanOrEqualTo(cameraZone.VisibleWallBounds.bounds.size.x + 1f),
+            "The hub navigation grid should end at the room walls.");
+    }
+
+    [Test]
+    public void HubSpawnAndLabmateBeginNearTheMentor()
     {
         Assert.That(Find(bootstrap, "Player").transform.position,
             Is.EqualTo(new Vector3(38f, -4f, 0f)));
+        Assert.That(Find(bootstrap, "Main Camera").transform.position,
+            Is.EqualTo(new Vector3(38f, -4f, -10f)));
+        Assert.That(Find(bootstrap, "PlayerCamera").transform.position,
+            Is.EqualTo(new Vector3(38f, -4f, -10f)));
         Assert.That(Find(hub, "PlayerSpawn").transform.position,
             Is.EqualTo(new Vector3(30f, 0f, 0f)));
 
@@ -203,9 +236,11 @@ public class FellowLabmateSceneTests
             Is.EqualTo(requiredLevelId));
         Assert.That(serialized.FindProperty("doorCollider")
             .objectReferenceValue, Is.SameAs(barrier));
+        SpriteRenderer doorArt = gate.transform.Find("WoodDoorArt")
+            ?.GetComponent<SpriteRenderer>();
+        Assert.That(doorArt, Is.Not.Null, gateName + " needs visible side-door art.");
         Assert.That(serialized.FindProperty("doorSprite")
-            .objectReferenceValue,
-            Is.SameAs(gate.GetComponent<SpriteRenderer>()));
+            .objectReferenceValue, Is.SameAs(doorArt));
     }
 
     [TestCase("GateToLevel2", "room2_level1")]
@@ -293,15 +328,16 @@ public class FellowLabmateSceneTests
             Is.True, message);
         Assert.That(matching.RoamingBounds.isTrigger, Is.True);
 
-        foreach (Transform waypoint in matching.Waypoints)
+        var routePoints = new List<Transform>(matching.Waypoints) { matching.CompanionEntry };
+        foreach (Transform point in routePoints)
         {
             foreach (Collider2D overlap in
-                Physics2D.OverlapCircleAll(waypoint.position, 0.45f))
+                Physics2D.OverlapCircleAll(point.position, 0.45f))
             {
                 if (overlap.gameObject.scene == scene && !overlap.isTrigger)
                 {
                     Assert.Fail(
-                        $"{matching.name}/{waypoint.name} overlaps " +
+                        $"{matching.name}/{point.name} overlaps " +
                         $"solid collider {overlap.name}.");
                 }
             }

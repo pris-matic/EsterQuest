@@ -1,5 +1,6 @@
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -36,7 +37,7 @@ public class DialogueUiSceneTests
     }
 
     [Test]
-    public void PortraitAndConversationUseEqualFixedBoxesWithClippedText()
+    public void SavedDialogueHasCompactFramesAndASeparateFooter()
     {
         GameObject gameUi = Find("GameUI");
         Transform root = gameUi.transform.Find("DialogueRoot");
@@ -51,20 +52,39 @@ public class DialogueUiSceneTests
             .GetComponent<RectTransform>();
 
         Assert.That(root.gameObject.activeSelf, Is.True);
-        Assert.That(portrait.sizeDelta.y, Is.EqualTo(180f));
-        Assert.That(conversation.sizeDelta.y, Is.EqualTo(180f));
-        Assert.That(portrait.sizeDelta.x, Is.EqualTo(160f));
+        Assert.That(portrait.sizeDelta.y, Is.LessThanOrEqualTo(72f));
+        Assert.That(portrait.sizeDelta.x, Is.EqualTo(portrait.sizeDelta.y));
+        Assert.That(conversation.sizeDelta.y, Is.LessThanOrEqualTo(80f));
+        Assert.That(viewport.rect.height, Is.GreaterThanOrEqualTo(54f),
+            "The compact box should have room for four GNF lines.");
+        Assert.That(conversation.GetComponent<Image>().sprite, Is.Not.Null);
+        Assert.That(portrait.GetComponent<Image>().sprite, Is.Not.Null);
+        Assert.That(conversation.Find("DialogueInterior")
+            .GetComponent<Image>().color.a, Is.EqualTo(1f));
+        RectTransform portraitInterior = portrait.Find("PortraitInterior")
+            .GetComponent<RectTransform>();
+        Assert.That(portraitInterior.rect.width, Is.GreaterThan(50f));
+        Assert.That(portraitInterior.GetComponent<Image>().color,
+            Is.EqualTo(Color.white),
+            "Opaque white portrait backgrounds should blend into the frame.");
         Assert.That(viewport.GetComponent<RectMask2D>(), Is.Not.Null);
         RectTransform keyHint = conversation.Find("KeyHint")
             .GetComponent<RectTransform>();
         Assert.That(keyHint.anchorMax.y, Is.EqualTo(0f),
             "The key hint must stay in its own bottom footer.");
-        Assert.That(keyHint.sizeDelta.y, Is.EqualTo(24f));
+        Assert.That(keyHint.anchoredPosition.y + keyHint.rect.height,
+            Is.LessThanOrEqualTo(viewport.offsetMin.y),
+            "The footer must stay clear of the body viewport.");
         Assert.That(conversation.GetComponentInChildren<ScrollRect>(true),
             Is.Null, "Dialogue scrolling should use the existing text offset.");
         Assert.That(conversation.Find("DialogueText"), Is.Null,
             "Story text belongs inside the clipped viewport.");
-        Assert.That(viewport.Find("DialogueText"), Is.Not.Null);
+        TMP_FontAsset gameFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+            "Assets/Nytrock/Global Nytrock Font/TMP/GNF.asset");
+        Assert.That(gameFont, Is.Not.Null);
+        TMP_Text storyText = viewport.Find("DialogueText").GetComponent<TMP_Text>();
+        Assert.That(storyText.font, Is.EqualTo(gameFont));
+        Assert.That(storyText.fontSharedMaterial, Is.EqualTo(gameFont.material));
         DialogueBoxUI controller = root.GetComponent<DialogueBoxUI>();
         Assert.That(controller, Is.Not.Null);
         PlayerInteractor2D playerInteractor = Find("Player")
@@ -77,6 +97,27 @@ public class DialogueUiSceneTests
             "The dialogue must disable the player's interaction prompt.");
         Assert.That(gameUi.GetComponentsInChildren<DialogueBoxUI>(true).Length,
             Is.EqualTo(1));
+    }
+
+    [Test]
+    public void SavedDialogueHasEveryAvailablePortraitExpression()
+    {
+        DialogueBoxUI controller = Find("GameUI").transform
+            .Find("DialogueRoot").GetComponent<DialogueBoxUI>();
+        foreach (string field in new[] {
+            "playerThinkingPortrait", "playerHappyPortrait",
+            "mentorThinkingPortrait", "mentorHappyPortrait",
+            "labmateThinkingPortrait", "labmateHappyPortrait",
+            "seniorChemistAHappyPortrait", "seniorChemistBHappyPortrait",
+            "seniorChemistCHappyPortrait"
+        })
+        {
+            FieldInfo slot = typeof(DialogueBoxUI).GetField(field,
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(slot, Is.Not.Null, field + " slot is missing");
+            Assert.That(slot.GetValue(controller), Is.InstanceOf<Sprite>(),
+                field + " is not connected in the saved scene");
+        }
     }
 
     [Test]
@@ -113,12 +154,14 @@ public class DialogueUiSceneTests
                 "They record what they see before drawing a conclusion.",
                 "Different functional groups give different clues.",
                 "They check the evidence again before choosing an answer.",
-                "1. Ask about the goal",
-                "2. Ask for a hint",
-                "3. End the conversation"
+                "A second reading may change their first interpretation.",
+                "They compare the sample with a known reference.",
+                "Then they record what still needs checking."
             });
             ui.ShowControlledDialogue(
-                longText, "Mentor", "Press 1-3 to choose");
+                longText, "Mentor", "Press 1-3 to choose",
+                new[] { "Ask about the goal", "Ask for a hint",
+                    "End the conversation" });
 
             float maximum = ReadFloat(ui, "maxScroll");
             RectTransform testViewport = dialogueClone.transform
@@ -129,10 +172,10 @@ public class DialogueUiSceneTests
                 .GetComponent<TMP_Text>();
             float preferred = testText.GetPreferredValues(
                 longText,
-                Mathf.Max(1f, testViewport.rect.width - 16f),
+                Mathf.Max(1f, testText.rectTransform.rect.width),
                 10000f).y;
             Assert.That(maximum, Is.GreaterThan(0f),
-                $"Long choices need a reachable lower section. " +
+                $"Long replies need a reachable lower section. " +
                 $"open={ui.IsOpen}, canvas={canvasObject.GetComponent<RectTransform>().rect.size}, " +
                 $"viewport={testViewport.rect.size}, " +
                 $"textHeight={testText.rectTransform.rect.height}, " +
@@ -142,6 +185,9 @@ public class DialogueUiSceneTests
             TMP_Text hint = dialogueClone.transform
                 .Find("DialogueBox/KeyHint").GetComponent<TMP_Text>();
             Assert.That(hint.text, Does.Contain("Up/Down or Wheel scroll"));
+            Assert.That(dialogueClone.transform.Find("ChoicePanel")
+                .gameObject.activeSelf, Is.True);
+            Assert.That(testText.text, Does.Not.Contain("1. Ask about the goal"));
 
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>(
                 "Stage1DialogueTestKeyboard");
@@ -154,7 +200,7 @@ public class DialogueUiSceneTests
                 Invoke(ui, "Update");
                 Assert.That(ReadFloat(ui, "scrollOffset"),
                     Is.GreaterThan(0f),
-                    "Down Arrow must reveal the lower dialogue choices.");
+                    "Down Arrow must reveal the lower spoken reply.");
 
                 InputSystem.QueueStateEvent(
                     keyboard, new KeyboardState(Key.UpArrow));
@@ -177,6 +223,14 @@ public class DialogueUiSceneTests
                 .GetComponent<RectTransform>();
             Assert.That(content.anchoredPosition.y,
                 Is.EqualTo(maximum).Within(0.01f));
+            testText.ForceMeshUpdate();
+            TMP_LineInfo lastLine = testText.textInfo.lineInfo[
+                testText.textInfo.lineCount - 1];
+            float lastLineBottom = testViewport.InverseTransformPoint(
+                content.TransformPoint(new Vector3(0f, lastLine.descender))).y;
+            Assert.That(lastLineBottom,
+                Is.GreaterThanOrEqualTo(testViewport.rect.yMin - 0.05f),
+                "Scrolling to the end should reveal the whole final line.");
 
             ui.SetContent("A short reply.");
             Assert.That(ReadFloat(ui, "scrollOffset"), Is.EqualTo(0f));
@@ -186,9 +240,11 @@ public class DialogueUiSceneTests
             ui.ShowDialogue("An object description.");
             Assert.That(dialogueClone.transform.Find("PortraitBox")
                 .gameObject.activeSelf, Is.False);
-            Assert.That(dialogueClone.transform.Find("DialogueBox")
-                .GetComponent<RectTransform>().sizeDelta.y,
-                Is.EqualTo(180f));
+            RectTransform plainDialogue = dialogueClone.transform.Find("DialogueBox")
+                .GetComponent<RectTransform>();
+            Assert.That(plainDialogue.rect.width, Is.EqualTo(
+                dialogueClone.GetComponent<RectTransform>().rect.width));
+            Assert.That(plainDialogue.rect.height, Is.LessThanOrEqualTo(80f));
             ui.HideDialogue();
         }
         finally

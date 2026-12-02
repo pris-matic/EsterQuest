@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -25,7 +26,7 @@ public class NpcSceneLayoutTests
     }
 
     [Test]
-    public void NpcBodiesMatchTheHubsSharpSampleSquare()
+    public void NpcBodiesUseDirectionalArtWithSharpCollisionBoxes()
     {
         SpriteRenderer reference = Find("SampleCrate_Alcohol")
             .GetComponent<SpriteRenderer>();
@@ -42,13 +43,13 @@ public class NpcSceneLayoutTests
             SpriteRenderer body = npc.transform.Find("Body_Box")
                 .GetComponent<SpriteRenderer>();
 
-            Assert.That(body.sprite, Is.SameAs(reference.sprite), npcName);
+            Assert.That(body.sprite, Is.Not.Null, npcName);
+            Assert.That(npc.GetComponent<NpcSpriteAnimator2D>(), Is.Not.Null,
+                npcName);
             Assert.That(body.sharedMaterial,
                 Is.SameAs(reference.sharedMaterial), npcName);
-            Assert.That(body.bounds.size.x, Is.EqualTo(1f).Within(0.01f),
-                npcName);
-            Assert.That(body.bounds.size.y, Is.EqualTo(1f).Within(0.01f),
-                npcName);
+            Assert.That(body.transform.localScale,
+                Is.EqualTo(new Vector3(6f, 6f, 1f)), npcName);
             Assert.That(npc.GetComponent<BoxCollider2D>().size,
                 Is.EqualTo(Vector2.one), npcName);
         }
@@ -68,6 +69,33 @@ public class NpcSceneLayoutTests
         float right = Find("SeniorChemist_A_Waypoint_Right")
             .transform.position.x;
         Assert.That(right - left, Is.GreaterThanOrEqualTo(8f));
+    }
+
+    [TestCase("SeniorChemist_B_Placeholder", "ChemicalTable",
+        "seniorChemistBSPrite_0", NpcSpriteAnimator2D.Direction.Down)]
+    [TestCase("SeniorChemist_D_Placeholder", "TeachingStorage",
+        "seniorChemistD_9", NpcSpriteAnimator2D.Direction.Up)]
+    public void StationaryChemistFacesTheirWorkstation(
+        string npcName, string workstationName, string idleSprite,
+        NpcSpriteAnimator2D.Direction facing)
+    {
+        Physics2D.SyncTransforms();
+        GameObject npc = Find(npcName);
+        Bounds body = npc.GetComponent<BoxCollider2D>().bounds;
+        Bounds station = Find(workstationName).GetComponent<BoxCollider2D>().bounds;
+        float clearance = facing == NpcSpriteAnimator2D.Direction.Down
+            ? body.min.y - station.max.y
+            : station.min.y - body.max.y;
+
+        Assert.That(body.center.x, Is.EqualTo(station.center.x).Within(0.05f));
+        Assert.That(clearance, Is.GreaterThan(0f).And.LessThan(0.75f));
+
+        var animator = new SerializedObject(npc.GetComponent<NpcSpriteAnimator2D>());
+        Assert.That(animator.FindProperty("idleFacing").enumValueIndex,
+            Is.EqualTo((int)facing));
+        SpriteRenderer visual = npc.transform.Find("Body_Box")
+            .GetComponent<SpriteRenderer>();
+        Assert.That(visual.sprite.name, Is.EqualTo(idleSprite));
     }
 
     private GameObject Find(string objectName)

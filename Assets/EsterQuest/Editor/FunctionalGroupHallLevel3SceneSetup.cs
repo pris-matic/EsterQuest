@@ -14,10 +14,6 @@ public static class FunctionalGroupHallLevel3SceneSetup
     private const string Objective =
         "Identify the arene, hydroxyl, and carboxylic acid features " +
         "in salicylic acid.";
-    private const string ResearchHint =
-        "Salicylic acid contains an arene ring, a hydroxyl group, " +
-        "and a carboxylic acid group. Its -OH is attached directly " +
-        "to the arene, so the hydroxyl is phenolic.";
 
     [MenuItem(
         "Tools/EsterQuest/Room 2/Apply Level 3 Functional Groups")]
@@ -95,16 +91,13 @@ public static class FunctionalGroupHallLevel3SceneSetup
         GameObject hintObject = Find(
             finalLevel,
             "ResearchNote_SalicylicAcid");
-        InteractableObject hint = hintObject != null
-            ? hintObject.GetComponent<InteractableObject>()
-            : null;
-        if (hint == null)
+        if (hintObject == null)
         {
             throw new InvalidOperationException(
                 "Level2-3_Mastery requires ResearchNote_SalicylicAcid.");
         }
 
-        SetString(hint, "interactionMessage", ResearchHint);
+        RoomHintBoard2D.ConfigureDiscoveryBoard(hintObject, "ResearchNote_ComplexStructures");
     }
 
     private static void ConfigureChallenge(GameObject finalLevel)

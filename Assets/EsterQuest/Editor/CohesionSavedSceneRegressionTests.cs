@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -84,6 +85,18 @@ public sealed class CohesionSavedSceneRegressionTests
             LevelManager finalManager = Find(final,
                 "Room6-AspirinApplicationChamber").GetComponent<LevelManager>();
             Assert.That(finalManager.GetLevelId(), Is.EqualTo("room6_level1"));
+            SceneTransitionTrigger exit = Find(lab,
+                "ExitToAspirinApplicationChamber")
+                .GetComponent<SceneTransitionTrigger>();
+            Assert.That(exit, Is.Not.Null);
+            var serialized = new SerializedObject(exit);
+            Assert.That(serialized.FindProperty("targetSceneName").stringValue,
+                Is.EqualTo(final.name));
+            Assert.That(serialized.FindProperty("requiredLevelId").stringValue,
+                Is.EqualTo("room5_level2"));
+            Assert.That(Find(final, "Room6-AspirinApplicationChamber")
+                .Find("ArrivalTrigger")?.GetComponent<LevelEntryTrigger>(),
+                Is.Not.Null);
         }
         finally
         {

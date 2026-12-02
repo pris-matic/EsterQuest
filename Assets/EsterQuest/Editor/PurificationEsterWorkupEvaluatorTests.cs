@@ -125,4 +125,37 @@ public class PurificationEsterWorkupEvaluatorTests
         Assert.That(result.IsEfficient, Is.False);
         Assert.That(result.Outcome, Is.EqualTo(PurificationOutcome.EsterYieldAndWaste));
     }
+
+    [Test]
+    public void EveryCompleteFiveLeverSettingProducesAResultAndOnlyTheIntendedRoutePasses()
+    {
+        int attempted = 0;
+        int accepted = 0;
+        foreach (WorkupUseChoice preFilter in new[] { WorkupUseChoice.Bypass, WorkupUseChoice.Use })
+        foreach (WorkupWashChoice wash in new[] { WorkupWashChoice.None,
+            WorkupWashChoice.Water, WorkupWashChoice.Bicarbonate, WorkupWashChoice.Hydroxide })
+        foreach (WorkupOutletChoice outlet in new[] { WorkupOutletChoice.Organic, WorkupOutletChoice.Aqueous })
+        foreach (WorkupUseChoice drying in new[] { WorkupUseChoice.Bypass, WorkupUseChoice.Use })
+        foreach (WorkupUseChoice distillation in new[] { WorkupUseChoice.Bypass, WorkupUseChoice.Use })
+        {
+            var choices = new PurificationEsterWorkupChoices();
+            choices.SetPreFilter(preFilter);
+            choices.SetWash(wash);
+            choices.SetOutlet(outlet);
+            choices.SetDrying(drying);
+            choices.SetDistillation(distillation);
+            Assert.That(choices.IsComplete, Is.True);
+
+            PurificationChainResult result = PurificationEsterWorkupEvaluator.Evaluate(choices);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Steps.Count, Is.EqualTo(4));
+            Assert.That(result.Feedback, Is.Not.Empty);
+            if (result.Success) accepted++;
+            attempted++;
+        }
+
+        Assert.That(attempted, Is.EqualTo(64));
+        Assert.That(accepted, Is.EqualTo(1),
+            "Every wrong complete route should run, while only the intended workup clears 5-2.");
+    }
 }

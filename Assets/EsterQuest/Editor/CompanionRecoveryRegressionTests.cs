@@ -159,6 +159,175 @@ public class CompanionRecoveryRegressionTests
     }
 
     [Test]
+    public void Room6CompanionRoamsBeforeTheObjectiveIsCleared()
+    {
+        route.Configure("room6", "room6_level1", route.CompanionEntry,
+            route.RoamingBounds, route.Waypoints);
+        LevelProgressionManager progression =
+            LevelProgressionManager.Instance;
+        bool created = progression == null;
+        GameObject progressObject = created
+            ? new GameObject("Room 6 companion progress") : null;
+        if (created)
+            progression = progressObject.AddComponent<LevelProgressionManager>();
+        string previousRoom = progression.State.currentRoomId;
+        string previousLevel = progression.State.currentLevelId;
+        try
+        {
+            progression.SetCurrentLocation("room6", "room6_level1");
+            SetField(director, "boundProgression", progression);
+            Assert.That(route.Validate(out string routeError), Is.True, routeError);
+            director.RefreshForCurrentLocation(false);
+            Assert.That(director.CurrentMode, Is.EqualTo(FellowLabmateMode.Roam),
+                "The labmate should choose reachable points in the player's current station.");
+            Assert.That(follower.IsFollowing, Is.False);
+        }
+        finally
+        {
+            if (created) Object.DestroyImmediate(progressObject);
+            else progression.SetCurrentLocation(previousRoom, previousLevel);
+        }
+    }
+
+    [Test]
+    public void Room6RoamingTargetsTheStationContainingThePlayer()
+    {
+        GameObject chamber = new GameObject("Room6-AspirinApplicationChamber");
+        Texture2D texture = new Texture2D(1, 1);
+        Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f),
+            new Vector2(0.5f, 0.5f), 1f);
+        try
+        {
+            routeObject.transform.SetParent(chamber.transform);
+            route.Configure("room6", "room6_level1", route.CompanionEntry,
+                route.RoamingBounds, route.Waypoints);
+            GameObject trial = new GameObject("Room6_ConnectedTrial");
+            trial.transform.SetParent(chamber.transform);
+            for (int number = 1; number <= 6; number++)
+            {
+                GameObject area = new GameObject("Station" + number + "Area");
+                area.transform.SetParent(trial.transform);
+                area.transform.position = new Vector2(number * 10f, 0f);
+                area.transform.localScale = new Vector3(8f, 8f, 1f);
+                area.AddComponent<SpriteRenderer>().sprite = sprite;
+            }
+            player.transform.position = new Vector2(20f, 0f);
+            SpriteRenderer selected = (SpriteRenderer)
+                typeof(FellowLabmateDirector2D).GetMethod("FindRoom6Station",
+                    PrivateInstance).Invoke(director, null);
+            Assert.That(selected.name, Is.EqualTo("Station2Area"));
+            player.transform.position = new Vector2(50f, 0f);
+            selected = (SpriteRenderer)
+                typeof(FellowLabmateDirector2D).GetMethod("FindRoom6Station",
+                    PrivateInstance).Invoke(director, null);
+            Assert.That(selected.name, Is.EqualTo("Station5Area"));
+        }
+        finally
+        {
+            routeObject.transform.SetParent(null);
+            Object.DestroyImmediate(chamber);
+            Object.DestroyImmediate(sprite);
+            Object.DestroyImmediate(texture);
+        }
+    }
+
+    [Test]
+    public void Room6StallRecoveryNeverTeleportsAcrossTheGuideWall()
+    {
+        route.Configure("room6", "room6_level1", route.CompanionEntry,
+            route.RoamingBounds, route.Waypoints);
+        follower.RecordPlayerPosition(player.transform.position);
+        Invoke(director, "ApplyMode", FellowLabmateMode.Follow);
+        SetField(director, "stallWatchStarted", true);
+        SetField(director, "stallAnchor", body.position);
+        SetField(director, "stallGoal", new Vector2(3f, 0f));
+        SetField(director, "stallReferenceDistance", 6f);
+        SetField(director, "stallDuration", 2f);
+
+        Vector2 before = body.position;
+        Invoke(director, "RecoverIfStalled");
+        Assert.That(body.position, Is.EqualTo(before),
+            "A Room 6 blockage must cause rerouting, never a sudden relocation.");
+    }
+
+    [Test]
+    public void OverlappedPuzzleObjectReleasesLabmateToNearbyOpenFloor()
+    {
+        wall.transform.position = body.position;
+        wall.GetComponent<BoxCollider2D>().size =
+            new Vector2(1.4f, 1.4f);
+        Physics2D.SyncTransforms();
+        Assert.That(solid.Distance(wall.GetComponent<Collider2D>())
+            .isOverlapped, Is.True);
+
+        bool recovered = (bool)typeof(FellowLabmateDirector2D)
+            .GetMethod("TryRecoverEmbedded", PrivateInstance)
+            .Invoke(director, new object[] { body.position });
+        Physics2D.SyncTransforms();
+        Assert.That(recovered, Is.True);
+        Assert.That(solid.Distance(wall.GetComponent<Collider2D>())
+            .isOverlapped, Is.False);
+        Assert.That(solid.Distance(player.GetComponent<Collider2D>())
+            .isOverlapped, Is.False);
+        Assert.That(Vector2.Distance(body.position, new Vector2(-3f, 0f)),
+            Is.LessThanOrEqualTo(3.2f));
+    }
+
+    [Test]
+    public void Room6RoamTargetKeepsClearOfPlayerAndEControls()
+    {
+        GameObject control = new GameObject("Station control");
+        try
+        {
+            control.transform.position = new Vector2(-1f, 2f);
+            BoxCollider2D reach = control.AddComponent<BoxCollider2D>();
+            reach.isTrigger = true;
+            reach.size = new Vector2(1.6f, 1.6f);
+            InteractableObject interactable = control.AddComponent<NpcInkInteractable>();
+            Physics2D.SyncTransforms();
+            MethodInfo check = typeof(FellowLabmateDirector2D).GetMethod(
+                "IsRoamTargetClearOfActivity", PrivateInstance);
+            Assert.That(check, Is.Not.Null);
+            var controls = new[] { interactable };
+            Assert.That(check.Invoke(director,
+                new object[] { (Vector2)player.transform.position, controls }),
+                Is.False, "The labmate should not wander onto the player.");
+            Assert.That(check.Invoke(director,
+                new object[] { (Vector2)control.transform.position, controls }),
+                Is.False, "The labmate should not occupy an E target.");
+            Assert.That(check.Invoke(director,
+                new object[] { new Vector2(-4f, 4f), controls }),
+                Is.True, "Open station floor should remain available.");
+        }
+        finally
+        {
+            Object.DestroyImmediate(control);
+        }
+    }
+
+    [Test]
+    public void DeepProcessFootprintOverlapFindsOpenFloorBeyondTheNearRings()
+    {
+        route.RoamingBounds.GetComponent<BoxCollider2D>().size =
+            new Vector2(30f, 20f);
+        wall.transform.position = body.position;
+        wall.GetComponent<BoxCollider2D>().size = new Vector2(9f, 6f);
+        Physics2D.SyncTransforms();
+        Assert.That(solid.Distance(wall.GetComponent<Collider2D>())
+            .isOverlapped, Is.True);
+
+        bool recovered = (bool)typeof(FellowLabmateDirector2D)
+            .GetMethod("TryRecoverEmbedded", PrivateInstance)
+            .Invoke(director, new object[] { body.position });
+        Physics2D.SyncTransforms();
+        Assert.That(recovered, Is.True);
+        Assert.That(solid.Distance(wall.GetComponent<Collider2D>())
+            .isOverlapped, Is.False);
+        Assert.That(Vector2.Distance(body.position, new Vector2(-3f, 0f)),
+            Is.LessThanOrEqualTo(16f));
+    }
+
+    [Test]
     public void BlockedFollowRecoversWithoutOverlappingPlayer()
     {
         follower.RecordPlayerPosition(player.transform.position);

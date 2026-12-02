@@ -142,7 +142,7 @@ public sealed class Room2ChemistADirectorTests
     }
 
     [Test]
-    public void CatchUpUsesAnUnoccupiedSpotInsideTheFirstBay()
+    public void OccupiedStandMakesChemistAWalkToANearbySpotInsideTheFirstBay()
     {
         Assert.That(LevelProgressionManager.Instance, Is.Null);
         GameObject manager = new GameObject("Progression");
@@ -176,7 +176,7 @@ public sealed class Room2ChemistADirectorTests
             director.RefreshForProgression();
             Physics2D.SyncTransforms();
 
-            Assert.That(director.CatchUpToFirstBay(), Is.True);
+            WalkToFirstBay(director, actor);
             Assert.That(director.CurrentBay, Is.EqualTo(1));
             Assert.That(occupied.bounds.Intersects(
                 actor.GetComponent<BoxCollider2D>().bounds), Is.False);
@@ -192,7 +192,7 @@ public sealed class Room2ChemistADirectorTests
     }
 
     [Test]
-    public void PersistentBlockerCannotLeaveChemistAStuckBeforeFirstBay()
+    public void ChemistAWalksAroundAPersistentBlockerBeforeTheFirstBay()
     {
         Assert.That(LevelProgressionManager.Instance, Is.Null);
         GameObject manager = new GameObject("Progression");
@@ -226,11 +226,7 @@ public sealed class Room2ChemistADirectorTests
             director.RefreshForProgression();
             Physics2D.SyncTransforms();
 
-            for (int i = 0; i < 5; i++)
-                typeof(Room2ChemistADirector2D).GetMethod(
-                        "AdvanceTravel", PrivateInstance)
-                    .Invoke(director, new object[] { 1f });
-
+            WalkToFirstBay(director, actor);
             Assert.That(director.CurrentBay, Is.EqualTo(1));
             Assert.That(director.IsTraveling, Is.False);
             Assert.That(actor.GetComponent<BoxCollider2D>().bounds.Intersects(
@@ -243,6 +239,22 @@ public sealed class Room2ChemistADirectorTests
             Object.DestroyImmediate(points);
             DestroyProgression(manager);
         }
+    }
+
+    private static void WalkToFirstBay(Room2ChemistADirector2D director,
+        GameObject actor)
+    {
+        const float tick = 0.05f;
+        var advance = typeof(Room2ChemistADirector2D).GetMethod(
+            "AdvanceTravel", PrivateInstance);
+        for (int i = 0; i < 360 && director.CurrentBay == 0; i++)
+        {
+            Vector2 previous = actor.transform.position;
+            advance.Invoke(director, new object[] { tick });
+            Assert.That(Vector2.Distance(previous, actor.transform.position),
+                Is.LessThanOrEqualTo(0.12f), "Chemist A moved faster than walking.");
+        }
+        Physics2D.SyncTransforms();
     }
 
     private static Transform Point(Transform parent, string name, float x)
