@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -8,13 +10,28 @@ public class LevelManager : MonoBehaviour
 
     [Header("Level Setup")]
     [TextArea(2, 4)]
-    [SerializeField] private string initialObjective = "Inspect the laboratory table.";
+    [SerializeField] private string initialObjective = "";
+    [SerializeField] private MonoBehaviour objectiveStateSource;
+
+    [Tooltip(
+        "Only the room entrance LevelManager should initialize on scene load. " +
+        "Later areas are activated by their LevelEntryTrigger.")]
+    [SerializeField] private bool initializeOnStart = true;
 
     [SerializeField] private Transform playerSpawnPoint;
     [SerializeField] private Transform playerTransform;
 
-    private void Start()
+    private IEnumerator Start()
     {
+        if (!initializeOnStart)
+            yield break;
+
+        // Additively loaded rooms start before SceneFlowManager has moved the
+        // player and made the destination active. Do not publish that room's
+        // location or objective while the player is still in the old room.
+        while (SceneManager.GetActiveScene().handle != gameObject.scene.handle)
+            yield return null;
+
         InitializeLevel();
     }
 
@@ -26,7 +43,12 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
-        LevelProgressionManager.Instance.SetCurrentLocation(roomId, levelId);
+        string overrideLevelId = (objectiveStateSource as IRoomEntryLevelOverride)
+            ?.GetLevelIdOnEntry();
+        string enteringLevelId = string.IsNullOrWhiteSpace(overrideLevelId)
+            ? levelId : overrideLevelId;
+        LevelProgressionManager.Instance.SetCurrentLocation(
+            roomId, enteringLevelId);
 
         if (playerTransform != null && playerSpawnPoint != null)
         {
@@ -35,10 +57,12 @@ public class LevelManager : MonoBehaviour
 
         if (JournalManager.Instance != null)
         {
-            JournalManager.Instance.SetObjective(initialObjective);
+            string currentObjective = objectiveStateSource is ILevelObjectiveState state
+                ? state.GetObjectiveOnEntry() : initialObjective;
+            JournalManager.Instance.SetObjective(currentObjective);
         }
 
-        Debug.Log($"Initialized level: {levelId}");
+        Debug.Log($"Initialized level: {enteringLevelId}");
         Debug.Log($"Initial objective: {initialObjective}");
     }
 
@@ -63,5 +87,10 @@ public class LevelManager : MonoBehaviour
     public string GetInitialObjective()
     {
         return initialObjective;
+    }
+
+    public void ConfigureStartInitialization(bool shouldInitialize)
+    {
+        initializeOnStart = shouldInitialize;
     }
 }

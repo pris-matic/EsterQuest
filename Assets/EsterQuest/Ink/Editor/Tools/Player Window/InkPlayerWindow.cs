@@ -512,7 +512,7 @@ namespace Ink.UnityIntegration {
 					public bool boolValue;
 					public string inkVariablePath;
 					public object inkVariableValue;
-					public InkList inkListVariableValue;
+					[NonSerialized] public InkList inkListVariableValue;
 					public string inkListVariablePath;
 
 					public void RefreshInkVariableValue (Story story) {
@@ -568,10 +568,11 @@ namespace Ink.UnityIntegration {
 			public string searchString = string.Empty;
 			public List<string> expandedVariables = new List<string>();
 		}
+		[System.Serializable]
 		public class ObservedVariablesPanelState : BaseStoryPanelState {
 			// The cache is used to restore observed variables when the user exits play mode.
 			public List<string> restorableObservedVariableNames = new List<string>();
-			public Dictionary<string, ObservedVariable> observedVariables = new Dictionary<string, ObservedVariable>();
+			[NonSerialized] public Dictionary<string, ObservedVariable> observedVariables = new Dictionary<string, ObservedVariable>();
 		}
 
 		[System.Serializable]

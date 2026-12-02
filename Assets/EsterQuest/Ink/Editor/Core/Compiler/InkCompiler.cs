@@ -259,7 +259,7 @@ namespace Ink.UnityIntegration {
 
 		#if UNITY_2020_2_OR_NEWER
 		// ID for the Unity Progress API, which shows progress of the compile in the bottom right of Unity.
-		static int compileProgressID;
+		static int compileProgressID = -1;
 		#endif
 		
 		#region Serialized Private Variables
@@ -387,7 +387,7 @@ namespace Ink.UnityIntegration {
 							// TODO - Cancel the thread if it's still going. Not critical, since its kinda fine if it compiles a bit later, but it's not clear.
 							compileThreadActive = false;
 							RemoveCompilingFile(i);
-							Debug.LogError("Ink Compiler timed out for "+compilingFile.inkAbsoluteFilePath+".\nCompilation should never take more than a few seconds, but for large projects or slow computers you may want to increase the timeout time in the InkSettings file.\nIf this persists there may be another issue; or else check an ink file exists at this path and try Assets/Recompile Ink, else please report as a bug with the following error log at this address: https://github.com/inkle/ink/issues\nError log:\n"+string.Join("\n",compilingFile.unhandledErrorOutput.ToArray()));
+							Debug.LogError("Ink Compiler timed out for "+compilingFile.inkAbsoluteFilePath+".\nCompilation should never take more than a few seconds, but for large projects or slow computers you may want to increase the timeout time in the InkSettings file.\nIf this persists there may be another issue; or else check an ink file exists at this path and try Assets/Recompile Ink, else please report as a bug with the following error log at this address: https://github.com/inkle/ink/issues\nError log:\n"+string.Join("\n",compilingFile.unhandledErrorOutput.ToArray()));  
 							TryCompileNextFileInStack();
 						}
 					}
@@ -527,8 +527,10 @@ namespace Ink.UnityIntegration {
 			item.state = CompilationStackItemState.Compiling;
 			item.startTime = DateTime.Now;
 			#if UNITY_2020_2_OR_NEWER
-			Progress.SetStepLabel(compileProgressID, item.inkFile.filePath);
-			Progress.Report(compileProgressID, instance.compilationStack.IndexOf(item), instance.compilationStack.Count);
+			if(compileProgressID >= 0 && Progress.Exists(compileProgressID)) {
+				Progress.SetStepLabel(compileProgressID, item.inkFile.filePath);
+				Progress.Report(compileProgressID, instance.compilationStack.IndexOf(item), instance.compilationStack.Count);
+			}
 			#endif
 		}
 
@@ -693,7 +695,9 @@ namespace Ink.UnityIntegration {
 
 			// Clean up locks and progress bars
 			#if UNITY_2020_2_OR_NEWER
-			Progress.Remove(compileProgressID);
+			if(compileProgressID >= 0 && Progress.Exists(compileProgressID)) {
+				Progress.Remove(compileProgressID);
+			}
 			compileProgressID = -1;
 			#endif
 			

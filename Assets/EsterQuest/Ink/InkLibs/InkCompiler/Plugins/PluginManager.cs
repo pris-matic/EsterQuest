@@ -15,7 +15,25 @@ namespace Ink
             {
                 foreach (string file in Directory.GetFiles(pluginName, "*.dll"))
                 {
-                    foreach (Type type in Assembly.LoadFile(Path.GetFullPath(file)).GetExportedTypes())
+                    Assembly pluginAssembly;
+#if UNITY_5_3_OR_NEWER
+                    // Unity must load plugin DLLs through its asset pipeline, not into a separate load context.
+                    string assemblyName = AssemblyName.GetAssemblyName(file).FullName;
+                    pluginAssembly = null;
+                    foreach (Assembly loadedAssembly in UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies())
+                    {
+                        if (loadedAssembly.FullName == assemblyName)
+                        {
+                            pluginAssembly = loadedAssembly;
+                            break;
+                        }
+                    }
+                    if (pluginAssembly == null)
+                        throw new InvalidOperationException("Import the Ink compiler plugin DLL as a Unity asset before using it: " + file);
+#else
+                    pluginAssembly = Assembly.LoadFile(Path.GetFullPath(file));
+#endif
+                    foreach (Type type in pluginAssembly.GetExportedTypes())
                     {
                         if (typeof(IPlugin).IsAssignableFrom(type))
                         {
@@ -65,4 +83,3 @@ namespace Ink
         List<IPlugin> _plugins;
     }
 }
-

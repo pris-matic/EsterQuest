@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class JournalManager : MonoBehaviour
@@ -12,6 +13,7 @@ public class JournalManager : MonoBehaviour
     public string CurrentObjective { get; private set; }
 
     private readonly HashSet<string> unlockedEntryIds = new HashSet<string>();
+    private readonly HashSet<string> seenFollowUps = new HashSet<string>();
 
     public event Action<string> OnObjectiveUpdated;
     public event Action<JournalEntryDefinition> OnEntryUnlocked;
@@ -64,6 +66,13 @@ public class JournalManager : MonoBehaviour
         TryUnlockEntry(entryId, JournalUnlockType.ManualDiscovery);
     }
 
+    public void MarkFollowUpSeen(string entryId)
+    {
+        if (IsEntryUnlocked(entryId)) seenFollowUps.Add(entryId);
+    }
+
+    public bool HasSeenFollowUp(string entryId) => seenFollowUps.Contains(entryId);
+
     public void AddHint(string entryId)
     {
         TryUnlockEntry(entryId, JournalUnlockType.FeedbackEvent);
@@ -72,6 +81,13 @@ public class JournalManager : MonoBehaviour
     public bool IsEntryUnlocked(string entryId)
     {
         return unlockedEntryIds.Contains(entryId);
+    }
+
+    public bool HasUndiscoveredEntries(JournalSection section)
+    {
+        return journalEntryData != null && journalEntryData.entries != null &&
+            Array.Exists(journalEntryData.entries, entry => entry != null && !entry.retired &&
+                entry.section == section && !IsEntryUnlocked(entry.entryId));
     }
 
     public List<JournalEntryDefinition> GetEntriesBySection(JournalSection section)
@@ -91,7 +107,26 @@ public class JournalManager : MonoBehaviour
             }
         }
 
-        return matchingEntries;
+        RoomDefinition[] rooms = LevelProgressionManager.Instance?.GetGameProgressionData()?.rooms;
+        if (rooms == null || matchingEntries.Count < 2) return matchingEntries;
+
+        return matchingEntries.OrderBy(entry => RoomIndex(entry, rooms)).ToList();
+    }
+
+    private static int RoomIndex(JournalEntryDefinition entry, RoomDefinition[] rooms)
+    {
+        int index = -1;
+        if (entry.unlockType == JournalUnlockType.LevelCompleted && !string.IsNullOrEmpty(entry.unlockId))
+        {
+            index = Array.FindIndex(rooms, room =>
+                room?.levels?.Any(level => level != null && level.levelId == entry.unlockId) == true);
+        }
+        else if (!string.IsNullOrEmpty(entry.sourceRoomId))
+        {
+            index = Array.FindIndex(rooms, room => room?.roomId == entry.sourceRoomId);
+        }
+
+        return index >= 0 ? index : rooms.Length;
     }
 
     public List<JournalEntryDefinition> GetAllUnlockedEntries()

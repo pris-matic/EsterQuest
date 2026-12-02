@@ -1,0 +1,1822 @@
+fileFormatVersion: 2
+guid: 97ed51f2e68d08b4d867ca8228e001ab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2923203385084696846
+    second: solid_collector_0
+  - first:
+      213: 7150462546097800987
+    second: solid_collector_1
+  - first:
+      213: 7699383106421881184
+    second: solid_collector_2
+  - first:
+      213: -1265131735035287297
+    second: solid_collector_3
+  - first:
+      213: 6985913393084621003
+    second: solid_collector_4
+  - first:
+      213: 2474887044188254551
+    second: solid_collector_5
+  - first:
+      213: 7783159544179733266
+    second: solid_collector_6
+  - first:
+      213: 247823921069870676
+    second: solid_collector_7
+  - first:
+      213: 6468894010154535689
+    second: solid_collector_8
+  - first:
+      213: -2100453821639445773
+    second: solid_collector_9
+  - first:
+      213: -9003849198695590250
+    second: solid_collector_10
+  - first:
+      213: 1339182313040703339
+    second: solid_collector_11
+  - first:
+      213: -6366622035485287570
+    second: solid_collector_12
+  - first:
+      213: 6001954538848903926
+    second: solid_collector_13
+  - first:
+      213: -258856351036234599
+    second: solid_collector_14
+  - first:
+      213: 8600166038565353872
+    second: solid_collector_15
+  - first:
+      213: -523905823845263357
+    second: solid_collector_16
+  - first:
+      213: 4117684060267510289
+    second: solid_collector_17
+  - first:
+      213: -6719243602530014832
+    second: solid_collector_18
+  - first:
+      213: -8564990099963529573
+    second: solid_collector_19
+  - first:
+      213: -7662702737054013251
+    second: solid_collector_20
+  - first:
+      213: 3883341633528991700
+    second: solid_collector_21
+  - first:
+      213: 2431877021147683100
+    second: solid_collector_22
+  - first:
+      213: -6839526012710457601
+    second: solid_collector_23
+  - first:
+      213: 7702697606139208571
+    second: solid_collector_24
+  - first:
+      213: -616200985924703681
+    second: solid_collector_25
+  - first:
+      213: 5034309469758068826
+    second: solid_collector_26
+  - first:
+      213: 4779794532479984802
+    second: solid_collector_27
+  - first:
+      213: -8767191331503173099
+    second: solid_collector_28
+  - first:
+      213: 9151392774507977970
+    second: solid_collector_29
+  - first:
+      213: -8404694604919854463
+    second: solid_collector_30
+  - first:
+      213: 672188526173647611
+    second: solid_collector_31
+  - first:
+      213: 1512101250090369851
+    second: solid_collector_32
+  - first:
+      213: -3107432531312400470
+    second: solid_collector_33
+  - first:
+      213: -3036510311287149151
+    second: solid_collector_34
+  - first:
+      213: -6570366931434565203
+    second: solid_collector_35
+  - first:
+      213: 2511615080276654079
+    second: solid_collector_36
+  - first:
+      213: -1965694292396722904
+    second: solid_collector_37
+  - first:
+      213: 3152815507761607958
+    second: solid_collector_38
+  - first:
+      213: 1479925586331030504
+    second: solid_collector_39
+  - first:
+      213: 7892136988373314522
+    second: solid_collector_40
+  - first:
+      213: -7382734779702501248
+    second: solid_collector_41
+  - first:
+      213: -7521278532771413982
+    second: solid_collector_42
+  - first:
+      213: -6963778637759592604
+    second: solid_collector_43
+  - first:
+      213: -9052586109876387910
+    second: solid_collector_44
+  - first:
+      213: 4775522311258002011
+    second: solid_collector_45
+  - first:
+      213: -3419580590439050558
+    second: solid_collector_46
+  - first:
+      213: 7771049371531141525
+    second: solid_collector_47
+  - first:
+      213: 7720949642568043504
+    second: solid_collector_48
+  - first:
+      213: -528188394121476033
+    second: solid_collector_49
+  - first:
+      213: -1822230100646303176
+    second: solid_collector_50
+  - first:
+      213: -2564193349911007608
+    second: solid_collector_51
+  - first:
+      213: -7226534706286979997
+    second: solid_collector_52
+  - first:
+      213: -3100131383471445
+    second: solid_collector_53
+  - first:
+      213: -7805605964568568915
+    second: solid_collector_54
+  - first:
+      213: 2117850881701332243
+    second: solid_collector_55
+  - first:
+      213: 5099737416474764692
+    second: solid_collector_56
+  - first:
+      213: 2764773763560837603
+    second: solid_collector_57
+  - first:
+      213: 860976054961864355
+    second: solid_collector_58
+  - first:
+      213: -2197009022361613469
+    second: solid_collector_59
+  - first:
+      213: -2972329799988048400
+    second: solid_collector_60
+  - first:
+      213: 3742443515535221641
+    second: solid_collector_61
+  - first:
+      213: -3389074224620580293
+    second: solid_collector_62
+  - first:
+      213: 1383902411866675946
+    second: solid_collector_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: solid_collector_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 166
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09513eadfd419820800000000000000
+      internalID: 2923203385084696846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 166
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1705e70dcb8b3360800000000000000
+      internalID: 7150462546097800987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_2
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0697be76424b9da60800000000000000
+      internalID: 7699383106421881184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_3
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 166
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8e523d369517ee0800000000000000
+      internalID: -1265131735035287297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_4
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0e372d733f2f060800000000000000
+      internalID: 6985913393084621003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_5
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 166
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751be0877a0985220800000000000000
+      internalID: 2474887044188254551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_6
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21336055e56530c60800000000000000
+      internalID: 7783159544179733266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_7
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 166
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ec63e0b82707300800000000000000
+      internalID: 247823921069870676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_8
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 158
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bc9ec14d026c950800000000000000
+      internalID: 6468894010154535689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_9
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 140
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2b11eb060b9d2e0800000000000000
+      internalID: -2100453821639445773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_10
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 140
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6965094bbd6eb0380800000000000000
+      internalID: -9003849198695590250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_11
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 140
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fe64ae73bb59210800000000000000
+      internalID: 1339182313040703339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_12
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 140
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b99b39df635a7a0800000000000000
+      internalID: -6366622035485287570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_13
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 140
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2e1267ad93b4350800000000000000
+      internalID: 6001954538848903926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_14
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 131
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 994a1ac258b586cf0800000000000000
+      internalID: -258856351036234599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_15
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 131
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099f01a427de95770800000000000000
+      internalID: 8600166038565353872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_16
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 131
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308d1f1dd66bab8f0800000000000000
+      internalID: -523905823845263357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_17
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 131
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a788d16d3f42930800000000000000
+      internalID: 4117684060267510289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_18
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 131
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099e1e72b8370c2a0800000000000000
+      internalID: -6719243602530014832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_19
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 119
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96bfe222ea032980800000000000000
+      internalID: -8564990099963529573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_20
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 122
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db86b7a957c98a590800000000000000
+      internalID: -7662702737054013251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_21
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 122
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df0bff04a664e530800000000000000
+      internalID: 3883341633528991700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_22
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 122
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1951fe1443cfb120800000000000000
+      internalID: 2431877021147683100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_23
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 118
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe695c245f1511a0800000000000000
+      internalID: -6839526012710457601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_24
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 105
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73ed2289aa75ea60800000000000000
+      internalID: 7702697606139208571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_25
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 105
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a66b3d770d277f0800000000000000
+      internalID: -616200985924703681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_26
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 105
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5890523ac57dd540800000000000000
+      internalID: 5034309469758068826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_27
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 105
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a4e2d78dcd355240800000000000000
+      internalID: 4779794532479984802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_28
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 105
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5129edf3feda45680800000000000000
+      internalID: -8767191331503173099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_29
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 96
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcdf940e37400f70800000000000000
+      internalID: 9151392774507977970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_30
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 96
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a2c1c69c68c5b80800000000000000
+      internalID: -8404694604919854463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_31
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 96
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf27ca437e7145900800000000000000
+      internalID: 672188526173647611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_32
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 96
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b338f0453101cf410800000000000000
+      internalID: 1512101250090369851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_33
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 96
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7a1af939e20e4d0800000000000000
+      internalID: -3107432531312400470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_34
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 70
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad2be2c5f52cd5d0800000000000000
+      internalID: -3036510311287149151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_35
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 85
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da19edf461e51d4a0800000000000000
+      internalID: -6570366931434565203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_36
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 70
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff77760cb9c0bd220800000000000000
+      internalID: 2511615080276654079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_37
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 85
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8253eaca47378b4e0800000000000000
+      internalID: -1965694292396722904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_38
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 70
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615397efffc01cb20800000000000000
+      internalID: 3152815507761607958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_39
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 85
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3d543da70c98410800000000000000
+      internalID: 1479925586331030504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_40
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 70
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb66bec6c0868d60800000000000000
+      internalID: 7892136988373314522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_41
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 70
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08029e055d14b8990800000000000000
+      internalID: -7382734779702501248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_42
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 85
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220836d160d0f9790800000000000000
+      internalID: -7521278532771413982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_43
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 61
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467c2e18930bb5f90800000000000000
+      internalID: -6963778637759592604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_44
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 61
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfbe2e45e0ce5280800000000000000
+      internalID: -9052586109876387910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_45
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 61
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b525c738d30164240800000000000000
+      internalID: 4775522311258002011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_46
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 61
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c25f0a12953b80d0800000000000000
+      internalID: -3419580590439050558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_47
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 61
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591e22a0b3058db60800000000000000
+      internalID: 7771049371531141525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_48
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 35
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb82f5eac2562b60800000000000000
+      internalID: 7720949642568043504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_49
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38c7e9347f7ba8f0800000000000000
+      internalID: -528188394121476033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_50
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 35
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ae3f7c06326b6e0800000000000000
+      internalID: -1822230100646303176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_51
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ea223ebb72a6cd0800000000000000
+      internalID: -2564193349911007608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_52
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 35
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3649bb2f8f036bb90800000000000000
+      internalID: -7226534706286979997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_53
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 35
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2912a627cf4fff0800000000000000
+      internalID: -3100131383471445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_54
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 35
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab58392bbaeca390800000000000000
+      internalID: -7805605964568568915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_55
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 26
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3154e03f72e146d10800000000000000
+      internalID: 2117850881701332243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_56
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 22
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4952fb42928e5c640800000000000000
+      internalID: 5099737416474764692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_57
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 0
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e11d5de6137e5620800000000000000
+      internalID: 2764773763560837603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_58
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae7e1c092dc2fb00800000000000000
+      internalID: 860976054961864355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_59
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 0
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bcec53fe7a281e0800000000000000
+      internalID: -2197009022361613469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_60
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 15
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd87648bc920c6d0800000000000000
+      internalID: -2972329799988048400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_61
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983e07f8c84dfe330800000000000000
+      internalID: 3742443515535221641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_62
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 13
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32de04e2f697f0d0800000000000000
+      internalID: -3389074224620580293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: solid_collector_63
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 0
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea9e1f49eb943310800000000000000
+      internalID: 1383902411866675946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      solid_collector_0: 2923203385084696846
+      solid_collector_1: 7150462546097800987
+      solid_collector_10: -9003849198695590250
+      solid_collector_11: 1339182313040703339
+      solid_collector_12: -6366622035485287570
+      solid_collector_13: 6001954538848903926
+      solid_collector_14: -258856351036234599
+      solid_collector_15: 8600166038565353872
+      solid_collector_16: -523905823845263357
+      solid_collector_17: 4117684060267510289
+      solid_collector_18: -6719243602530014832
+      solid_collector_19: -8564990099963529573
+      solid_collector_2: 7699383106421881184
+      solid_collector_20: -7662702737054013251
+      solid_collector_21: 3883341633528991700
+      solid_collector_22: 2431877021147683100
+      solid_collector_23: -6839526012710457601
+      solid_collector_24: 7702697606139208571
+      solid_collector_25: -616200985924703681
+      solid_collector_26: 5034309469758068826
+      solid_collector_27: 4779794532479984802
+      solid_collector_28: -8767191331503173099
+      solid_collector_29: 9151392774507977970
+      solid_collector_3: -1265131735035287297
+      solid_collector_30: -8404694604919854463
+      solid_collector_31: 672188526173647611
+      solid_collector_32: 1512101250090369851
+      solid_collector_33: -3107432531312400470
+      solid_collector_34: -3036510311287149151
+      solid_collector_35: -6570366931434565203
+      solid_collector_36: 2511615080276654079
+      solid_collector_37: -1965694292396722904
+      solid_collector_38: 3152815507761607958
+      solid_collector_39: 1479925586331030504
+      solid_collector_4: 6985913393084621003
+      solid_collector_40: 7892136988373314522
+      solid_collector_41: -7382734779702501248
+      solid_collector_42: -7521278532771413982
+      solid_collector_43: -6963778637759592604
+      solid_collector_44: -9052586109876387910
+      solid_collector_45: 4775522311258002011
+      solid_collector_46: -3419580590439050558
+      solid_collector_47: 7771049371531141525
+      solid_collector_48: 7720949642568043504
+      solid_collector_49: -528188394121476033
+      solid_collector_5: 2474887044188254551
+      solid_collector_50: -1822230100646303176
+      solid_collector_51: -2564193349911007608
+      solid_collector_52: -7226534706286979997
+      solid_collector_53: -3100131383471445
+      solid_collector_54: -7805605964568568915
+      solid_collector_55: 2117850881701332243
+      solid_collector_56: 5099737416474764692
+      solid_collector_57: 2764773763560837603
+      solid_collector_58: 860976054961864355
+      solid_collector_59: -2197009022361613469
+      solid_collector_6: 7783159544179733266
+      solid_collector_60: -2972329799988048400
+      solid_collector_61: 3742443515535221641
+      solid_collector_62: -3389074224620580293
+      solid_collector_63: 1383902411866675946
+      solid_collector_7: 247823921069870676
+      solid_collector_8: 6468894010154535689
+      solid_collector_9: -2100453821639445773
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

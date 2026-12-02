@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3dcb378a4e0b9157ef58422bbe0c, type: 3}
+  m_Name: Room4Level1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionSetupDefinition
+  levelId: room4_level1
+  taskMode: 1
+  objective: Test the proposed ester setup against the ethyl benzoate target.
+  completionObjective: Proceed to the aspirin synthesis station.
+  targetStartingMaterialId: benzoic_acid
+  targetSecondReactantId: ethanol
+  targetCatalystId: sulfuric_acid
+  acceptedCatalystIds:
+  - sulfuric_acid
+  catalystSourceIds:
+  - sulfuric_acid
+  - water
+  startingMaterialOptions:
+  - benzoic_acid
+  secondReactantOptions:
+  - ethanol
+  - methanol
+  initialStartingMaterialId: benzoic_acid
+  startingMaterialLocked: 1
+  initialSecondReactantId: 
+  initialBathPlaced: 1
+  initialVesselPrepared: 1
+  runDurationSeconds: 6

@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13fa4ccac40896b468ce11d8609a9b00, type: 3}
+  m_Name: Room3Level2
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionPuzzleDefinition
+  levelId: room3_level2
+  mode: 1
+  objective: Create propyl ethanoate.
+  completionObjective: Proceed to the next room.
+  successMessage: The model produced an ester and water. Present the ester to Chemist B.
+  components:
+  - componentId: ethanoic_acid
+    displayName: Ethanoic acid
+    formula: CH3COOH
+    description: Carboxylic acid reactant.
+  - componentId: propanoic_acid
+    displayName: Propanoic acid
+    formula: CH3CH2COOH
+    description: Alternate carboxylic acid reactant.
+  - componentId: ethanol
+    displayName: Ethanol
+    formula: CH3CH2OH
+    description: Alternate alcohol reactant.
+  - componentId: propan_1_ol
+    displayName: Propan-1-ol
+    formula: CH3CH2CH2OH
+    description: Alcohol reactant.
+  - componentId: propyl_ethanoate
+    displayName: Propyl ethanoate
+    formula: C5H10O2
+    description: Expected ester.
+  - componentId: water
+    displayName: Water
+    formula: H2O
+    description: Expected co-product.
+  - componentId: ethyl_propanoate
+    displayName: Ethyl propanoate
+    formula: C5H10O2
+    description: Alternate ester product.
+  - componentId: ethyl_ethanoate
+    displayName: Ethyl ethanoate
+    formula: CH3COOCH2CH3
+    description: Alternate ester product.
+  - componentId: propyl_propanoate
+    displayName: Propyl propanoate
+    formula: C6H12O2
+    description: Alternate ester product.
+  slots:
+  - slotId: acid
+    label: Acid input
+    acceptedComponentIds:
+    - ethanoic_acid
+    - propanoic_acid
+    isPushInput: 1
+    role: 0
+  - slotId: alcohol
+    label: Alcohol input
+    acceptedComponentIds:
+    - ethanol
+    - propan_1_ol
+    isPushInput: 1
+    role: 0
+  transformations:
+  - reactantComponentIds:
+    - ethanoic_acid
+    - propan_1_ol
+    productComponentIds:
+    - propyl_ethanoate
+    - water
+    representationNote: 'Simplified reversible model: ethanoic acid + propan-1-ol <-> propyl ethanoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: CH3-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH2CH3
+    retainedGroupNote: 
+    isTarget: 1
+    scentDescription: fruity, pear-like
+    journalEntryId: disc_propyl_ethanoate
+  - reactantComponentIds:
+    - propanoic_acid
+    - ethanol
+    productComponentIds:
+    - ethyl_propanoate
+    - water
+    representationNote: 'Simplified reversible model: propanoic acid + ethanol <-> ethyl propanoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: CH3CH2-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH3
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: fruity/pineapple-like
+    journalEntryId: disc_ethyl_propanoate
+  - reactantComponentIds:
+    - ethanoic_acid
+    - ethanol
+    productComponentIds:
+    - ethyl_ethanoate
+    - water
+    representationNote: 'Simplified reversible model: ethanoic acid + ethanol <-> ethyl ethanoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: CH3-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH3
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: fruity or solvent-like
+    journalEntryId: disc_ethyl_ethanoate
+  - reactantComponentIds:
+    - propanoic_acid
+    - propan_1_ol
+    productComponentIds:
+    - propyl_propanoate
+    - water
+    representationNote: 'Simplified reversible model: propanoic acid + propan-1-ol <-> propyl propanoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: CH3CH2-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH2CH3
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: fruity
+    journalEntryId: disc_propyl_propanoate
+  feedbackRules: []

@@ -105,3 +105,19 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# additionals
+/pdfsplits
+/docs
+/Assets/EsterQuest/Editor/Tests
+!/Assets/EsterQuest/Editor/Tests/
+/Assets/EsterQuest/Editor/Tests/*
+!/Assets/EsterQuest/Editor/Tests/EsterificationSceneTests.cs
+!/Assets/EsterQuest/Editor/Tests/EsterificationSceneTests.cs.meta
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerFaceTests.cs
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerFaceTests.cs.meta
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerFeedbackTests.cs
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerFeedbackTests.cs.meta
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerArtSceneTests.cs
+!/Assets/EsterQuest/Editor/Tests/Room2AnalyzerArtSceneTests.cs.meta
+/Assessments

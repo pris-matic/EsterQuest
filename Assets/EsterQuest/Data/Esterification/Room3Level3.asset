@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13fa4ccac40896b468ce11d8609a9b00, type: 3}
+  m_Name: Room3Level3
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionPuzzleDefinition
+  levelId: room3_level3
+  mode: 1
+  objective: Create methyl salicylate.
+  completionObjective: Proceed to the Reaction Setup Wing.
+  successMessage: The model produced an ester and water. Present the ester to Chemist B.
+  components:
+  - componentId: salicylic_acid
+    displayName: Salicylic acid
+    formula: C6H4(OH)COOH
+    description: Carboxylic acid with an adjacent phenolic hydroxyl.
+  - componentId: benzoic_acid
+    displayName: Benzoic acid
+    formula: C6H5COOH
+    description: Ringed carboxylic acid without a phenolic hydroxyl.
+  - componentId: methanol
+    displayName: Methanol
+    formula: CH3OH
+    description: Alcohol reactant.
+  - componentId: ethanol
+    displayName: Ethanol
+    formula: CH3CH2OH
+    description: Alternate alcohol reactant.
+  - componentId: benzyl_alcohol
+    displayName: Benzyl alcohol
+    formula: C6H5CH2OH
+    description: Ring with an alcohol hydroxyl on the CH2 side chain.
+  - componentId: methyl_salicylate
+    displayName: Methyl salicylate
+    formula: C8H8O3
+    description: Salicylate ester product.
+  - componentId: ethyl_salicylate
+    displayName: Ethyl salicylate
+    formula: C9H10O3
+    description: Alternate salicylate ester product.
+  - componentId: benzyl_salicylate
+    displayName: Benzyl salicylate
+    formula: C14H12O3
+    description: Alternate salicylate ester product.
+  - componentId: methyl_benzoate
+    displayName: Methyl benzoate
+    formula: C8H8O2
+    description: Alternate benzoate ester product.
+  - componentId: ethyl_benzoate
+    displayName: Ethyl benzoate
+    formula: C9H10O2
+    description: Alternate benzoate ester product.
+  - componentId: benzyl_benzoate
+    displayName: Benzyl benzoate
+    formula: C14H12O2
+    description: Alternate benzoate ester product.
+  - componentId: water
+    displayName: Water
+    formula: H2O
+    description: Co-product.
+  slots:
+  - slotId: acid
+    label: Acid input
+    acceptedComponentIds:
+    - salicylic_acid
+    - benzoic_acid
+    isPushInput: 1
+    role: 0
+  - slotId: alcohol
+    label: Alcohol input
+    acceptedComponentIds:
+    - methanol
+    - ethanol
+    - benzyl_alcohol
+    isPushInput: 1
+    role: 0
+  transformations:
+  - reactantComponentIds:
+    - salicylic_acid
+    - methanol
+    productComponentIds:
+    - methyl_salicylate
+    - water
+    representationNote: 'Simplified reversible model: salicylic acid + methanol <-> methyl salicylate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: HO-C6H4-C(=O)-
+    alcoholDerivedFragment: -O-CH3
+    retainedGroupNote: Phenolic -OH unchanged
+    isTarget: 1
+    scentDescription: wintergreen-like
+    journalEntryId: disc_methyl_salicylate
+  - reactantComponentIds:
+    - salicylic_acid
+    - ethanol
+    productComponentIds:
+    - ethyl_salicylate
+    - water
+    representationNote: 'Simplified reversible model: salicylic acid + ethanol <-> ethyl salicylate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: HO-C6H4-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH3
+    retainedGroupNote: Phenolic -OH unchanged
+    isTarget: 0
+    scentDescription: spicy, anisic, wintergreen-like
+    journalEntryId: disc_ethyl_salicylate
+  - reactantComponentIds:
+    - salicylic_acid
+    - benzyl_alcohol
+    productComponentIds:
+    - benzyl_salicylate
+    - water
+    representationNote: 'Simplified reversible model: salicylic acid + benzyl alcohol <-> benzyl salicylate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: HO-C6H4-C(=O)-
+    alcoholDerivedFragment: -O-CH2-C6H5
+    retainedGroupNote: Phenolic -OH unchanged
+    isTarget: 0
+    scentDescription: faint, sweet, floral
+    journalEntryId: disc_benzyl_salicylate
+  - reactantComponentIds:
+    - benzoic_acid
+    - methanol
+    productComponentIds:
+    - methyl_benzoate
+    - water
+    representationNote: 'Simplified reversible model: benzoic acid + methanol <-> methyl benzoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: C6H5-C(=O)-
+    alcoholDerivedFragment: -O-CH3
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: heavy floral with fruity undertones
+    journalEntryId: disc_methyl_benzoate
+  - reactantComponentIds:
+    - benzoic_acid
+    - ethanol
+    productComponentIds:
+    - ethyl_benzoate
+    - water
+    representationNote: 'Simplified reversible model: benzoic acid + ethanol <-> ethyl benzoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: C6H5-C(=O)-
+    alcoholDerivedFragment: -O-CH2CH3
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: warm, heavy, floral-fruity
+    journalEntryId: disc_ethyl_benzoate
+  - reactantComponentIds:
+    - benzoic_acid
+    - benzyl_alcohol
+    productComponentIds:
+    - benzyl_benzoate
+    - water
+    representationNote: 'Simplified reversible model: benzoic acid + benzyl alcohol <-> benzyl benzoate + water. Some reactants may remain; contact alone does not react.'
+    acidDerivedFragment: C6H5-C(=O)-
+    alcoholDerivedFragment: -O-CH2-C6H5
+    retainedGroupNote: 
+    isTarget: 0
+    scentDescription: faint, sweet, balsamic
+    journalEntryId: disc_benzyl_benzoate
+  feedbackRules: []

@@ -80,6 +80,10 @@ public class FeedbackPopupUI : MonoBehaviour
         }
 
         popupPanel.SetActive(true);
+        if (type == FeedbackType.Success)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleSuccess);
+        else if (type == FeedbackType.Failure)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleIncorrect);
         hideRoutine = StartCoroutine(HideAfterDelay());
     }
 
@@ -93,5 +97,20 @@ public class FeedbackPopupUI : MonoBehaviour
         }
 
         hideRoutine = null;
+    }
+
+    public void ShowSuccess(string message)
+    {
+        ShowFeedback(message, FeedbackType.Success);
+    }
+
+    public void ShowFailure(string message)
+    {
+        ShowFeedback(message, FeedbackType.Failure);
+    }
+
+    public void ShowInfo(string message)
+    {
+        ShowFeedback(message, FeedbackType.Info);
     }
 }

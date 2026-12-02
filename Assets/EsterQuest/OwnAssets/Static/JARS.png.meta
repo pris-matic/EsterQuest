@@ -1,0 +1,1354 @@
+fileFormatVersion: 2
+guid: 2f9f8b06886577a4e800f098a1a5334c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6776641728729676775
+    second: JARS_0
+  - first:
+      213: 6715103602977959247
+    second: JARS_1
+  - first:
+      213: 8399703670713145740
+    second: JARS_2
+  - first:
+      213: 494874129653959573
+    second: JARS_3
+  - first:
+      213: -2334440570080500334
+    second: JARS_4
+  - first:
+      213: 7868588773758760870
+    second: JARS_5
+  - first:
+      213: -8426345196748184860
+    second: JARS_6
+  - first:
+      213: -7750869512834176588
+    second: JARS_7
+  - first:
+      213: -7447863143477031288
+    second: JARS_8
+  - first:
+      213: -135271251039231413
+    second: JARS_9
+  - first:
+      213: -8276016185890178342
+    second: JARS_10
+  - first:
+      213: -4358035114668135427
+    second: JARS_11
+  - first:
+      213: 9016229049598293467
+    second: JARS_12
+  - first:
+      213: 4407866411591309624
+    second: JARS_13
+  - first:
+      213: 2367984672313136981
+    second: JARS_14
+  - first:
+      213: -6974968644624998818
+    second: JARS_15
+  - first:
+      213: 3703132036989506161
+    second: JARS_16
+  - first:
+      213: 2253826715347924366
+    second: JARS_17
+  - first:
+      213: 1049709821954736372
+    second: JARS_18
+  - first:
+      213: 3312557500621508634
+    second: JARS_19
+  - first:
+      213: -2042672617660890103
+    second: JARS_20
+  - first:
+      213: -7221971179820046053
+    second: JARS_21
+  - first:
+      213: 7902004838039531282
+    second: JARS_22
+  - first:
+      213: 6701037073981714167
+    second: JARS_23
+  - first:
+      213: -5775259398423675043
+    second: JARS_24
+  - first:
+      213: 6932398849593785349
+    second: JARS_25
+  - first:
+      213: 2144312425806790749
+    second: JARS_26
+  - first:
+      213: 3583740484857386286
+    second: JARS_27
+  - first:
+      213: -1761714873034773448
+    second: JARS_28
+  - first:
+      213: 2745018647612760302
+    second: JARS_29
+  - first:
+      213: -5809698158446973217
+    second: JARS_30
+  - first:
+      213: 4659480547840787349
+    second: JARS_31
+  - first:
+      213: 2307236469369964768
+    second: JARS_32
+  - first:
+      213: -8761099506554261024
+    second: JARS_33
+  - first:
+      213: -3544651945999119890
+    second: JARS_34
+  - first:
+      213: 2124880818335385504
+    second: JARS_35
+  - first:
+      213: 9026073515223264410
+    second: JARS_36
+  - first:
+      213: -5356272332893448330
+    second: JARS_37
+  - first:
+      213: 5006179640514786539
+    second: JARS_38
+  - first:
+      213: -5532628627974560884
+    second: JARS_39
+  - first:
+      213: 1537752489080463663
+    second: JARS_40
+  - first:
+      213: 3725710987700178496
+    second: JARS_41
+  - first:
+      213: -3221726358077625455
+    second: JARS_42
+  - first:
+      213: 6285684015081090504
+    second: JARS_43
+  - first:
+      213: 2388775819909066243
+    second: JARS_44
+  - first:
+      213: 2028087428723198544
+    second: JARS_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: JARS_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 493
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9148afc704884f1a0800000000000000
+      internalID: -6776641728729676775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 493
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d62751627d03d50800000000000000
+      internalID: 6715103602977959247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 492
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89d6672cfdb19470800000000000000
+      internalID: 8399703670713145740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 493
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b0e8226652ed600800000000000000
+      internalID: 494874129653959573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_4
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 493
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295671f7ba66a9fd0800000000000000
+      internalID: -2334440570080500334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_5
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 381
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a77487dcc7d23d60800000000000000
+      internalID: 7868588773758760870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 381
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2610130bb9f0b80800000000000000
+      internalID: -8426345196748184860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_7
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 381
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b92d137e316f6490800000000000000
+      internalID: -7750869512834176588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 381
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ec3557eefd3a890800000000000000
+      internalID: -7447863143477031288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_9
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 381
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42eb7d838b6f1ef0800000000000000
+      internalID: -135271251039231413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 269
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adaf1ac802fa52d80800000000000000
+      internalID: -8276016185890178342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 269
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbe68f27262583c0800000000000000
+      internalID: -4358035114668135427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_12
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 269
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd53dd2fc84102d70800000000000000
+      internalID: 9016229049598293467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_13
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 314
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8399640c523eb2d30800000000000000
+      internalID: 4407866411591309624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_14
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 328
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5575bca6385ccd020800000000000000
+      internalID: 2367984672313136981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_15
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 229
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e93a109fee33f90800000000000000
+      internalID: -6974968644624998818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_16
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 229
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172d025b7fa246330800000000000000
+      internalID: 3703132036989506161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_17
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 229
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e853991d473374f10800000000000000
+      internalID: 2253826715347924366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_18
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 229
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0c9de7581519e00800000000000000
+      internalID: 1049709821954736372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_19
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 228
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a10d9920f7198fd20800000000000000
+      internalID: 3312557500621508634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_20
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 229
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904c7e7a318f6a3e0800000000000000
+      internalID: -2042672617660890103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_21
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 229
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19a7b0c97766cb90800000000000000
+      internalID: -7221971179820046053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_22
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 229
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fa3c8988f89ad60800000000000000
+      internalID: 7902004838039531282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_23
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 229
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe276517bddefc50800000000000000
+      internalID: 6701037073981714167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_24
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 229
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f783ffc282adfa0800000000000000
+      internalID: -5775259398423675043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_25
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 229
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c3d573604d43060800000000000000
+      internalID: 6932398849593785349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 125
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d508bab4ac022cd10800000000000000
+      internalID: 2144312425806790749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 125
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e255c17cbf00cb130800000000000000
+      internalID: 3583740484857386286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_28
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 125
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c6d3d28a12d87e0800000000000000
+      internalID: -1761714873034773448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_29
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 125
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee028c09ae3481620800000000000000
+      internalID: 2745018647612760302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_30
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 125
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdee6855e4ecf5fa0800000000000000
+      internalID: -5809698158446973217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_31
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 13
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59384eb0fdcc9a040800000000000000
+      internalID: 4659480547840787349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_32
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 13
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e88f993853f40020800000000000000
+      internalID: 2307236469369964768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_33
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 13
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1bbf5ca625a6680800000000000000
+      internalID: -8761099506554261024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_34
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee94352e5dddecec0800000000000000
+      internalID: -3544651945999119890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_35
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a70cee98d71d7d10800000000000000
+      internalID: 2124880818335385504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_36
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ca1773a0e034d70800000000000000
+      internalID: 9026073515223264410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_37
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67712a521b2baa5b0800000000000000
+      internalID: -5356272332893448330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_38
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be43da2fbd5897540800000000000000
+      internalID: 5006179640514786539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_39
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c836b6373972833b0800000000000000
+      internalID: -5532628627974560884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_40
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f212d10ddb1375510800000000000000
+      internalID: 1537752489080463663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_41
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 77
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e83a5576264b330800000000000000
+      internalID: 3725710987700178496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_42
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 45
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b254f52f02a43d0800000000000000
+      internalID: -3221726358077625455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_43
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 45
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd62490f4c3b3750800000000000000
+      internalID: 6285684015081090504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_44
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 45
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ee8b1b3f2a62120800000000000000
+      internalID: 2388775819909066243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JARS_45
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 45
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a4b7a65c6352c10800000000000000
+      internalID: 2028087428723198544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      JARS_0: -6776641728729676775
+      JARS_1: 6715103602977959247
+      JARS_10: -8276016185890178342
+      JARS_11: -4358035114668135427
+      JARS_12: 9016229049598293467
+      JARS_13: 4407866411591309624
+      JARS_14: 2367984672313136981
+      JARS_15: -6974968644624998818
+      JARS_16: 3703132036989506161
+      JARS_17: 2253826715347924366
+      JARS_18: 1049709821954736372
+      JARS_19: 3312557500621508634
+      JARS_2: 8399703670713145740
+      JARS_20: -2042672617660890103
+      JARS_21: -7221971179820046053
+      JARS_22: 7902004838039531282
+      JARS_23: 6701037073981714167
+      JARS_24: -5775259398423675043
+      JARS_25: 6932398849593785349
+      JARS_26: 2144312425806790749
+      JARS_27: 3583740484857386286
+      JARS_28: -1761714873034773448
+      JARS_29: 2745018647612760302
+      JARS_3: 494874129653959573
+      JARS_30: -5809698158446973217
+      JARS_31: 4659480547840787349
+      JARS_32: 2307236469369964768
+      JARS_33: -8761099506554261024
+      JARS_34: -3544651945999119890
+      JARS_35: 2124880818335385504
+      JARS_36: 9026073515223264410
+      JARS_37: -5356272332893448330
+      JARS_38: 5006179640514786539
+      JARS_39: -5532628627974560884
+      JARS_4: -2334440570080500334
+      JARS_40: 1537752489080463663
+      JARS_41: 3725710987700178496
+      JARS_42: -3221726358077625455
+      JARS_43: 6285684015081090504
+      JARS_44: 2388775819909066243
+      JARS_45: 2028087428723198544
+      JARS_5: 7868588773758760870
+      JARS_6: -8426345196748184860
+      JARS_7: -7750869512834176588
+      JARS_8: -7447863143477031288
+      JARS_9: -135271251039231413
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

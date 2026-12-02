@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8b365299f34a8c94d2b2dcf73a451f, type: 3}
+  m_Name: PurificationAnimationArt
+  m_EditorClassIdentifier: Assembly-CSharp::PurificationAnimationArt
+  coolingBath: {fileID: 2800000, guid: 9c8db338db0b4ae49db541a6158b4f6a, type: 3}
+  coolingBathBrass: {fileID: 2800000, guid: 0d13d7c27042445481833f040ab4302f, type: 3}
+  coolingCrane: {fileID: 2800000, guid: 18a13eb763c54d3a9d112031e7ac925e, type: 3}
+  filterWithoutCrystal: {fileID: 2800000, guid: 4aa76e221ca04b749cfa461918aac5bf, type: 3}
+  filterWithCrystal: {fileID: 2800000, guid: b27fbbd9b9a347f6a094b9144530b423, type: 3}
+  filterAmber: {fileID: 2800000, guid: 569e74075d334f37ae9fdf459972dff1, type: 3}
+  washfunnelOne: {fileID: 2800000, guid: 1ad30bb115d748639afc7fb67ef380ed, type: 3}
+  washfunnelTwo: {fileID: 2800000, guid: f485dbd724af405b9ed4777d825a8187, type: 3}
+  washfunnelThree: {fileID: 2800000, guid: c88d5ea3a18d4e4c82408e4c7c265b11, type: 3}
+  dryingCartridge: {fileID: 2800000, guid: 67cec98f8b664b2ab5fd3d4cb3ad15ff, type: 3}
+  distillationAmber: {fileID: 2800000, guid: 245fc7ee549a60440bab64803ce44636, type: 3}
+  distillationBlue: {fileID: 2800000, guid: 4caffd8bdff58fc478b64f9a209b68b2, type: 3}
+  distillationCyan: {fileID: 2800000, guid: 91a9ce0acfc1aa247935eb29d585792d, type: 3}
+  distillationMint: {fileID: 2800000, guid: 019847727fd593c4a9e71c72c7bb49f1, type: 3}
+  liquidReceiver: {fileID: 2800000, guid: cb56cfb2912142a280ccaecc227759dc, type: 3}
+  slurryReceiver: {fileID: 2800000, guid: ec95dde02b094187a9143f6577d45db3, type: 3}
+  solidCollector: {fileID: 2800000, guid: 97ed51f2e68d08b4d867ca8228e001ab, type: 3}
+  conveyorSide: {fileID: 2800000, guid: 75e253a319ce45a4b8683308f5e2f1f2, type: 3}
+  conveyorFront: {fileID: 2800000, guid: 6360f968306982548828b170b21e5cd2, type: 3}
+  conveyorCorner: {fileID: 2800000, guid: d825e34a354f1454dbbafe676b559b20, type: 3}
+  conveyorJoins: {fileID: 2800000, guid: 7cb39c9afbb41359ff792f154974f643, type: 3}
+  leverDefault: {fileID: -3479490072805138753, guid: 8c660d17b65fa624bbf3bc8b85bb9d5f, type: 3}
+  leverAlternate: {fileID: 6104470483870721702, guid: 8c660d17b65fa624bbf3bc8b85bb9d5f, type: 3}
+  leverDetents: {fileID: 2800000, guid: 082adc4223794f478522765694fd6c80, type: 3}
+  handoffLayers: {fileID: 2800000, guid: ed7bed8308a3491b92d4c9a74042cbb2, type: 3}
+  sendIdle: {fileID: 3713549098536957005, guid: 413b8c6cb7474ef69147f4938a1216e4, type: 3}
+  sendPressed: {fileID: -6460607209241108654, guid: 413b8c6cb7474ef69147f4938a1216e4, type: 3}
+  lookIdle: {fileID: 3713549098536957005, guid: 949d70b744526df4ba03e117264817ee, type: 3}
+  lookPressed: {fileID: -6460607209241108654, guid: 949d70b744526df4ba03e117264817ee, type: 3}
+  resetIdle: {fileID: -8191739510646017925, guid: 949d70b744526df4ba03e117264817ee, type: 3}
+  resetPressed: {fileID: -480254276019886394, guid: 949d70b744526df4ba03e117264817ee, type: 3}
+  checkingTable: {fileID: 21300000, guid: cc2de7f955a64a20827cbbbd773abc4f, type: 3}
+  pickupTable: {fileID: 21300000, guid: c97e35086a3b4462b921357d0b3935c6, type: 3}
+  receiverFlask: {fileID: 21300000, guid: 0386a85049134a4782d9a60de682d7bb, type: 3}
