@@ -5,6 +5,14 @@ using System.Collections.Generic;
 public enum Room4CrudeState { NotProduced, ReadyForPickup, Carried, Delivered }
 
 [Serializable]
+public class CheckedEsterObservation
+{
+    public string journalId;
+    public string productName;
+    public bool accepted;
+}
+
+[Serializable]
 public class ProgressionState
 {
     public List<string> clearedLevelIds = new List<string>();
@@ -12,6 +20,7 @@ public class ProgressionState
     public string currentRoomId;
     public string currentLevelId;
     public Room4CrudeState room4CrudeState;
+    public List<CheckedEsterObservation> checkedEsters = new List<CheckedEsterObservation>();
 
     public void MarkCleared(string levelId)
     {
@@ -48,5 +57,6 @@ public class ProgressionState
         currentRoomId = string.Empty;
         currentLevelId = string.Empty;
         room4CrudeState = Room4CrudeState.NotProduced;
+        checkedEsters?.Clear();
     }
 }

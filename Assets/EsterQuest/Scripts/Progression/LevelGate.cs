@@ -9,7 +9,12 @@ public class LevelGate : InteractableObject
     [Header("Door References")]
     [SerializeField] private SpriteRenderer doorSprite;
     [SerializeField] private Collider2D doorCollider;
-    [Tooltip("Hide the door sprite when this gate unlocks.")]
+    [SerializeField] private Sprite openDoorArt;
+    [SerializeField] private SpriteRenderer openDoorVisual;
+    [SerializeField] private Sprite sealedDoorArt;
+    [Tooltip("Offset of the sealed view from the closed sprite, in local coordinates.")]
+    [SerializeField] private Vector2 sealedDoorOffset;
+    [Tooltip("Hide the closed door when it unlocks if it has no open artwork.")]
     [SerializeField] private bool hideWhenUnlocked;
 
     [Header("Door Colors")]
@@ -35,12 +40,19 @@ public class LevelGate : InteractableObject
     private bool isUnlocked;
     private bool isSealedBehind;
     private bool isSubscribed;
+    private Sprite closedDoorArt;
+    private Vector3 closedDoorPosition;
 
     public bool IsUnlocked => isUnlocked;
     public bool IsSealedBehind => isSealedBehind;
 
     private void Start()
     {
+        if (doorSprite != null)
+        {
+            closedDoorArt = doorSprite.sprite;
+            closedDoorPosition = doorSprite.transform.localPosition;
+        }
         SubscribeToProgression();
 
         if (IsRequirementComplete())
@@ -155,10 +167,25 @@ public class LevelGate : InteractableObject
             doorCollider.enabled = false;
         }
 
-        if (doorSprite != null)
+        if (openDoorVisual != null)
         {
-            doorSprite.color = unlockedColor;
-            doorSprite.enabled = !hideWhenUnlocked;
+            openDoorVisual.enabled = true;
+            if (doorSprite != null)
+                doorSprite.enabled = false;
+        }
+        else if (doorSprite != null)
+        {
+            if (openDoorArt != null)
+            {
+                doorSprite.sprite = openDoorArt;
+                doorSprite.color = lockedColor;
+                doorSprite.enabled = true;
+            }
+            else
+            {
+                doorSprite.color = unlockedColor;
+                doorSprite.enabled = !hideWhenUnlocked;
+            }
         }
 
         Debug.Log($"{gameObject.name} is unlocked.");
@@ -180,8 +207,20 @@ public class LevelGate : InteractableObject
             doorCollider.enabled = true;
         }
 
+        if (openDoorVisual != null)
+            openDoorVisual.enabled = false;
+
         if (doorSprite != null)
         {
+            if (isSealedBehind && sealedDoorArt != null)
+            {
+                doorSprite.sprite = sealedDoorArt;
+                doorSprite.transform.localPosition = closedDoorPosition + (Vector3)sealedDoorOffset;
+            }
+            else if (closedDoorArt != null)
+            {
+                doorSprite.sprite = closedDoorArt;
+            }
             doorSprite.color = lockedColor;
             doorSprite.enabled = true;
         }

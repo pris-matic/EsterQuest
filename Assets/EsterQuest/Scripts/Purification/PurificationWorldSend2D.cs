@@ -35,6 +35,7 @@ public sealed class PurificationWorldSend2D : InteractableObject
         if (bench == null || !bench.IsActiveBay) return;
         Room5ProcessCamera2D processCamera = Room5ProcessCamera2D.FindOrCreate();
         if (processCamera != null && processCamera.IsBusy) return;
+        PurificationActionButton2D.Play(gameObject);
         // Secure the overview and input lock before TrySend starts the presenter.
         // An unavailable camera must never leave a live sample run controllable.
         if (Application.isPlaying && bench.CanRun &&

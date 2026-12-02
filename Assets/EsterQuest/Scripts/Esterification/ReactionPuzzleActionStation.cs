@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -15,7 +16,11 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
     [SerializeField] private string playerThought;
     [SerializeField] private TMP_Text heaterStateLabel;
     [SerializeField] private SpriteRenderer heaterVisual;
+    [SerializeField] private Sprite idleButtonSprite;
+    [SerializeField] private Sprite pressedButtonSprite;
+    private Coroutine buttonPress;
 
+    private const float ButtonPressDuration = 0.16f;
     private static readonly Color HeaterOffColor = new Color(0.45f, 0.49f, 0.52f);
     private static readonly Color HeaterOnColor = new Color(0.95f, 0.55f, 0.24f);
 
@@ -41,7 +46,23 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
         SyncHeaterState();
     }
 
-    private void OnDisable() => UnsubscribeHeater();
+    public void ConfigureButtonArt(Sprite idle, Sprite pressed)
+    {
+        heaterVisual = transform.Find("Box").GetComponent<SpriteRenderer>();
+        idleButtonSprite = idle;
+        pressedButtonSprite = pressed;
+        heaterVisual.sprite = idle;
+        SyncHeaterState();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeHeater();
+        if (buttonPress == null) return;
+        StopCoroutine(buttonPress);
+        buttonPress = null;
+        heaterVisual.sprite = idleButtonSprite;
+    }
 
     public override void Interact(InteractionUI interactionUI)
     {
@@ -49,6 +70,13 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
         {
             Show(interactionUI, "Reaction model is unavailable.");
             return;
+        }
+
+        if (Application.isPlaying && pressedButtonSprite != null && isActiveAndEnabled)
+        {
+            if (buttonPress != null) StopCoroutine(buttonPress);
+            buttonPress = StartCoroutine(ShowButtonPress());
+            GameAudioController.PlayCue(GameAudioController.Cue.UiClick);
         }
 
         if (action == ReactionStationAction.Reset)
@@ -62,12 +90,34 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
 
             controller.ResetAttempt();
             SyncHeaterState();
+            if (pressedButtonSprite == null)
+                GameAudioController.PlayCue(GameAudioController.Cue.UiClick);
+            if (controller.StructureBench != null) return;
             Show(interactionUI, "Model reset to its starting layout.");
             return;
         }
 
-        ReactionEvaluationResult result = controller.ToggleHeater();
+        ReactionEvaluationResult result = controller.RunModel();
         SyncHeaterState();
+        if (result.Status == ReactionEvaluationStatus.Produced)
+            GameAudioController.PlayCue(GameAudioController.Cue.EsterificationModel);
+        else if (result.Status == ReactionEvaluationStatus.HeaterTurnedOff)
+            GameAudioController.PlayCue(GameAudioController.Cue.LeverSwitch);
+        else if (result.Status == ReactionEvaluationStatus.Incorrect)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleIncorrect);
+        if (controller.StructureBench != null)
+        {
+            if (result.Status != ReactionEvaluationStatus.Produced)
+                controller.StructureBench.Report(result.Message);
+            if (result.Status == ReactionEvaluationStatus.Produced &&
+                controller.CurrentRecipe != null)
+                Show(interactionUI,
+                    "I notice a " + controller.CurrentRecipe.scentDescription +
+                    " scent. I should show B what the model made.");
+            else
+                Show(interactionUI, result.Message);
+            return;
+        }
         if (result.Status == ReactionEvaluationStatus.Produced &&
             controller.CurrentRecipe != null)
         {
@@ -82,9 +132,19 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
 
     private void SyncHeaterState()
     {
+        if (idleButtonSprite != null)
+        {
+            promptText = action == ReactionStationAction.RunModel ? "E Run" : "E Reset";
+            return;
+        }
         if (action != ReactionStationAction.RunModel)
         {
             promptText = "Press E to reset model";
+            return;
+        }
+        if (controller != null && controller.StructureBench != null)
+        {
+            promptText = "Press E to run assembled model";
             return;
         }
         bool on = controller != null && controller.IsHeaterOn;
@@ -95,6 +155,14 @@ public sealed class ReactionPuzzleActionStation : InteractableObject
             heaterStateLabel.text = on ? "Heater: ON" : "Heater: OFF";
         if (heaterVisual != null)
             heaterVisual.color = on ? HeaterOnColor : HeaterOffColor;
+    }
+
+    private IEnumerator ShowButtonPress()
+    {
+        heaterVisual.sprite = pressedButtonSprite;
+        yield return new WaitForSecondsRealtime(ButtonPressDuration);
+        heaterVisual.sprite = idleButtonSprite;
+        buttonPress = null;
     }
 
     private void SubscribeHeater()

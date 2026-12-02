@@ -11,6 +11,7 @@ public sealed class ChemistTravelRoute
 // One Chemist B serves all three checking tables in this room.
 public sealed class Room3ChemistBDirector : MonoBehaviour
 {
+    private const float RoomTravelSpeedFactor = 0.75f;
     [SerializeField] private NpcInkInteractable chemist;
     [SerializeField] private Transform[] tablePositions;
     [SerializeField] private ChemistTravelRoute[] paths;
@@ -207,6 +208,7 @@ public sealed class Room3ChemistBDirector : MonoBehaviour
             return;
         currentTableIndex = index;
         transform.position = tablePositions[index].position;
+        FaceCheckingTable();
         welcomeHandled = true;
         SetInteractionEnabled(true);
     }
@@ -240,7 +242,8 @@ public sealed class Room3ChemistBDirector : MonoBehaviour
         float distance = offset.magnitude;
         if (distance > 0f)
         {
-            float moveDistance = Mathf.Min(travelSpeed * deltaTime, distance);
+            float moveDistance = Mathf.Min(
+                travelSpeed * RoomTravelSpeedFactor * deltaTime, distance);
             Vector2 direction = offset / distance;
             if (solidCollider != null)
             {
@@ -278,10 +281,18 @@ public sealed class Room3ChemistBDirector : MonoBehaviour
         {
             currentTableIndex = destinationTableIndex;
             transform.position = tablePositions[currentTableIndex].position;
+            FaceCheckingTable();
         }
         activeWaypoints = null;
         destinationTableIndex = -1;
         waypointCursor = 0;
         SetInteractionEnabled(true);
+    }
+
+    private void FaceCheckingTable()
+    {
+        Transform table = tablePositions[currentTableIndex].parent;
+        if (table != null && TryGetComponent(out NpcSpriteAnimator2D animator))
+            animator.FaceWorkstation(table.position);
     }
 }

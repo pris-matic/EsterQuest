@@ -18,26 +18,20 @@ public sealed class ReactionSetupResultInspect2D : InteractableObject
         ReactionSetupOutcome outcome = controller.LatestOutcome;
         string message;
         if (controller.IsHeating)
-            message = "The model is warming. Wait for its result.";
+            message = controller.WarmStage == ModeledWarmStage.Cooling
+                ? "The parked heater is off, but the vessel remains warm while the bath cools. Lift the vessel to stop now or wait for a trial vial."
+                : "The bath is warming. Lift the vessel or push the heater to PARKED to finish this trial.";
         else if (outcome == null && controller.Stage == ReactionSetupStage.Complete)
-        {
-            bool aspirin = controller.Definition.taskMode ==
-                ReactionSetupTaskMode.AspirinSynthesis;
-            string product = aspirin ? "Aspirin" : "Ethyl benzoate";
-            message = "Saved result: " + (aspirin ? "crude " : "") + product +
-                "\n" + Room4OutcomeShelf2D.StructureFor(product) +
-                "\nCoproduct: " + (aspirin ? "Ethanoic acid" : "Water") + ".";
-        }
+            message = "A previous run is recorded here. I should bring its jar to C for a closer check.";
         else if (outcome == null)
-            message = "No completed run is on the analyzer. Compare the target and test a complete setup.";
+            message = controller.Definition != null &&
+                controller.Definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis
+                ? "The target has a two-carbon group attached to the ester oxygen. I'll compare that group with the alcohol choices."
+                : "On the target, the ring oxygen carries an acetyl group. The carboxylic acid group is still there.";
         else if (string.IsNullOrEmpty(outcome.productName))
-            message = "Trial mixture: this modeled run did not identify a target product. " +
-                "The analyzer cannot assign a structure to this mixture.";
+            message = "The readout is unclear. C can help me work out what happened to this sample.";
         else
-            message = outcome.productName + "\n" +
-                Room4OutcomeShelf2D.StructureFor(outcome.productName) + "\n" +
-                "Coproduct: " + outcome.coProductName + ". " +
-                (outcome.targetMatched ? "Matches the target." : "Differs from the target.");
+            message = "There's a result from this run, but I want C to check the jar before I name it.";
         if (DialogueBoxUI.Instance != null)
             DialogueBoxUI.Instance.ShowPlayerMonologue(message);
         else interactionUI?.ShowMessage(message);

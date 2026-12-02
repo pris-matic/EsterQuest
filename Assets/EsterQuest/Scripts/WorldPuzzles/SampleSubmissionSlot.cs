@@ -8,6 +8,10 @@ public class SampleSubmissionSlot : InteractableObject
     private string stationDisplayName =
         "Submission Station";
 
+    [Header("Room 2 analyzer face")]
+    [SerializeField] private Room2AnalyzerFace2D analyzerFace;
+    [SerializeField] private Room2CombinedAnalysisVisual2D combinedVisualState;
+
     public MoleculeSample SubmittedSample { get; private set; }
 
     public bool HasSubmittedSample()
@@ -22,6 +26,13 @@ public class SampleSubmissionSlot : InteractableObject
 
     public override void Interact(InteractionUI interactionUI)
     {
+        if (combinedVisualState != null && combinedVisualState.IsSolved)
+        {
+            ShowMessage(interactionUI,
+                "This combined analysis is complete. The matched samples are recorded.");
+            return;
+        }
+
         if (PuzzleSelectionManager.Instance == null)
         {
             ShowMessage(
@@ -56,7 +67,12 @@ public class SampleSubmissionSlot : InteractableObject
             return;
         }
 
+        if (combinedVisualState != null)
+            combinedVisualState.BeginRetry();
         SubmittedSample = selectedSample;
+        if (analyzerFace != null)
+            analyzerFace.ShowSubmitted(selectedSample.SampleId,
+                selectedSample.SampleDisplayName);
 
         PuzzleSelectionManager.Instance.ClearSelection();
 

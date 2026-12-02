@@ -5,9 +5,11 @@ using UnityEngine.SceneManagement;
 public sealed class AspirinCaseEndScreen2D : MonoBehaviour
 {
     [SerializeField] private AspirinCaseNarrative2D narrative;
+    [SerializeField] private AspirinTrialNarrative2D trialNarrative;
     [SerializeField] private GameObject panel;
 
     private AspirinCaseNarrative2D subscribedNarrative;
+    private AspirinTrialNarrative2D subscribedTrial;
     private PlayerController player;
     private PlayerInteractor2D interactor;
     private bool shown;
@@ -20,6 +22,17 @@ public sealed class AspirinCaseEndScreen2D : MonoBehaviour
         Hide();
         DetachNarrative();
         narrative = caseNarrative;
+        panel = endingPanel;
+        if (panel != null) panel.SetActive(false);
+        AttachNarrative();
+    }
+
+    public void Configure(AspirinTrialNarrative2D connectedTrial, GameObject endingPanel)
+    {
+        Hide();
+        DetachNarrative();
+        narrative = null;
+        trialNarrative = connectedTrial;
         panel = endingPanel;
         if (panel != null) panel.SetActive(false);
         AttachNarrative();
@@ -50,6 +63,11 @@ public sealed class AspirinCaseEndScreen2D : MonoBehaviour
 
     private void AttachNarrative()
     {
+        if (isActiveAndEnabled && trialNarrative != null && subscribedTrial != trialNarrative)
+        {
+            subscribedTrial = trialNarrative;
+            subscribedTrial.SuccessDialogueFinished += ShowOnce;
+        }
         if (!isActiveAndEnabled || narrative == null || subscribedNarrative == narrative)
             return;
         DetachNarrative();
@@ -59,6 +77,9 @@ public sealed class AspirinCaseEndScreen2D : MonoBehaviour
 
     private void DetachNarrative()
     {
+        if (subscribedTrial != null)
+            subscribedTrial.SuccessDialogueFinished -= ShowOnce;
+        subscribedTrial = null;
         if (subscribedNarrative == null) return;
         subscribedNarrative.SuccessDialogueFinished -= ShowOnce;
         subscribedNarrative = null;

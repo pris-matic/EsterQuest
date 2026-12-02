@@ -13,7 +13,8 @@ public sealed class ReactionSetupHeaterCarriage2D : MonoBehaviour
     private Rigidbody2D body;
     private PushableObject pushable;
     public bool IsDocked { get; private set; }
-    public bool IsLocked => controller != null && (controller.IsHeating || controller.Stage == ReactionSetupStage.Complete)
+    public bool IsLocked => controller != null && (controller.WarmStage == ModeledWarmStage.Cooling ||
+            controller.Stage == ReactionSetupStage.Complete || controller.AwaitingOutcomeInspection)
         || DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen;
     public Vector2 ParkedPosition => parkedPosition;
     public Vector2 DockPosition => dockPosition;
@@ -48,8 +49,13 @@ public sealed class ReactionSetupHeaterCarriage2D : MonoBehaviour
             pushable.enabled = false;
             pushable.SetPushInput(Vector2.zero);
             body.linearVelocity = Vector2.zero;
-            body.position = dockPosition;
-            transform.position = dockPosition;
+            // Re-entering a saved, already-complete bay uses its authored dock.
+            // A newly completed PARKED run keeps the player's physical stop visible.
+            if (controller.LatestOutcome == null)
+            {
+                body.position = dockPosition;
+                transform.position = dockPosition;
+            }
             body.constraints = RigidbodyConstraints2D.FreezeAll;
             IsDocked = true;
             return;
@@ -58,6 +64,18 @@ public sealed class ReactionSetupHeaterCarriage2D : MonoBehaviour
         pushable.enabled = !locked;
         body.constraints = locked ? RigidbodyConstraints2D.FreezeAll : RigidbodyConstraints2D.FreezeRotation;
         if (locked) { pushable.SetPushInput(Vector2.zero); body.linearVelocity = Vector2.zero; return; }
+        if (controller != null && controller.IsHeating &&
+            Vector2.Distance(body.position, parkedPosition) <= stopCaptureRadius)
+        {
+            body.position = parkedPosition;
+            transform.position = parkedPosition;
+            pushable.SetPushInput(Vector2.zero);
+            body.linearVelocity = Vector2.zero;
+            IsDocked = false;
+            controller.SetHeaterDocked(false);
+            controller.TryStopWarm(ModeledWarmStopMethod.HeaterRemoved, out _, out _);
+            return;
+        }
         bool docked = !pushable.IsBeingPushed && Vector2.Distance(body.position, dockPosition) <= stopCaptureRadius;
         if (docked) { body.position = dockPosition; transform.position = dockPosition; }
         IsDocked = docked;

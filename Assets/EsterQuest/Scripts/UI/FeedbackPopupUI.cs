@@ -80,6 +80,10 @@ public class FeedbackPopupUI : MonoBehaviour
         }
 
         popupPanel.SetActive(true);
+        if (type == FeedbackType.Success)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleSuccess);
+        else if (type == FeedbackType.Failure)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleIncorrect);
         hideRoutine = StartCoroutine(HideAfterDelay());
     }
 

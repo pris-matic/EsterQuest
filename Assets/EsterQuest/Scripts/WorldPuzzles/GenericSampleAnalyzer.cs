@@ -45,6 +45,7 @@ public class GenericSampleAnalyzer : InteractableObject
 
     [Header("World Response")]
     [SerializeField] private AnalyzerVisualState analyzerVisualState;
+    [SerializeField] private Room2AnalyzerFace2D analyzerFace;
 
     private bool isSolved;
 
@@ -93,6 +94,10 @@ public class GenericSampleAnalyzer : InteractableObject
         bool isCorrect =
             selectedSample.SampleId == correctSampleId;
 
+        if (analyzerFace != null)
+            analyzerFace.PresentAnalysis(selectedSample.SampleId,
+                selectedSample.SampleDisplayName, isCorrect);
+
         if (isCorrect)
         {
             HandleCorrectAnalysis(interactionUI, selectedSample);
@@ -111,6 +116,7 @@ public class GenericSampleAnalyzer : InteractableObject
         isSolved = true;
 
         ShowMessage(interactionUI, correctMessage);
+        GameAudioController.PlayCue(GameAudioController.Cue.GentleSuccess);
 
         Debug.Log(
             $"Analyzer correct: {selectedSample.SampleId}"
@@ -157,6 +163,7 @@ public class GenericSampleAnalyzer : InteractableObject
         }
 
         ShowMessage(interactionUI, incorrectMessage);
+        GameAudioController.PlayCue(GameAudioController.Cue.GentleIncorrect);
 
         Debug.Log(
             $"Analyzer incorrect: {selectedSample.SampleId}"

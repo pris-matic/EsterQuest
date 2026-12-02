@@ -12,6 +12,7 @@ public class InkDialogueController : MonoBehaviour
     [SerializeField] private TextAsset inkJsonAsset;
 
     public bool IsDialogueActive { get; private set; }
+    public bool LastDialogueCompletedNaturally { get; private set; }
     public NpcInkInteractable ActiveNpc { get; private set; }
 
     public event Action DialogueStarted;
@@ -24,6 +25,9 @@ public class InkDialogueController : MonoBehaviour
     private string speakerName;
     private string currentLine;
     private string activeKnotPath;
+    private bool endingNaturally;
+    private bool showingPlayerChoice;
+    private NpcSpriteAnimator2D speakingAnimator;
 
     private void Awake()
     {
@@ -39,6 +43,7 @@ public class InkDialogueController : MonoBehaviour
 
     private void OnDestroy()
     {
+        RestoreNpcFacing();
         UnsubscribeFromDialogueUI();
 
         if (Instance == this)
@@ -79,7 +84,7 @@ public class InkDialogueController : MonoBehaviour
 
         try
         {
-            PushGameContextToInk(checkContext);
+            PushGameContextToInk(checkContext, knotPath);
             story.ChoosePathString(knotPath);
         }
         catch (Exception exception)
@@ -99,7 +104,15 @@ public class InkDialogueController : MonoBehaviour
         currentLine = string.Empty;
         activeKnotPath = knotPath;
         ActiveNpc = npc;
+        LastDialogueCompletedNaturally = false;
+        endingNaturally = false;
+        showingPlayerChoice = false;
         IsDialogueActive = true;
+        if (npc != null && npc.TryGetComponent(out speakingAnimator))
+        {
+            PlayerController player = FindAnyObjectByType<PlayerController>();
+            if (player != null) speakingAnimator.FaceDuringConversation(player.transform.position);
+        }
         DialogueStarted?.Invoke();
         AdvanceStory();
         return true;
@@ -111,13 +124,34 @@ public class InkDialogueController : MonoBehaviour
             playedAutomaticDialogueKeys.Contains(dialogueKey);
     }
 
+    // Read a dialogue variable for non-puzzle context when needed.
+    public bool TryGetStringVariable(string name, out string value)
+    {
+        value = string.Empty;
+        if (!InitializeStory() || string.IsNullOrWhiteSpace(name) ||
+            !story.variablesState.GlobalVariableExistsWithName(name)) return false;
+        value = story.variablesState[name]?.ToString() ?? string.Empty;
+        return true;
+    }
+
     public void EndDialogue()
+    {
+        CloseDialogue(false);
+    }
+
+    private void CompleteDialogue()
+    {
+        CloseDialogue(true);
+    }
+
+    private void CloseDialogue(bool naturally)
     {
         if (!IsDialogueActive)
         {
             return;
         }
 
+        endingNaturally = naturally;
         if (dialogueUI != null && dialogueUI.IsOpen)
         {
             dialogueUI.HideDialogue();
@@ -172,7 +206,7 @@ public class InkDialogueController : MonoBehaviour
 
         UnsubscribeFromDialogueUI();
         dialogueUI = currentDialogueUI;
-        dialogueUI.AdvanceRequested += HandleAdvanceRequested;
+        dialogueUI.AdvanceRequested += AdvanceDialogue;
         dialogueUI.ChoiceSelected += HandleChoiceSelected;
         dialogueUI.DialogueClosed += HandleDialogueClosed;
         return true;
@@ -185,18 +219,28 @@ public class InkDialogueController : MonoBehaviour
             return;
         }
 
-        dialogueUI.AdvanceRequested -= HandleAdvanceRequested;
+        dialogueUI.AdvanceRequested -= AdvanceDialogue;
         dialogueUI.ChoiceSelected -= HandleChoiceSelected;
         dialogueUI.DialogueClosed -= HandleDialogueClosed;
         dialogueUI = null;
     }
 
-    private void HandleAdvanceRequested()
+    public void AdvanceDialogue()
     {
-        if (!IsDialogueActive || story.currentChoices.Count > 0)
+        if (!IsDialogueActive)
         {
             return;
         }
+
+        if (showingPlayerChoice)
+        {
+            showingPlayerChoice = false;
+            AdvanceStory();
+            return;
+        }
+
+        if (story.currentChoices.Count > 0)
+            return;
 
         if (story.canContinue)
         {
@@ -204,21 +248,41 @@ public class InkDialogueController : MonoBehaviour
         }
         else
         {
-            EndDialogue();
+            CompleteDialogue();
         }
     }
 
     private void HandleChoiceSelected(int choiceIndex)
     {
-        if (!IsDialogueActive ||
+        if (!IsDialogueActive || showingPlayerChoice ||
             choiceIndex < 0 ||
             choiceIndex >= story.currentChoices.Count)
         {
             return;
         }
 
+        string choiceText = story.currentChoices[choiceIndex].text.Trim();
         story.ChooseChoiceIndex(choiceIndex);
-        AdvanceStory();
+        showingPlayerChoice = true;
+        dialogueUI.ShowControlledDialogue(
+            $"<b>Player</b>\n{choiceText}",
+            "Player",
+            "Press E to continue",
+            null,
+            GetPlayerChoiceMood(choiceText));
+    }
+
+    private static DialoguePortraitMood GetPlayerChoiceMood(string choiceText)
+    {
+        if (choiceText.EndsWith("?", StringComparison.Ordinal))
+            return DialoguePortraitMood.Thinking;
+
+        if (choiceText.StartsWith("I am ready", StringComparison.OrdinalIgnoreCase) ||
+            choiceText.Equals("I'll take a look around.", StringComparison.OrdinalIgnoreCase) ||
+            choiceText.Equals("I'll begin.", StringComparison.OrdinalIgnoreCase))
+            return DialoguePortraitMood.Happy;
+
+        return DialoguePortraitMood.Neutral;
     }
 
     private void HandleDialogueClosed()
@@ -231,12 +295,22 @@ public class InkDialogueController : MonoBehaviour
 
     private void FinishDialogueState()
     {
+        LastDialogueCompletedNaturally = endingNaturally;
+        endingNaturally = false;
         IsDialogueActive = false;
+        RestoreNpcFacing();
         ActiveNpc = null;
         speakerName = string.Empty;
         currentLine = string.Empty;
         activeKnotPath = string.Empty;
+        showingPlayerChoice = false;
         DialogueEnded?.Invoke();
+    }
+
+    private void RestoreNpcFacing()
+    {
+        if (speakingAnimator != null) speakingAnimator.EndConversationFacing();
+        speakingAnimator = null;
     }
 
     private void AdvanceStory()
@@ -252,16 +326,64 @@ public class InkDialogueController : MonoBehaviour
             !story.canContinue &&
             story.currentChoices.Count == 0)
         {
-            EndDialogue();
+            CompleteDialogue();
             return;
         }
 
+        string currentSpeaker = GetCurrentSpeaker();
         dialogueUI.ShowControlledDialogue(
-            BuildDisplayText(),
-            speakerName,
-            BuildActionHint()
+            BuildDisplayText(currentSpeaker),
+            currentSpeaker,
+            BuildActionHint(),
+            GetCurrentChoices(),
+            GetCurrentPortraitMood(currentSpeaker)
         );
         RecordDisplayedHint();
+    }
+
+    private string GetCurrentSpeaker()
+    {
+        const string prefix = "speaker:";
+        foreach (string rawTag in story.currentTags)
+        {
+            string tag = rawTag?.Trim();
+            if (tag?.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) != true) continue;
+            string speaker = tag.Substring(prefix.Length).Trim();
+            if (speaker.Length > 0) return speaker;
+        }
+        return speakerName;
+    }
+
+    private DialoguePortraitMood GetCurrentPortraitMood(string currentSpeaker)
+    {
+        foreach (string rawTag in story.currentTags)
+        {
+            string tag = rawTag?.Trim();
+            if (tag == null ||
+                !tag.StartsWith("portrait:", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            string name = tag.Substring("portrait:".Length).Trim();
+            if (Enum.TryParse(name, true, out DialoguePortraitMood mood))
+                return mood;
+        }
+
+        if (activeKnotPath == "fellow_labmate")
+        {
+            if (story.variablesState["objective_complete"] is bool complete &&
+                complete)
+                return DialoguePortraitMood.Happy;
+            if (story.variablesState["mistake_count"] is int mistakes &&
+                mistakes > 0)
+                return DialoguePortraitMood.Thinking;
+        }
+
+        if (currentSpeaker == "Mentor" &&
+            activeKnotPath != "mentor_room6_intro" &&
+            activeKnotPath.StartsWith("mentor_room6_", StringComparison.Ordinal))
+            return DialoguePortraitMood.Thinking;
+
+        return DialoguePortraitMood.Neutral;
     }
 
     private void RecordDisplayedHint()
@@ -283,24 +405,33 @@ public class InkDialogueController : MonoBehaviour
                 if (!string.IsNullOrWhiteSpace(hintId))
                     JournalManager.Instance.AddHint(hintId);
             }
-            else if (activeKnotPath == "senior_chemist_c_room4_arrival" &&
-                tag.StartsWith("journal_discovery:", StringComparison.Ordinal))
+            else if (tag.StartsWith("journal_discovery:", StringComparison.Ordinal))
             {
                 string discoveryId = tag.Substring("journal_discovery:".Length).Trim();
                 if (!string.IsNullOrWhiteSpace(discoveryId))
                     JournalManager.Instance.AddDiscovery(discoveryId);
             }
+            else if (tag == "journal_room3_reveal:last" &&
+                LastAcceptedEster() is CheckedEsterObservation accepted)
+                JournalManager.Instance.AddDiscovery(accepted.journalId);
+            else if (tag == "journal_room3_reveal:all" &&
+                LevelProgressionManager.Instance?.State.checkedEsters is
+                    List<CheckedEsterObservation> results)
+            {
+                foreach (CheckedEsterObservation result in results)
+                    JournalManager.Instance.AddDiscovery(result.journalId);
+            }
         }
     }
 
-    private string BuildDisplayText()
+    private string BuildDisplayText(string currentSpeaker)
     {
         StringBuilder displayText = new StringBuilder();
 
-        if (!string.IsNullOrWhiteSpace(speakerName))
+        if (!string.IsNullOrWhiteSpace(currentSpeaker))
         {
             displayText.Append("<b>");
-            displayText.Append(speakerName);
+            displayText.Append(currentSpeaker);
             displayText.AppendLine("</b>");
         }
 
@@ -309,19 +440,18 @@ public class InkDialogueController : MonoBehaviour
             displayText.AppendLine(currentLine);
         }
 
-        if (story.currentChoices.Count > 0)
-        {
-            displayText.AppendLine();
-
-            for (int index = 0; index < story.currentChoices.Count; index++)
-            {
-                displayText.Append(index + 1);
-                displayText.Append(". ");
-                displayText.AppendLine(story.currentChoices[index].text.Trim());
-            }
-        }
-
         return displayText.ToString();
+    }
+
+    private IReadOnlyList<string> GetCurrentChoices()
+    {
+        if (story.currentChoices.Count == 0)
+            return null;
+
+        List<string> choices = new List<string>(story.currentChoices.Count);
+        foreach (Choice choice in story.currentChoices)
+            choices.Add(choice.text.Trim());
+        return choices;
     }
 
     private string BuildActionHint()
@@ -336,7 +466,7 @@ public class InkDialogueController : MonoBehaviour
             : "Press E to close";
     }
 
-    private void PushGameContextToInk(EsterCheckResult? checkContext)
+    private void PushGameContextToInk(EsterCheckResult? checkContext, string knotPath)
     {
         ProgressionState progressionState =
             LevelProgressionManager.Instance != null
@@ -349,6 +479,12 @@ public class InkDialogueController : MonoBehaviour
         string levelId = progressionState != null
             ? progressionState.currentLevelId ?? string.Empty
             : string.Empty;
+        if (roomId == "room2" && knotPath == "senior_chemist_a_room2_arrival")
+        {
+            string zone = FindAnyObjectByType<RoomCameraZoneBinder>()?.CurrentZone?.ZoneId;
+            if (zone != null && zone.StartsWith("room2_", StringComparison.Ordinal))
+                levelId = "room2_level" + zone.Substring("room2_".Length);
+        }
         bool objectiveComplete =
             LevelProgressionManager.Instance != null &&
             !string.IsNullOrWhiteSpace(levelId) &&
@@ -367,14 +503,40 @@ public class InkDialogueController : MonoBehaviour
                 : string.Empty
         );
         SetInkVariable("objective_complete", objectiveComplete);
-        int hintCount = roomId == "room4" && LabmateMistakeTracker.Instance != null
+        SetInkVariable("room4_crude_ready",
+            progressionState?.room4CrudeState == Room4CrudeState.ReadyForPickup);
+        int hintCount = LabmateMistakeTracker.Instance != null
             ? LabmateMistakeTracker.Instance.GetMistakeCount(levelId,
                 mistakeSnapshot.MostRecentMistakeKey)
-            : mistakeSnapshot.Count;
+            : 0;
         SetInkVariable("mistake_count", hintCount);
         SetInkVariable(
             "last_mistake",
             mistakeSnapshot.MostRecentMistakeKey);
+        int activeStation = 0;
+        int room6HandoffDestination = 0;
+        bool room6ReviewComplete = false;
+        if (roomId == "room6")
+        {
+            AspirinTrialController2D trial =
+                FindFirstObjectByType<AspirinTrialController2D>();
+            if (trial != null && trial.IsActiveRoom)
+            {
+                AspirinTrialState state = trial.State;
+                activeStation = state.ActiveStation;
+                if (state.ObjectivePhase == AspirinTrialPhase.FeedReaction)
+                    room6HandoffDestination = 4;
+                else if (state.CurrentJar != null &&
+                    state.FedPolishingJar != state.CurrentJar)
+                    room6HandoffDestination = state.CurrentJar.HasRetainedCrystals ? 5 : 6;
+                room6ReviewComplete = state.MentorHasCurrentSample ||
+                    (objectiveComplete && state.CurrentStarterCarrier == null &&
+                     state.HeldStarterCandidate == AspirinTrialStarter.None);
+            }
+        }
+        SetInkVariable("room6_active_station", activeStation);
+        SetInkVariable("room6_handoff_destination", room6HandoffDestination);
+        SetInkVariable("room6_review_complete", room6ReviewComplete);
         EsterCheckResult check = checkContext ??
             EsterCheckResult.Invalid(string.Empty);
         SetInkVariable("checked_ester", check.IsValid
@@ -383,9 +545,20 @@ public class InkDialogueController : MonoBehaviour
             ? check.ProductName : string.Empty);
         SetInkVariable("checked_scent", check.IsValid
             ? check.ScentDescription : string.Empty);
+        SetInkVariable("checked_ester_mismatch", check.MismatchedSides.ToString());
         SetInkVariable("check_accepted", check.IsValid && check.IsAccepted);
         SetInkVariable("check_valid", check.IsValid);
+        bool room3Finished = LevelProgressionManager.Instance?.IsLevelCleared("room3_level3") == true;
+        SetInkVariable("room3_last_checked_ester",
+            room3Finished ? LastAcceptedEster()?.productName ?? string.Empty : string.Empty);
+        string esterRecap = string.Empty;
+        if (room3Finished && progressionState?.checkedEsters is List<CheckedEsterObservation> observations)
+            esterRecap = string.Join(", ", observations.ConvertAll(item => item.productName));
+        SetInkVariable("room3_checked_ester_recap", esterRecap);
     }
+
+    private static CheckedEsterObservation LastAcceptedEster() =>
+        LevelProgressionManager.Instance?.State.checkedEsters?.FindLast(item => item.accepted);
 
     private void SetInkVariable(string variableName, object value)
     {

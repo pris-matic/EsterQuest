@@ -78,7 +78,10 @@ public sealed class PurificationBenchController2D : MonoBehaviour, ILevelObjecti
         // Upgrade those generated placeholders in play until the editor's
         // scene-authoring command can be run and saved on this machine.
         if (gameObject.scene.name == "PurificationLab")
+        {
             PurificationLabRuntimeUpgrade2D.Upgrade(this);
+            (presenterSource as PurificationConveyorPresenter2D)?.InstallArtwork();
+        }
     }
 
     public void Configure(PurificationChainStage stageValue, string id, MonoBehaviour presenterComponent)
@@ -246,10 +249,16 @@ public sealed class PurificationBenchController2D : MonoBehaviour, ILevelObjecti
             CurrentSample == null || !CurrentSample.IsCurrent || version != RunVersion)
             return false;
         PurificationOutcome outcome = LastResult.Outcome;
-        if (LastResult.Success) CompleteStage();
+        bool wasSuccessful = LastResult.Success;
+        GameAudioController.PlayCue(wasSuccessful
+            ? GameAudioController.Cue.GentleSuccess : GameAudioController.Cue.GentleIncorrect);
+        if (wasSuccessful) CompleteStage();
         else
         {
             FailedAttempts++;
+            if (stage == PurificationChainStage.AspirinIsolation &&
+                outcome == PurificationOutcome.NoCrystalsAtFilter)
+                JournalManager.Instance?.AddHint("feedback_room5_empty_filter");
             RunState = PurificationBenchRunState.Editing;
         }
         CurrentSample = null;

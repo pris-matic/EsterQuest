@@ -30,6 +30,9 @@ public sealed class PurificationConveyorChoices
     {
         RequireStage(PurificationChainStage.AspirinIsolation);
         Feed = value;
+        if (value != AspirinFeedChoice.Filter &&
+            FilterOutlet == AspirinFilterChoice.FiltrateToCool)
+            FilterOutlet = AspirinFilterChoice.Unset;
     }
 
     public void SetCoolOutlet(AspirinCoolChoice value)

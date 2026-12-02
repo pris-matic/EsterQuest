@@ -14,10 +14,14 @@ public sealed class AspirinEvidenceCard2D : InteractableObject
 
     private AspirinCaseController2D subscribedOwner;
     private bool focused;
+    private bool inspected;
 
     public AspirinEvidenceStation Station => station;
     public AspirinEvidenceChoice Choice => choice;
-    public override string PromptText => "E: inspect/select " + cardLabel;
+    public override string PromptText =>
+        "E: " + (owner != null && owner.IsComplete
+            ? "inspect record " : owner != null && owner.GetSelection(station) == choice
+            ? "inspect selected " : inspected ? "select " : "inspect ") + cardLabel;
 
     public void Configure(AspirinCaseController2D caseOwner, AspirinEvidenceStation group,
         AspirinEvidenceChoice evidence, string label, string inspection,
@@ -29,6 +33,7 @@ public sealed class AspirinEvidenceCard2D : InteractableObject
         choice = evidence;
         cardLabel = label;
         observation = inspection;
+        inspected = false;
         focusIndicator = focus;
         selectedIndicator = selected;
         GetComponent<BoxCollider2D>().isTrigger = true;
@@ -44,8 +49,15 @@ public sealed class AspirinEvidenceCard2D : InteractableObject
 
     public override void Interact(InteractionUI interactionUI)
     {
-        if (owner == null || !owner.TrySelect(station, choice)) return;
-        owner.NotifyInspected(station);
+        if (owner == null) return;
+        if (inspected && !owner.IsComplete &&
+            owner.GetSelection(station) != choice)
+        {
+            owner.TrySelect(station, choice);
+            return;
+        }
+        if (!owner.NotifyInspected(station)) return;
+        inspected = true;
         if (DialogueBoxUI.Instance != null)
             DialogueBoxUI.Instance.ShowPlayerMonologue(observation);
         else interactionUI?.ShowMessage(observation);

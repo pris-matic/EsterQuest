@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-900)]
 public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveState
 {
     [SerializeField] private TMP_Text[] slotLabels;
@@ -15,6 +16,8 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
     public event Action<AspirinEvidenceStation, AspirinEvidenceChoice> EvidenceChanged;
     public event Action<AspirinEvidenceStation> EvidenceInspected;
     public event Action<AspirinCaseReview> Reviewed;
+    public bool IsComplete => LevelProgressionManager.Instance?.IsLevelCleared(
+        "room6_level1") ?? false;
 
     public void Configure(TMP_Text[] labels)
     {
@@ -30,7 +33,8 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
 
     public bool TrySelect(AspirinEvidenceStation station, AspirinEvidenceChoice choice)
     {
-        if (!IsActiveRoom || !AspirinCaseRules.IsChoiceForStation(station, choice))
+        if (!IsActiveRoom || IsComplete ||
+            !AspirinCaseRules.IsChoiceForStation(station, choice))
             return false;
         if (GetSelection(station) == choice) return true;
         selected[station] = choice;
@@ -40,9 +44,11 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
         return true;
     }
 
-    public void NotifyInspected(AspirinEvidenceStation station)
+    public bool NotifyInspected(AspirinEvidenceStation station)
     {
-        if (IsActiveRoom) EvidenceInspected?.Invoke(station);
+        if (!IsActiveRoom) return false;
+        EvidenceInspected?.Invoke(station);
+        return true;
     }
 
     public AspirinCaseReview Review()
@@ -50,6 +56,10 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
         if (!IsActiveRoom)
             return new AspirinCaseReview(AspirinReviewStatus.Incomplete,
                 AspirinEvidenceStation.Structure, AspirinEvidenceChoice.None);
+        if (IsComplete)
+            return new AspirinCaseReview(AspirinReviewStatus.Accepted,
+                AspirinEvidenceStation.Application,
+                AspirinEvidenceChoice.ApplicationResearchCandidate);
 
         AspirinCaseReview review = AspirinCaseRules.Evaluate(selected);
         if (review.Status != AspirinReviewStatus.Accepted)
@@ -88,6 +98,15 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
 
     private void OnEnable() { RefreshSlots(); }
 
+    private void Start()
+    {
+        // Upgrade older saved copies of Room 6 during play. The editor scene
+        // migration replaces the same subtree permanently when it can run.
+        if (Application.isPlaying && gameObject.scene.name == "AspirinApplicationChamber" &&
+            transform.name == "Room6_Capstone" && transform.parent != null)
+            AspirinTrialRoomBuilder2D.Build(transform.parent);
+    }
+
     private void RefreshSlots()
     {
         if (slotLabels == null) return;
@@ -95,8 +114,19 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
         {
             if (slotLabels[i] == null) continue;
             AspirinEvidenceStation station = (AspirinEvidenceStation)i;
-            slotLabels[i].text = station.ToString().ToUpperInvariant() + "\n" +
+            slotLabels[i].text = StationLabel(station) + "\n" +
                 ShortLabel(GetSelection(station));
+        }
+    }
+
+    public static string StationLabel(AspirinEvidenceStation station)
+    {
+        switch (station)
+        {
+            case AspirinEvidenceStation.Structure: return "JAR";
+            case AspirinEvidenceStation.Reaction: return "MAKE";
+            case AspirinEvidenceStation.Isolation: return "KEEP";
+            default: return "USE";
         }
     }
 
@@ -104,23 +134,23 @@ public sealed class AspirinCaseController2D : MonoBehaviour, ILevelObjectiveStat
     {
         switch (choice)
         {
-            case AspirinEvidenceChoice.None: return "CHOOSE";
-            case AspirinEvidenceChoice.StructureIsolatedAspirin: return "ISOLATED ASPIRIN";
-            case AspirinEvidenceChoice.StructureCrudeAspirin: return "CRUDE ASPIRIN";
-            case AspirinEvidenceChoice.StructureSalicylicAcid: return "SALICYLIC ACID";
-            case AspirinEvidenceChoice.StructureMethylSalicylate: return "METHYL SALICYLATE";
-            case AspirinEvidenceChoice.ReactionAnhydrideCatalystWarm: return "ANHYDRIDE + ACID + WARM";
-            case AspirinEvidenceChoice.ReactionFischerWater: return "ACID + ALCOHOL";
-            case AspirinEvidenceChoice.ReactionWrongDonor: return "WRONG DONOR";
-            case AspirinEvidenceChoice.ReactionMissingConditions: return "NO CONDITIONS";
-            case AspirinEvidenceChoice.IsolationCoolFilterSolid: return "COOL, FILTER, SOLID";
-            case AspirinEvidenceChoice.IsolationFilterFirst: return "FILTER FIRST";
-            case AspirinEvidenceChoice.IsolationFiltrate: return "KEEP FILTRATE";
-            case AspirinEvidenceChoice.IsolationAppearanceMeansPure: return "LOOKS PURE";
-            case AspirinEvidenceChoice.ApplicationResearchCandidate: return "RESEARCH SAMPLE";
-            case AspirinEvidenceChoice.ApplicationSameAsSalicylic: return "SAME AS START";
-            case AspirinEvidenceChoice.ApplicationScentProof: return "SCENT PROVES IT";
-            default: return "PATIENT READY";
+            case AspirinEvidenceChoice.None: return "?";
+            case AspirinEvidenceChoice.StructureIsolatedAspirin: return "ASPIRIN";
+            case AspirinEvidenceChoice.StructureCrudeAspirin: return "CRUDE";
+            case AspirinEvidenceChoice.StructureSalicylicAcid: return "STARTER";
+            case AspirinEvidenceChoice.StructureMethylSalicylate: return "METHYL";
+            case AspirinEvidenceChoice.ReactionAnhydrideCatalystWarm: return "ACETYL";
+            case AspirinEvidenceChoice.ReactionFischerWater: return "ALCOHOL";
+            case AspirinEvidenceChoice.ReactionWrongDonor: return "DONOR?";
+            case AspirinEvidenceChoice.ReactionMissingConditions: return "SKIPPED";
+            case AspirinEvidenceChoice.IsolationCoolFilterSolid: return "SOLID";
+            case AspirinEvidenceChoice.IsolationFilterFirst: return "EARLY";
+            case AspirinEvidenceChoice.IsolationFiltrate: return "LIQUID";
+            case AspirinEvidenceChoice.IsolationAppearanceMeansPure: return "LOOKS";
+            case AspirinEvidenceChoice.ApplicationResearchCandidate: return "STUDY";
+            case AspirinEvidenceChoice.ApplicationSameAsSalicylic: return "SAME";
+            case AspirinEvidenceChoice.ApplicationScentProof: return "SCENT";
+            default: return "PATIENT";
         }
     }
 }

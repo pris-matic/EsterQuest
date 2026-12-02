@@ -445,7 +445,9 @@ public class FellowLabmateFollower2D : MonoBehaviour
         return (roomId == "room3" && levelId == "room3_level3" &&
                 activeNpc.name == "Mentor_Esterification_Final") ||
             (roomId == "room4" && levelId == "room4_level2" &&
-                activeNpc.name == "Mentor_ReactionSetup_Final");
+                activeNpc.name == "Mentor_ReactionSetup_Final") ||
+            (roomId == "room5" && levelId == "room5_level2" &&
+                activeNpc.name == "Mentor_Purification_Final");
     }
 
     private bool IsFinalMentorDialogueActive()

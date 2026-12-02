@@ -8,13 +8,25 @@ public sealed class PurificationEsterWorkupControl2D : InteractableObject
     [SerializeField] private PurificationWorldRoute2D tracks;
     [SerializeField] private PurificationEsterControlId control;
     [SerializeField] private TMP_Text choiceLabel;
-    private SpriteRenderer leverVisual;
+    [SerializeField] private SpriteRenderer leverVisual;
+    [SerializeField] private Sprite defaultLever;
+    [SerializeField] private Sprite alternateLever;
+    private PurificationAnimationArt leverArt;
     private Color normalColor;
     private bool hasNormalColor;
 
     private static readonly Color Focused = new Color(1f, 0.94f, 0.4f);
 
     public PurificationEsterControlId ControlId => control;
+
+    internal void ConfigureLeverArt(SpriteRenderer visual, PurificationAnimationArt art)
+    {
+        leverVisual = visual;
+        leverArt = art;
+        normalColor = Color.white;
+        hasNormalColor = true;
+        Refresh();
+    }
 
     public override void SetInteractionFocus(bool hasFocus)
     {
@@ -70,24 +82,50 @@ public sealed class PurificationEsterWorkupControl2D : InteractableObject
                 choices.SetDistillation(Next(choices.Distillation)); break;
         }
         Refresh();
+        if (Application.isPlaying)
+            GameAudioController.PlayCue(GameAudioController.Cue.LeverSwitch);
         tracks?.RefreshRoute();
-        tracks?.SetStatus(ControlName(control) + ": " + CurrentLabel(choices));
+        tracks?.SetStatus(choices.PreFilter != WorkupUseChoice.Unset &&
+            choices.Wash != WorkupWashChoice.Unset &&
+            choices.Outlet == WorkupOutletChoice.Unset
+                ? ControlName(control) + ": " + CurrentLabel(choices) +
+                  ". Amber lights mark possible routes. Choose the funnel outlet."
+                : ControlName(control) + ": " + CurrentLabel(choices));
     }
 
     private void Update()
     {
         // RESET changes the bench model rather than addressing each lever.
-        if (choiceLabel != null && bench != null)
-        {
-            string expected = CurrentLabel(bench.WorkupChoices);
-            if (choiceLabel.text != expected) choiceLabel.text = expected;
-        }
+        Refresh();
     }
 
     public void Refresh()
     {
-        if (choiceLabel != null && bench?.WorkupChoices != null)
-            choiceLabel.text = CurrentLabel(bench.WorkupChoices);
+        PurificationEsterWorkupChoices choices = bench?.WorkupChoices;
+        if (leverVisual != null)
+        {
+            int choice = LeverChoice(choices);
+            Sprite pose = leverArt != null
+                ? leverArt.LeverAt(choice, control == PurificationEsterControlId.Wash ? 4 : 2)
+                : choice == 1 ? alternateLever : defaultLever;
+            if (pose != null && leverVisual.sprite != pose) leverVisual.sprite = pose;
+        }
+        if (choiceLabel == null || choices == null) return;
+        string label = CurrentLabel(choices);
+        if (choiceLabel.text != label) choiceLabel.text = label;
+    }
+
+    private int LeverChoice(PurificationEsterWorkupChoices choices)
+    {
+        if (choices == null) return 0;
+        return control switch
+        {
+            PurificationEsterControlId.PreFilter => (int)choices.PreFilter,
+            PurificationEsterControlId.Wash => (int)choices.Wash,
+            PurificationEsterControlId.Outlet => (int)choices.Outlet,
+            PurificationEsterControlId.Drying => (int)choices.Drying,
+            _ => (int)choices.Distillation
+        };
     }
 
     private string CurrentLabel(PurificationEsterWorkupChoices choices)

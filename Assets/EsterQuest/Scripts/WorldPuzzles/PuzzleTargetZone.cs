@@ -11,6 +11,9 @@ public class PuzzleTargetZone : MonoBehaviour
     [Tooltip("ID of the correct object that should end up here, e.g. 'sample_alcohol'.")]
     [SerializeField] private string requiredObjectId;
 
+    [Header("Cart Dock")]
+    [SerializeField] private bool requireCenteredBoard;
+
     [Header("State")]
     [SerializeField] private bool hasCorrectObject;
 
@@ -27,22 +30,15 @@ public class PuzzleTargetZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-
         PushableObject pushable = other.GetComponentInParent<PushableObject>();
         if (pushable == null) return;
 
-        string objectId = pushable.gameObject.name; // temporary; we'll improve this
-
-        // For now, treat name as ID; later we can add a PushableObject.objectId field
-        if (objectId == requiredObjectId)
+        if (pushable.name == requiredObjectId)
         {
-            hasCorrectObject = true;
-            OnCorrectObjectEntered?.Invoke(this);
+            SetCorrectObject(!requireCenteredBoard || IsBoardSeated(pushable));
         }
         else
         {
-            hasCorrectObject = false;
-
             if (wrongObjectOverlapCounts.TryGetValue(
                     pushable,
                     out int overlapCount))
@@ -55,6 +51,46 @@ public class PuzzleTargetZone : MonoBehaviour
                 OnWrongObjectEntered?.Invoke(this, pushable);
             }
         }
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (!requireCenteredBoard) return;
+        PushableObject pushable = other.GetComponentInParent<PushableObject>();
+        if (pushable != null && pushable.name == requiredObjectId)
+            SetCorrectObject(IsBoardSeated(pushable));
+    }
+
+    private bool IsBoardSeated(PushableObject cart)
+    {
+        Collider2D trigger = GetComponent<Collider2D>();
+        SpriteRenderer board = cart.GetComponentInChildren<SpriteRenderer>();
+        Transform boardArt = cart.transform.Find("MolecularBoardVisual");
+        if (boardArt != null)
+            board = boardArt.GetComponent<SpriteRenderer>();
+        if (trigger == null || board == null || board.sprite == null) return false;
+
+        Bounds deck = trigger.bounds;
+        Bounds artwork = board.bounds;
+        // The board and its upright frame overhang the two grounded wheels.
+        var wheelBase = new Bounds(
+            new Vector3(artwork.center.x, artwork.min.y + artwork.size.y * 0.12f,
+                deck.center.z),
+            new Vector3(artwork.size.x * 0.76f, artwork.size.y * 0.2f, 0f));
+        float tolerance = wheelBase.size.x * 0.1f;
+        return deck.Contains(wheelBase.min) && deck.Contains(wheelBase.max) &&
+            Mathf.Abs(wheelBase.center.x - deck.center.x) <= tolerance &&
+            Mathf.Abs(wheelBase.center.y - deck.center.y) <= tolerance;
+    }
+
+    private void SetCorrectObject(bool value)
+    {
+        if (hasCorrectObject == value) return;
+        hasCorrectObject = value;
+        if (value)
+            OnCorrectObjectEntered?.Invoke(this);
+        else
+            OnObjectLeft?.Invoke(this);
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -76,12 +112,7 @@ public class PuzzleTargetZone : MonoBehaviour
             }
         }
 
-        // If the leaving object was the one inside, clear state
-        string objectId = pushable.gameObject.name;
-        if (objectId == requiredObjectId || hasCorrectObject)
-        {
-            hasCorrectObject = false;
-            OnObjectLeft?.Invoke(this);
-        }
+        if (pushable.name == requiredObjectId)
+            SetCorrectObject(requireCenteredBoard && IsBoardSeated(pushable));
     }
 }

@@ -87,7 +87,9 @@ public sealed class PurificationConveyorController2D : MonoBehaviour
                 default: return false;
             }
         }
-        return Project();
+        bool changed = Project();
+        if (changed) GameAudioController.PlayCue(GameAudioController.Cue.LeverSwitch);
+        return changed;
     }
 
     public bool CycleMethod()
@@ -97,7 +99,9 @@ public sealed class PurificationConveyorController2D : MonoBehaviour
         method = method == PurificationSourceMethod.Extraction ? PurificationSourceMethod.Filter :
             method == PurificationSourceMethod.Filter ? PurificationSourceMethod.Distillation :
             PurificationSourceMethod.Extraction;
-        return Project();
+        bool changed = Project();
+        if (changed) GameAudioController.PlayCue(GameAudioController.Cue.LeverSwitch);
+        return changed;
     }
 
     public void ResetChoices()
@@ -131,6 +135,23 @@ public sealed class PurificationConveyorController2D : MonoBehaviour
             case PurificationConveyorControlId.FinalOrganic: return JarLabel(choices.FinalOrganic);
             default: return "CHOOSE";
         }
+    }
+
+    internal (int choice, int count) LeverPosition(PurificationConveyorControlId id)
+    {
+        if (choices == null) return (0, 2);
+        return id switch
+        {
+            PurificationConveyorControlId.Feed => ((int)choices.Feed, 3),
+            PurificationConveyorControlId.CoolOutlet => ((int)choices.CoolOutlet, 2),
+            PurificationConveyorControlId.FilterOutlet => ((int)choices.FilterOutlet,
+                choices.Feed == AspirinFeedChoice.Filter ? 3 : 2),
+            PurificationConveyorControlId.Wash1 => ((int)firstWash, 2),
+            PurificationConveyorControlId.Wash2 => ((int)secondWash, 2),
+            PurificationConveyorControlId.FirstAqueous => ((int)choices.FirstAqueous, 3),
+            PurificationConveyorControlId.SecondAqueous => ((int)choices.SecondAqueous, 3),
+            _ => ((int)choices.FinalOrganic, 3)
+        };
     }
 
     public static string ControlName(PurificationConveyorControlId id)

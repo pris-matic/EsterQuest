@@ -17,6 +17,7 @@ public class PushableObject : MonoBehaviour
     [SerializeField] private Collider2D movementBounds;
 
     private Rigidbody2D rb;
+    private Vector2 previousBodyPosition;
     private Vector2 pushInput;
     public bool IsBeingPushed => pushInput != Vector2.zero;
 
@@ -30,6 +31,7 @@ public class PushableObject : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (rb != null) previousBodyPosition = rb.position;
         if (rb == null)
         {
             Debug.LogError($"PushableObject on {gameObject.name} requires a Rigidbody2D component.");
@@ -49,6 +51,13 @@ public class PushableObject : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (rb != null)
+        {
+            if (pushInput != Vector2.zero &&
+                Vector2.Distance(rb.position, previousBodyPosition) > 0.002f)
+                GameAudioController.PlayCue(GameAudioController.Cue.SoftObjectPush);
+            previousBodyPosition = rb.position;
+        }
         if (pushInput == Vector2.zero)
         {
             StopMoving();

@@ -17,6 +17,8 @@ public sealed class ReactionSetupDefinition : ScriptableObject
     public string targetAcetylDonorId { get => targetSecondReactantId; set => targetSecondReactantId = value; }
     public string targetCatalystId;
     public string[] acceptedCatalystIds;
+    // Bottles the player can try. Water is a runnable decoy, not an acid catalyst.
+    public string[] catalystSourceIds;
     public string[] startingMaterialOptions;
     public string[] secondReactantOptions;
     public string[] acetylDonorOptions { get => secondReactantOptions; set => secondReactantOptions = value; }

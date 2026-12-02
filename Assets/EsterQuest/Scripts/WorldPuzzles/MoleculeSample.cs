@@ -23,6 +23,7 @@ public class MoleculeSample : InteractableObject
         }
 
         PuzzleSelectionManager.Instance.SelectObject(this);
+        GameAudioController.PlayCue(GameAudioController.Cue.Interaction);
 
         string selectionMessage =
             $"{sampleDisplayName} selected.\n\n" +

@@ -35,6 +35,7 @@ public sealed class Room4ChemistCPlacement2D : MonoBehaviour
         speed = Mathf.Max(speed, 7f) * 0.75f;
         current = DesiredIndex();
         transform.position = Stand(current);
+        FaceCheckingTable();
     }
 
     private void Update()
@@ -47,23 +48,17 @@ public sealed class Room4ChemistCPlacement2D : MonoBehaviour
         {
             current = desired;
             transform.position = Stand(desired);
+            FaceCheckingTable();
             return;
         }
         if (route != null && desired != routeDestination) route = null;
         if (desired != current && route == null)
         {
             routeDestination = desired;
-            // Approach the checking tables from the clear central aisle.
-            // A direct diagonal into the first table cuts through the
-            // grouped reagent bottles and leaves C blocked there.
-            Vector3 firstSide = Stand(1) + Vector3.left * 1.8f;
-            Vector3 firstAisle = new Vector3(firstSide.x, 0f);
             route = desired == 2 && current == 1
-                ? new[] { firstSide, firstAisle, new Vector3(19.5f, 0f),
-                    new Vector3(22f, 0f), Stand(2) }
+                ? RouteFromFirstToSecond()
                 : desired == 1
-                    ? new[] { new Vector3(-3f, 0f), firstAisle,
-                        firstSide, Stand(1) }
+                    ? RouteToFirstTable()
                     : new[] { Stand(desired) };
             routeIndex = 0;
         }
@@ -74,6 +69,7 @@ public sealed class Room4ChemistCPlacement2D : MonoBehaviour
         if (routeIndex < route.Length) return;
         route = null;
         current = routeDestination;
+        FaceCheckingTable();
     }
 
     private int DesiredIndex()
@@ -93,6 +89,24 @@ public sealed class Room4ChemistCPlacement2D : MonoBehaviour
         return stand != null ? stand.position : transform.position;
     }
 
+    private Vector3[] RouteFromFirstToSecond()
+    {
+        Vector3 firstSide = Stand(1) + Vector3.left * 1.8f;
+        Vector3 second = Stand(2);
+        // The 4-2 reagents sit just east of the divider. Stay in the narrow
+        // west aisle until below their shelf, then approach C's table.
+        return new[] { firstSide, new Vector3(firstSide.x, 0f),
+            new Vector3(19.5f, 0f), new Vector3(19.5f, second.y), second };
+    }
+
+    private Vector3[] RouteToFirstTable()
+    {
+        Vector3 tableStand = Stand(1);
+        Vector3 westAisle = tableStand + Vector3.left * 1.8f;
+        // Enter the aisle above the jar stand before walking south to the desk.
+        return new[] { new Vector3(westAisle.x, transform.position.y), westAisle, tableStand };
+    }
+
     public bool CatchUpToSecondBay()
     {
         if (secondTableStand == null || DesiredIndex() != 2) return false;
@@ -103,7 +117,15 @@ public sealed class Room4ChemistCPlacement2D : MonoBehaviour
         route = null;
         routeDestination = 2;
         current = 2;
+        FaceCheckingTable();
         return true;
+    }
+
+    private void FaceCheckingTable()
+    {
+        Transform stand = current == 2 ? secondTableStand : current == 1 ? firstTableStand : null;
+        if (stand != null && stand.parent != null && TryGetComponent(out NpcSpriteAnimator2D animator))
+            animator.FaceWorkstation(stand.parent.position);
     }
 
     private void MoveTowardClearSpace(Vector3 target, float maxDistance)

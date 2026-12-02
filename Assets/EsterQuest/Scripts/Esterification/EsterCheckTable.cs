@@ -13,6 +13,7 @@ public sealed class EsterCheckTable : InteractableObject
     private readonly HashSet<ProducedEsterSample> checkedSamples =
         new HashSet<ProducedEsterSample>();
     private Vector3 shelfPosition;
+    private SpriteRenderer shelfArt;
     private bool dialoguePending;
     private EsterCheckResult lastResult;
 
@@ -64,12 +65,17 @@ public sealed class EsterCheckTable : InteractableObject
             ? CheckByproduct(sample)
             : controller.CheckSample(sample);
         if (!result.IsValid) return result;
+        GameAudioController.PlayCue(result.IsAccepted
+            ? GameAudioController.Cue.GentleSuccess : GameAudioController.Cue.GentleIncorrect);
         lastResult = result;
         checkedSamples.Add(sample);
         submittedSample = sample;
         shelfPosition = sample.transform.position;
+        shelfArt = sample.Support;
         sample.transform.position = snapPoint != null
             ? snapPoint.position : transform.position;
+        if (shelfArt != null && transform.Find("SolidTable/Visual") is Transform support)
+            sample.SetSupport(support.GetComponent<SpriteRenderer>());
         PuzzleSelectionManager.Instance?.ClearSelection();
 
         if (result.IsAccepted && director != null && levelIndex < 2)
@@ -139,16 +145,11 @@ public sealed class EsterCheckTable : InteractableObject
         switch (levelId)
         {
             case "room3_level1":
-                return "Ethanoic acid and ethanol made ethyl ethanoate and water. " +
-                    "The ethyl part came from the alcohol.";
+                return "Oh, the ethyl side is there now. And a little water jar came out too.";
             case "room3_level2":
-                return "Propyl ethanoate and ethyl propanoate have the same " +
-                    "formula, C5H10O2, but the acid and alcohol pieces " +
-                    "connect differently.";
+                return "Moving one carbon from one side to the other keeps the same formula. I can see where the pieces connect differently now.";
             case "room3_level3":
-                return "Methyl salicylate kept salicylic acid's phenolic OH. " +
-                    "Benzoic acid has no extra OH, while benzyl alcohol's OH " +
-                    "sits on a side chain.";
+                return "The extra OH stayed on the ring. I hadn't noticed that before.";
             default:
                 return string.Empty;
         }
@@ -157,8 +158,12 @@ public sealed class EsterCheckTable : InteractableObject
     private void ReturnRejectedSample()
     {
         if (submittedSample != null && submittedSample.IsActiveSample)
+        {
             submittedSample.transform.position = shelfPosition;
+            submittedSample.SetSupport(shelfArt);
+        }
         submittedSample = null;
+        shelfArt = null;
     }
 
     private int LevelIndex()

@@ -72,6 +72,30 @@ public class LevelProgressionManager : MonoBehaviour
         return State != null && State.IsCleared(levelId);
     }
 
+    public void RecordCheckedEster(string journalId, EsterCheckResult result)
+    {
+        if (!result.IsValid || result.IsByproduct || string.IsNullOrWhiteSpace(journalId)) return;
+        var observations = State.checkedEsters ??= new List<CheckedEsterObservation>();
+        CheckedEsterObservation prior = observations.Find(item => item.journalId == journalId);
+        if (prior == null)
+        {
+            observations.Add(new CheckedEsterObservation
+            {
+                journalId = journalId,
+                productName = result.ProductName,
+                accepted = result.IsAccepted
+            });
+        }
+        else if (prior.accepted || !result.IsAccepted) return;
+        else
+        {
+            prior.accepted = true;
+            observations.Remove(prior);
+            observations.Add(prior);
+        }
+        OnProgressionUpdated?.Invoke();
+    }
+
     public void SetRoom4CrudeState(Room4CrudeState state)
     {
         if (State.room4CrudeState == state) return;

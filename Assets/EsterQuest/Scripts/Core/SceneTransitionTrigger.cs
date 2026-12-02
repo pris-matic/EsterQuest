@@ -14,6 +14,10 @@ public class SceneTransitionTrigger : MonoBehaviour
     private string requiredLevelId =
         "room1_level1";
 
+    [SerializeField] private SpriteRenderer lockedDoorVisual;
+    [SerializeField] private SpriteRenderer openDoorVisual;
+    [SerializeField] private Collider2D lockedDoorCollider;
+
     private bool hasTriggered;
     private bool levelRequirementMet;
 
@@ -70,10 +74,7 @@ public class SceneTransitionTrigger : MonoBehaviour
             return;
         }
 
-        levelRequirementMet =
-            LevelProgressionManager.Instance.IsLevelCleared(
-                requiredLevelId
-            );
+        SetRequirementMet(LevelProgressionManager.Instance.IsLevelCleared(requiredLevelId));
 
         Debug.Log(
             $"Transition requirement check: " +
@@ -89,12 +90,23 @@ public class SceneTransitionTrigger : MonoBehaviour
 
         if (clearedLevelId == requiredLevelId)
         {
-            levelRequirementMet = true;
+            SetRequirementMet(true);
 
             Debug.Log(
                 $"Transition requirement met: {requiredLevelId}"
             );
         }
+    }
+
+    private void SetRequirementMet(bool requirementMet)
+    {
+        levelRequirementMet = requirementMet;
+        if (lockedDoorCollider != null)
+            lockedDoorCollider.enabled = !requirementMet;
+        if (lockedDoorVisual != null)
+            lockedDoorVisual.enabled = !requirementMet;
+        if (openDoorVisual != null)
+            openDoorVisual.enabled = requirementMet;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

@@ -5,6 +5,7 @@ using UnityEngine;
 public sealed class ChamberGateSeal2D : MonoBehaviour
 {
     private const float CompanionCatchUpDelay = 2.5f;
+    private const float ChemistCatchUpDelay = 8f;
     private LevelGate gate;
     private RoomCameraZone2D source;
     private RoomCameraZone2D destination;
@@ -13,7 +14,12 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
     private FellowLabmateDirector2D labmate;
     private FellowLabmateRoute2D destinationRoute;
     private Room3ChemistBDirector chemist;
+    private Room2ChemistADirector2D room2Chemist;
+    private Room4ChemistCPlacement2D reactionChemist;
+    private Room5ChemistDDirector2D purificationChemist;
     private float companionWaitSeconds;
+    private float chemistWaitSeconds;
+    private bool playerEnteredDestination;
 
     public static void AttachIfInternalDivider(LevelGate levelGate)
     {
@@ -40,6 +46,8 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
         }
         else if (scene == "ReactionSetupWing" && name == "GateToLevel2")
         { from = "room4_1"; to = "room4_2"; }
+        else if (scene == "PurificationLab" && name == "GateToLevel2")
+        { from = "room5_1"; to = "room5_2"; }
 
         if (from == null) return;
         var seal = levelGate.GetComponent<ChamberGateSeal2D>();
@@ -64,11 +72,16 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
             return;
         if (player == null) player = FindAnyObjectByType<PlayerController>();
         if (player == null) return;
+        // Remember the actual crossing. A fast player may move into the next
+        // chamber while the NPCs are still walking through this divider.
+        if (HasEnteredDestination(player.transform.position))
+            playerEnteredDestination = true;
         if (!gate.IsUnlocked ||
-            !destination.Contains(player.transform.position) ||
+            !playerEnteredDestination ||
             !HasClearedDoor(player.transform.position))
         {
             companionWaitSeconds = 0f;
+            chemistWaitSeconds = 0f;
             return;
         }
 
@@ -76,27 +89,65 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
         if (labmate != null && !HasEnteredDestination(labmate.transform.position))
         {
             companionWaitSeconds += Time.deltaTime;
-            if (companionWaitSeconds < CompanionCatchUpDelay ||
-                !CatchUpLabmateToDestination()) return;
+            if (companionWaitSeconds < CompanionCatchUpDelay) return;
+            if (gameObject.scene.name == "FunctionalGroupHall")
+            {
+                labmate.RequestRoom2DividerCrossing(this);
+                return;
+            }
+            if (!CatchUpLabmateToDestination()) return;
         }
         companionWaitSeconds = 0f;
-        if (gameObject.scene.name == "EsterificationChambers")
+        if (gameObject.scene.name == "FunctionalGroupHall" &&
+            gameObject.name == "GateToLevel2")
+        {
+            if (room2Chemist == null)
+                room2Chemist = FindAnyObjectByType<Room2ChemistADirector2D>();
+            if (room2Chemist != null &&
+                !HasEnteredDestination(room2Chemist.transform.position))
+                return;
+        }
+        else if (gameObject.scene.name == "EsterificationChambers")
         {
             if (chemist == null) chemist = FindAnyObjectByType<Room3ChemistBDirector>();
             if (chemist != null && !HasEnteredDestination(chemist.transform.position))
                 return;
         }
+        else if (gameObject.scene.name == "ReactionSetupWing")
+        {
+            if (reactionChemist == null)
+                reactionChemist = FindAnyObjectByType<Room4ChemistCPlacement2D>();
+            if (reactionChemist != null &&
+                !HasReactionChemistClearedDoor())
+            {
+                chemistWaitSeconds += Time.deltaTime;
+                if (chemistWaitSeconds < ChemistCatchUpDelay ||
+                    !reactionChemist.CatchUpToSecondBay()) return;
+            }
+        }
+        else if (gameObject.scene.name == "PurificationLab")
+        {
+            if (purificationChemist == null)
+                purificationChemist = FindAnyObjectByType<Room5ChemistDDirector2D>();
+            if (purificationChemist != null &&
+                !HasEnteredDestination(purificationChemist.transform.position))
+            {
+                chemistWaitSeconds += Time.deltaTime;
+                if (chemistWaitSeconds < ChemistCatchUpDelay ||
+                    !purificationChemist.CatchUpToSecondBay()) return;
+            }
+        }
         gate.SealBehind();
     }
 
-    private bool CatchUpLabmateToDestination()
+    private FellowLabmateRoute2D FindDestinationRoute()
     {
         if (destinationRoute == null)
         {
             string zoneId = destination.ZoneId;
-            if (string.IsNullOrEmpty(zoneId)) return false;
+            if (string.IsNullOrEmpty(zoneId)) return null;
             int divider = zoneId.LastIndexOf('_');
-            if (divider < 0) return false;
+            if (divider < 0) return null;
             string roomId = zoneId.Substring(0, divider);
             string levelId = roomId + "_level" + zoneId.Substring(divider + 1);
             foreach (FellowLabmateRoute2D route in
@@ -110,14 +161,19 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
                 }
             }
         }
+        return destinationRoute;
+    }
 
-        if (destinationRoute == null || destinationRoute.CompanionEntry == null)
+    private bool CatchUpLabmateToDestination()
+    {
+        var route = FindDestinationRoute();
+        if (route == null || route.CompanionEntry == null)
             return false;
         var follower = labmate.GetComponent<FellowLabmateFollower2D>();
         var solid = labmate.GetComponent<Collider2D>();
         if (follower == null || solid == null) return false;
 
-        Vector2 entry = destinationRoute.CompanionEntry.position;
+        Vector2 entry = route.CompanionEntry.position;
         Vector2[] offsets = {
             Vector2.zero, Vector2.up * 1.25f, Vector2.right * 1.25f,
             Vector2.left * 1.25f, Vector2.down * 1.25f
@@ -151,8 +207,48 @@ public sealed class ChamberGateSeal2D : MonoBehaviour
         return false;
     }
 
-    private bool HasEnteredDestination(Vector2 position) =>
-        destination.Contains(position) && HasClearedDoor(position);
+    internal bool HasEnteredDestination(Vector2 position) =>
+        HasClearedDoor(position) &&
+        // Room 2's first divider is northward. Once an actor clears it,
+        // moving east into 2-3 must not prevent the passage from sealing.
+        (northward || destination.Contains(position));
+
+    private Vector2 CrossingDirection => northward ? Vector2.up : Vector2.right;
+    internal Vector2 ApproachPoint => (Vector2)transform.position - 2.5f * CrossingDirection;
+    internal Vector2 ExitPoint => (Vector2)transform.position + 2.5f * CrossingDirection;
+
+    internal Vector2 AlignWithDoor(Vector2 position)
+    {
+        Vector2 center = transform.position;
+        return center + Vector2.Dot(position - center, CrossingDirection) * CrossingDirection;
+    }
+
+    internal Vector2 AlignWithApproachAisle(Vector2 position) =>
+        position + Vector2.Dot(ApproachPoint - position, CrossingDirection) * CrossingDirection;
+
+    internal bool IsAlignedToCross(Vector2 position)
+    {
+        Vector2 relative = position - (Vector2)transform.position;
+        return Vector2.Dot(relative, CrossingDirection) >= -3f &&
+            Mathf.Abs(Vector2.Dot(relative, Vector2.Perpendicular(CrossingDirection))) <= 0.4f;
+    }
+
+    private bool HasReactionChemistClearedDoor()
+    {
+        if (!HasEnteredDestination(reactionChemist.transform.position)) return false;
+        Collider2D body = reactionChemist.GetComponent<Collider2D>();
+        BoxCollider2D barrier = gate.GetComponent<BoxCollider2D>();
+        if (body == null || barrier == null) return true;
+        Physics2D.SyncTransforms();
+        // C's movement casts a padded box. Keep the divider open until that
+        // entire cast is beyond the door. The collider is disabled while
+        // open, so its bounds are empty; use its configured shape instead.
+        float doorRight = barrier.transform.TransformPoint(new Vector3(
+            barrier.offset.x + barrier.size.x * 0.5f,
+            barrier.offset.y, 0f)).x;
+        return body.bounds.min.x > doorRight +
+            Room4ChemistCPlacement2D.CollisionClearance;
+    }
 
     private bool HasClearedDoor(Vector2 position)
     {

@@ -8,6 +8,7 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
     [SerializeField] private ReactionSlot[] physicalSlots;
     [SerializeField] private ReactionCombinationZone combinationZone;
     [SerializeField] private ReactionTransformationPresenter presenter;
+    [SerializeField] private ReactionStructureBench2D structureBench;
     [SerializeField] private ReactionComponentToken[] selectableTokens;
     [SerializeField] private ReactionPushToken[] pushTokens;
     [SerializeField] private GameObject[] revealOnSolved;
@@ -23,6 +24,7 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
     public bool IsSolved => isSolved;
     public bool IsHeaterOn { get; private set; }
     public ReactionPuzzleDefinition Definition => definition;
+    public ReactionStructureBench2D StructureBench => structureBench;
     public string LastPlacementFeedback { get; private set; } = string.Empty;
     public event Action Solved;
     public event Action<ReactionTransformationDefinition> ProductProduced;
@@ -58,6 +60,7 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
         SetHeaterOn(false);
         wrongRoleRecorded = false;
         CurrentRecipe = null;
+        structureBench = null;
         foreach (GameObject target in revealOnSolved)
         {
             if (target != null)
@@ -65,6 +68,11 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
                 target.SetActive(false);
             }
         }
+    }
+
+    public void AttachStructureBench(ReactionStructureBench2D bench)
+    {
+        structureBench = bench;
     }
 
     private void Start()
@@ -225,21 +233,36 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
         if (definition.mode == ReactionPuzzleMode.PushToCombine &&
             (!combinationZone.IsReactionReady || combinationZone.SelectedRecipe != recipe))
             return new ReactionEvaluationResult(ReactionEvaluationStatus.Incomplete,
-                "Set one acid and one alcohol in their docks, then use the heater.");
+                "Set one acid and one alcohol in their docks, then build the model.");
+
+        if (structureBench != null && !structureBench.CanRun(out string assemblyFeedback))
+        {
+            if (structureBench.Model.HasCompleteAttempt)
+            {
+                JournalManager failureJournal = journalManager != null
+                    ? journalManager : JournalManager.Instance;
+                failureJournal?.AddDiscovery("disc_room3_invalid_structure");
+                return RecordGeneralMistake("invalid_structure",
+                    "The model ran, but these groups do not connect as an ester. " +
+                    assemblyFeedback + " Rearrange the groups and try again.");
+            }
+            return new ReactionEvaluationResult(ReactionEvaluationStatus.Incomplete,
+                assemblyFeedback);
+        }
 
         if (definition.mode == ReactionPuzzleMode.PushToCombine &&
             !combinationZone.Activate())
             return new ReactionEvaluationResult(ReactionEvaluationStatus.InvalidSetup,
                 "The authored pair could not run.");
         CurrentRecipe = recipe;
-        if (definition.mode == ReactionPuzzleMode.PushToCombine)
+        if (definition.mode == ReactionPuzzleMode.PushToCombine && structureBench == null)
             SetHeaterOn(true);
         presenter.Show(recipe, pushTokens, this, definition);
+        structureBench?.MarkProduced();
         JournalManager observations = journalManager != null
             ? journalManager : JournalManager.Instance;
         if (observations != null)
         {
-            observations.AddDiscovery(recipe.journalEntryId);
             observations.AddDiscovery("disc_room3_esterification_pattern");
         }
         ProductProduced?.Invoke(recipe);
@@ -262,6 +285,9 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
 
         return Evaluate();
     }
+
+    public ReactionEvaluationResult RunModel() =>
+        structureBench != null ? Evaluate() : ToggleHeater();
 
     public void ResetAttempt()
     {
@@ -293,6 +319,7 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
         }
 
         combinationZone?.ResetZone();
+        structureBench?.ResetBench();
         presenter?.ResetPresentation(pushTokens);
         foreach (ReactionPushToken token in pushTokens)
         {
@@ -316,6 +343,9 @@ public sealed class ReactionPuzzleController : MonoBehaviour, ILevelObjectiveSta
         bool accepted = CurrentRecipe == definition.TargetRecipe;
         EsterCheckResult result = EsterCheckResult.ForRecipe(
             definition, CurrentRecipe, accepted);
+        progress?.RecordCheckedEster(CurrentRecipe.journalEntryId, result);
+        (journalManager != null ? journalManager : JournalManager.Instance)
+            ?.AddDiscovery("disc_room3_checked_sample");
         if (!accepted)
         {
             LabmateMistakeTracker tracker = mistakeTracker != null

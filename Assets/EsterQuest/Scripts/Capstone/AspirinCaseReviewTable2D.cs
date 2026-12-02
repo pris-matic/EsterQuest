@@ -6,7 +6,9 @@ public sealed class AspirinCaseReviewTable2D : InteractableObject
     [SerializeField] private AspirinCaseController2D owner;
     [SerializeField] private SpriteRenderer focusIndicator;
 
-    public override string PromptText => "E: present aspirin evidence to Mentor";
+    public override string PromptText => owner != null && owner.IsComplete
+        ? "E: review completed aspirin case"
+        : "E: present aspirin evidence to Mentor";
 
     public void Configure(AspirinCaseController2D caseOwner)
     {
@@ -23,6 +25,13 @@ public sealed class AspirinCaseReviewTable2D : InteractableObject
 
     public override void Interact(InteractionUI interactionUI)
     {
-        if (owner != null) owner.Review();
+        if (owner == null) return;
+        if (owner.IsComplete)
+        {
+            interactionUI?.ShowMessage(
+                "Case complete. Mentor accepted the aspirin evidence; review the journal any time.");
+            return;
+        }
+        owner.Review();
     }
 }

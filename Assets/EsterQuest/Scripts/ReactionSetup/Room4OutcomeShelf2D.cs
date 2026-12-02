@@ -55,8 +55,23 @@ public sealed class Room4OutcomeShelf2D : MonoBehaviour
 
     private void OnRunCompleted(ReactionSetupOutcome outcome)
     {
+        restored = true;
+        ShowOutput(outcome, animate: true);
+    }
+
+    private void ShowOutput(ReactionSetupOutcome outcome, bool animate)
+    {
         Invalidate();
         if (outcome == null) return;
+        float? productArrival = animate ? 0f : null;
+        float? coproductArrival = animate ? 0.19f : null;
+        if (outcome.mistakeKey == "water_instead_of_acid")
+        {
+            productJar.Configure(this, "Trial mixture", string.Empty,
+                "senior_chemist_c_room4_water_catalyst",
+                outcome.feedbackMessage, RunVersion, arrivalDelay: productArrival);
+            return;
+        }
         bool aspirinBay = controller.Definition.taskMode ==
             ReactionSetupTaskMode.AspirinSynthesis;
         if (aspirinBay && string.IsNullOrEmpty(outcome.productName))
@@ -69,18 +84,24 @@ public sealed class Room4OutcomeShelf2D : MonoBehaviour
                 startingMaterial
                     ? "This completed run did not establish an identified product. Benzoic acid lacks the ring OH needed for the target change."
                     : "This completed run did not establish an identified product. Ethanoic acid did not serve as the modeled acetyl donor.",
-                RunVersion);
+                RunVersion, arrivalDelay: productArrival);
             return;
         }
         string structure = StructureFor(outcome.productName);
-        string productKnot = aspirinBay
-            ? "senior_chemist_c_room4_aspirin"
-            : outcome.targetMatched
-                ? "senior_chemist_c_room4_ethyl_benzoate"
-                : "senior_chemist_c_room4_methyl_benzoate";
+        string productKnot = outcome.mistakeKey == "short_warm"
+            ? "senior_chemist_c_room4_short_warm"
+            : outcome.mistakeKey == "prolonged_warm"
+                ? aspirinBay
+                    ? "senior_chemist_c_room4_prolonged_aspirin"
+                    : "senior_chemist_c_room4_prolonged_ester"
+            : aspirinBay
+                ? "senior_chemist_c_room4_aspirin"
+                : outcome.targetMatched
+                    ? "senior_chemist_c_room4_ethyl_benzoate"
+                    : "senior_chemist_c_room4_methyl_benzoate";
         productJar.Configure(this, aspirinBay ? "Crude aspirin" : outcome.productName,
             structure, productKnot, outcome.feedbackMessage, RunVersion,
-            ReferenceScentFor(outcome.productName));
+            ReferenceScentFor(outcome.productName), productArrival);
         if (coproductJar != null && !string.IsNullOrEmpty(outcome.coProductName))
             coproductJar.Configure(this, outcome.coProductName,
                 StructureFor(outcome.coProductName), aspirinBay
@@ -88,7 +109,8 @@ public sealed class Room4OutcomeShelf2D : MonoBehaviour
                     : "senior_chemist_c_room4_water",
                 aspirinBay
                     ? "Ethanoic acid is the coproduct; the aspirin remains crude."
-                    : "Water is a coproduct of the esterification model.", RunVersion);
+                    : "Water is a coproduct of the esterification model.", RunVersion,
+                arrivalDelay: coproductArrival);
     }
 
     public void Invalidate()
@@ -119,7 +141,7 @@ public sealed class Room4OutcomeShelf2D : MonoBehaviour
         if (controller.LatestOutcome != null)
         {
             restored = true;
-            OnRunCompleted(controller.LatestOutcome);
+            ShowOutput(controller.LatestOutcome, animate: false);
             return;
         }
         LevelProgressionManager progress = LevelProgressionManager.Instance;
@@ -128,11 +150,11 @@ public sealed class Room4OutcomeShelf2D : MonoBehaviour
         bool aspirinBay = controller.Definition.taskMode ==
             ReactionSetupTaskMode.AspirinSynthesis;
         if (aspirinBay && progress.State.room4CrudeState != Room4CrudeState.NotProduced)
-            OnRunCompleted(new ReactionSetupOutcome("Aspirin", "Ethanoic acid", true,
-                0f, true, "", "Crude aspirin was produced in this room."));
+            ShowOutput(new ReactionSetupOutcome("Aspirin", "Ethanoic acid", true,
+                0f, true, "", "Crude aspirin was produced in this room."), animate: false);
         else if (!aspirinBay && progress.IsLevelCleared(controller.Definition.levelId))
-            OnRunCompleted(new ReactionSetupOutcome("Ethyl benzoate", "Water", false,
-                0f, true, "", "Ethyl benzoate matched the target."));
+            ShowOutput(new ReactionSetupOutcome("Ethyl benzoate", "Water", false,
+                0f, true, "", "Ethyl benzoate matched the target."), animate: false);
     }
 
     public static string StructureFor(string name)

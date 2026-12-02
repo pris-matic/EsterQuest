@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,6 +20,8 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
     private bool movementEnabled;
 
     public bool MovementEnabled => movementEnabled;
+    public bool HasCurrentSceneGraph => scannedScene.IsValid() &&
+        scannedScene == SceneManager.GetActiveScene();
     public int ScanCount { get; private set; }
     public event Action SceneGraphReady;
 
@@ -61,22 +64,9 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
         }
 
         Vector2 direction = movement / requestedDistance;
-        var filter = new ContactFilter2D();
-        filter.SetLayerMask(Physics2D.AllLayers);
-        filter.useTriggers = false;
         Physics2D.SyncTransforms();
-        int hitCount = body.Cast(direction, filter, moveHits,
-            requestedDistance + collisionSkin);
-        float safeDistance = requestedDistance;
-        for (int index = 0; index < hitCount; index++)
-        {
-            if (moveHits[index].collider != null)
-            {
-                safeDistance = Mathf.Min(safeDistance,
-                    Mathf.Max(0f, moveHits[index].distance - collisionSkin));
-            }
-        }
-
+        float safeDistance = GetSafeDistance(direction, requestedDistance,
+            allowLeavingContact: scannedScene.name == "FunctionalGroupHall");
         Vector2 nextPosition = body.position + direction * safeDistance;
         if (safeDistance > 0f)
         {
@@ -86,6 +76,46 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
         // AIPath only simulates its next step. Keep that simulation at the
         // actual collision-limited position so it retries when space opens.
         agent.Teleport(nextPosition, false);
+    }
+
+    internal bool TryWalkStraightTo(Vector2 target, float speed)
+    {
+        if (body == null) return false;
+        Vector2 offset = target - body.position;
+        float distance = offset.magnitude;
+        if (distance <= 0.001f) return false;
+        Vector2 direction = offset / distance;
+        Physics2D.SyncTransforms();
+        if (GetSafeDistance(direction, distance, allowLeavingContact: true) < distance - 0.001f)
+            return false;
+
+        SetMovementEnabled(false);
+        body.MovePosition(body.position + direction * Mathf.Min(speed * Time.fixedDeltaTime, distance));
+        return true;
+    }
+
+    private float GetSafeDistance(Vector2 direction, float requestedDistance, bool allowLeavingContact = false)
+    {
+        var filter = new ContactFilter2D();
+        filter.SetLayerMask(Physics2D.AllLayers);
+        filter.useTriggers = false;
+        int hitCount = body.Cast(direction, filter, moveHits,
+            requestedDistance + collisionSkin);
+        float safeDistance = requestedDistance;
+        for (int index = 0; index < hitCount; index++)
+        {
+            RaycastHit2D hit = moveHits[index];
+            // A cast from a resting contact reports zero distance even when
+            // this step runs parallel to the wall or backs away from it.
+            if (allowLeavingContact && hit.distance <= 0.001f &&
+                Vector2.Dot(direction, hit.normal) >= -0.001f)
+                continue;
+            if (hit.collider != null && hit.distance - collisionSkin < safeDistance)
+            {
+                safeDistance = Mathf.Max(0f, hit.distance - collisionSkin);
+            }
+        }
+        return safeDistance;
     }
 
     public void Configure(float speed, float stopDistance)
@@ -98,6 +128,13 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
         agent.enableRotation = false;
         agent.pickNextWaypointDist = 0.5f;
         SetMovementEnabled(false);
+    }
+
+    public void SetSpeed(float speed)
+    {
+        ResolveComponents();
+        if (agent != null)
+            agent.maxSpeed = Mathf.Max(0.1f, speed);
     }
 
     public void SetMovementEnabled(bool shouldMove)
@@ -155,6 +192,20 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
             transform.position.z);
     }
 
+    public bool IsReachable(Vector2 from, Vector2 to)
+    {
+        if (!HasCurrentSceneGraph || pathfinder == null ||
+            pathfinder.data == null)
+            return false;
+
+        GraphNode start = pathfinder.GetNearest(from, NNConstraint.Default).node;
+        GraphNode end = pathfinder.GetNearest(to, NNConstraint.Default).node;
+        return start != null && end != null &&
+            PathUtilities.IsPathPossible(start, end) &&
+            Vector2.Distance(from, (Vector2)(Vector3)start.position) < 0.8f &&
+            Vector2.Distance(to, (Vector2)(Vector3)end.position) < 0.8f;
+    }
+
     public void SyncToBody()
     {
         ResolveComponents();
@@ -164,7 +215,7 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
         }
     }
 
-    public bool ScanForScene(Scene scene, bool force = false)
+    public bool ScanForScene(Scene scene, bool force = false, bool includeMovingNpcs = false)
     {
         if (!scene.IsValid() || !scene.isLoaded)
         {
@@ -257,25 +308,65 @@ public sealed class FellowLabmateAStarNavigator2D : MonoBehaviour
         // nodes, a 2.2-node probe leaves a small clearance at walls.
         grid.collision.diameter = 2.2f;
 
-        // The player and companion are moving targets, not room geometry.
+        // Actors that continuously roam cannot become permanent walls in
+        // the graph. Chemist C stays solid at a checking table for most of
+        // Room 4, so keep that collider in the scan; stall recovery refreshes
+        // the graph if C later moves between bays.
         Collider2D[] selfColliders = GetComponentsInChildren<Collider2D>();
         PlayerController player = FindAnyObjectByType<PlayerController>();
         Collider2D[] playerColliders = player != null
             ? player.GetComponentsInChildren<Collider2D>()
             : new Collider2D[0];
+        var npcColliderList = new List<Collider2D>();
+        foreach (NpcInkInteractable npc in FindObjectsByType<
+            NpcInkInteractable>(FindObjectsInactive.Include))
+        {
+            if (npc.gameObject.scene != scene ||
+                npc.transform.IsChildOf(transform) ||
+                (player != null && npc.transform.IsChildOf(player.transform)))
+                continue;
+            bool moves = npc.GetComponent<NpcPatrol2D>() != null ||
+                npc.GetComponent<Room2ChemistADirector2D>() != null ||
+                npc.GetComponent<Room3ChemistBDirector>() != null ||
+                npc.GetComponent<Room5ChemistDDirector2D>() != null;
+            if (!moves || includeMovingNpcs) continue;
+            npcColliderList.AddRange(npc.GetComponentsInChildren<Collider2D>());
+        }
+        Collider2D[] npcColliders = npcColliderList.ToArray();
+        // The heater carriage moves within a trigger rail. Scan that whole
+        // rail as an obstacle so roaming never chooses its empty segment as
+        // a destination or path, even before the carriage moves there.
+        var heaterRails = new List<Collider2D>();
+        var heaterRailTriggers = new List<bool>();
+        foreach (ReactionSetupHeaterCarriage2D carriage in
+            FindObjectsByType<ReactionSetupHeaterCarriage2D>(FindObjectsInactive.Include))
+        {
+            Collider2D rail = carriage.RailBounds;
+            if (carriage.gameObject.scene != scene || rail == null ||
+                !rail.enabled) continue;
+            heaterRails.Add(rail);
+            heaterRailTriggers.Add(rail.isTrigger);
+        }
         bool[] selfStates = CaptureColliderStates(selfColliders);
         bool[] playerStates = CaptureColliderStates(playerColliders);
+        bool[] npcStates = CaptureColliderStates(npcColliders);
         SetCollidersEnabled(selfColliders, false);
         SetCollidersEnabled(playerColliders, false);
+        SetCollidersEnabled(npcColliders, false);
         try
         {
+            foreach (Collider2D rail in heaterRails) rail.isTrigger = false;
             Physics2D.SyncTransforms();
             pathfinder.Scan(grid);
         }
         finally
         {
+            for (int index = 0; index < heaterRails.Count; index++)
+                heaterRails[index].isTrigger = heaterRailTriggers[index];
             RestoreColliderStates(selfColliders, selfStates);
             RestoreColliderStates(playerColliders, playerStates);
+            RestoreColliderStates(npcColliders, npcStates);
+            Physics2D.SyncTransforms();
         }
 
         scannedScene = scene;

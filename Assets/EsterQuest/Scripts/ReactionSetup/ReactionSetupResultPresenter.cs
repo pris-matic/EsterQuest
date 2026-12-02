@@ -15,6 +15,19 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
     [SerializeField] private SpriteRenderer correctDisplay;
     [SerializeField] private SpriteRenderer wrongDisplay;
     [SerializeField] private SpriteRenderer resultStructure;
+    [SerializeField] private TMP_Text structureReadout;
+    [SerializeField] private Sprite targetStructure;
+    [SerializeField] private Sprite methylBenzoateStructure;
+    [SerializeField] private ReactionSetupHeaterCarriage2D carriage;
+    [SerializeField] private SpriteRenderer heaterArt;
+    [SerializeField] private Sprite idleHeaterArt;
+    [SerializeField] private Sprite activeHeaterArt;
+    [SerializeField] private SpriteRenderer bathArt;
+    [SerializeField] private Sprite idleBathArt;
+    [SerializeField] private Sprite activeBathArt;
+    [SerializeField] private Transform seatedVessel;
+    [SerializeField] private Transform seatedBath;
+    private float seatOffset;
     private Vector3 leftBubbleRest;
     private Vector3 rightBubbleRest;
     private void Awake() { CaptureBubblePositions(); }
@@ -54,11 +67,30 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
         ShowSetup(controller.Configuration);
         Show(controller.LatestOutcome, controller.Stage == ReactionSetupStage.Complete);
         SetHeatState(controller.IsHeating, controller.HeatProgress01);
+        UpdateApparatusArt();
         RefreshVisualSlots();
+    }
+
+    private void UpdateApparatusArt()
+    {
+        if (carriage == null) return;
+        bool docked = ((Vector2)carriage.transform.position - carriage.DockPosition).sqrMagnitude < 0.0025f;
+        bool heating = controller.IsHeating && controller.WarmStage != ModeledWarmStage.Cooling;
+        bool ripples = controller.IsHeating && Mathf.FloorToInt(Time.time * 5f) % 3 != 0;
+        heaterArt.sprite = heating ? activeHeaterArt : idleHeaterArt;
+        bathArt.sprite = ripples ? activeBathArt : idleBathArt;
+        seatOffset = Application.isPlaying && controller.Configuration.bathPlaced
+            ? Mathf.MoveTowards(seatOffset, docked ? 0.26f : 0f, 2.6f * Time.deltaTime)
+            : 0f;
+        seatedBath.localPosition = Vector3.up * seatOffset;
+        seatedVessel.localPosition = Vector3.up * seatOffset;
     }
     public void SetHeatState(bool active, float progress)
     {
-        if (heaterGlow != null) heaterGlow.enabled = active;
+        ModeledWarmStage stage = controller != null ? controller.WarmStage :
+            ModeledWarmStage.Idle;
+        bool cooling = stage == ModeledWarmStage.Cooling;
+        if (heaterGlow != null) heaterGlow.enabled = active && !cooling;
         if (bubbles != null) bubbles.enabled = active;
         if (bubblesRight != null) bubblesRight.enabled = active;
         if (active)
@@ -73,7 +105,15 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
             if (bubbles != null) bubbles.transform.localPosition = leftBubbleRest;
             if (bubblesRight != null) bubblesRight.transform.localPosition = rightBubbleRest;
         }
-        if (active && setupStatusLabel != null) setupStatusLabel.text = "MODEL WARMING";
+        if (active && setupStatusLabel != null)
+            setupStatusLabel.text = cooling ? "COOLING — VESSEL STILL WARM" :
+                stage == ModeledWarmStage.Prolonged ?
+                    "PROLONGED WARMING — STOP HEAT" :
+                stage == ModeledWarmStage.Ready ? "READY — STOP HEAT" :
+                    "WARMING";
+        if (active && resultLabel != null)
+            resultLabel.text = cooling ? "BATH COOLING\nLIFT TO STOP NOW" :
+                "LIFT VESSEL OR\nPARK HEATER";
     }
     public void ShowSetup(ReactionSetupConfiguration setup)
     {
@@ -92,15 +132,25 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
             return;
         }
         if (setupStatusLabel != null)
-            setupStatusLabel.text = outcome.targetMatched ? "MODEL RUN COMPLETE" : "TARGET NOT MADE";
+            setupStatusLabel.text = outcome.mistakeKey == "short_warm"
+                ? "EARLY STOP — TRIAL READY"
+                : outcome.mistakeKey == "prolonged_warm"
+                    ? "PROLONGED WARM — CHECK WITH C"
+                    : outcome.targetMatched ? "MODEL RUN COMPLETE" : "TARGET NOT MADE";
+        if (outcome.mistakeKey == "short_warm" ||
+            outcome.mistakeKey == "prolonged_warm")
+        {
+            resultLabel.text = "PRESENT PRODUCT JAR\nTO CHEMIST C";
+            return;
+        }
         resultLabel.text = !outcome.targetMatched
             ? string.IsNullOrEmpty(outcome.productName)
                 ? "ASPIRIN TARGET NOT MADE"
                 : outcome.productName.ToUpperInvariant() + "\nTARGET DIFFERS"
             : controller == null || !controller.IsOutcomeInspectionComplete
                 ? outcome.isCrude
-                    ? "CRUDE ASPIRIN\nINSPECT BOTH JARS"
-                    : "ETHYL BENZOATE\nINSPECT BOTH JARS"
+                    ? "CRUDE ASPIRIN\nCHECK PRODUCT JAR"
+                    : "ETHYL BENZOATE\nCHECK PRODUCT JAR"
                 : outcome.isCrude
                     ? "CRUDE ASPIRIN\nCOLLECT VIAL"
                     : "ETHYL BENZOATE\nTARGET MATCHED";
@@ -119,8 +169,21 @@ public sealed class ReactionSetupResultPresenter : MonoBehaviour
             ((outcome != null && outcome.targetMatched) || savedCorrect);
         if (wrongDisplay != null) wrongDisplay.enabled = !warming &&
             outcome != null && !outcome.targetMatched;
-        if (resultStructure != null) resultStructure.enabled = !warming &&
-            ((outcome != null && !string.IsNullOrEmpty(outcome.productName)) ||
-             savedCorrect);
+        if (controller == null || controller.Definition == null) return;
+        bool guided = controller.Definition.taskMode == ReactionSetupTaskMode.GuidedEsterSynthesis;
+        string targetProduct = guided ? "Ethyl benzoate" : "Aspirin";
+        string product = outcome == null ? targetProduct : outcome.productName;
+        Sprite diagram = product == targetProduct ? targetStructure :
+            product == "Methyl benzoate" ? methylBenzoateStructure : null;
+        if (resultStructure != null)
+        {
+            resultStructure.enabled = diagram != null;
+            resultStructure.sprite = diagram;
+        }
+        if (structureReadout == null) return;
+        string caption = outcome == null && !savedCorrect ? "TARGET STRUCTURE" : "RESULT STRUCTURE";
+        string formula = Room4OutcomeShelf2D.StructureFor(product);
+        structureReadout.text = diagram != null && resultStructure != null ? caption :
+            string.IsNullOrEmpty(formula) ? "NO STRUCTURE READOUT" : caption + "\n" + formula;
     }
 }

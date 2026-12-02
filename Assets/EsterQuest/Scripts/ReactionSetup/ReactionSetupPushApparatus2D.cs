@@ -37,11 +37,12 @@ public sealed class ReactionSetupPushApparatus2D : MonoBehaviour
         movementBounds = bounds; captureRadius = Mathf.Max(0.05f, radius);
         authoredPosition = transform.position;
         pushable.ConfigureBounds(bounds);
+        IgnoreSupportCollision();
         Subscribe(); Refresh();
     }
 
-    private void Awake() { Initialize(); Subscribe(); }
-    private void OnEnable() { Subscribe(); Refresh(); }
+    private void Awake() { Initialize(); IgnoreSupportCollision(); Subscribe(); }
+    private void OnEnable() { Initialize(); IgnoreSupportCollision(); Subscribe(); Refresh(); }
     private void OnDestroy() { Unsubscribe(); }
     private void Initialize()
     {
@@ -77,6 +78,14 @@ public sealed class ReactionSetupPushApparatus2D : MonoBehaviour
         controller.StationCompleted -= Refresh;
     }
     private void OnHeatingChanged(bool _) => Refresh();
+
+    private void IgnoreSupportCollision()
+    {
+        if (solid == null || snapTarget == null) return;
+        Collider2D support = snapTarget.GetComponent<Collider2D>();
+        if (support != null && solid.enabled)
+            Physics2D.IgnoreCollision(solid, support, true);
+    }
 
     private void FixedUpdate()
     {
@@ -140,6 +149,7 @@ public sealed class ReactionSetupPushApparatus2D : MonoBehaviour
         if (body == null) Initialize();
         bool installed = IsInstalled;
         if (solid != null) solid.enabled = !installed;
+        if (!installed) IgnoreSupportCollision();
         if (art != null)
             foreach (Renderer renderer in art)
                 if (renderer != null) renderer.enabled = !installed;

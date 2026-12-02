@@ -14,12 +14,15 @@ public sealed class ReactionPushToken : MonoBehaviour
     public string ComponentId => componentId;
     public Vector3 HomePosition => homePosition;
     public bool IsLocked => locked;
+    internal event System.Action<ReactionPushToken> Unavailable;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         pushable = GetComponent<PushableObject>();
     }
+
+    private void OnDisable() => Unavailable?.Invoke(this);
 
     public void Configure(string id, Collider2D movementBounds)
     {

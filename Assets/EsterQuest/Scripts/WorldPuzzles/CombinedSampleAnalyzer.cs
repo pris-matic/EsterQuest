@@ -75,6 +75,7 @@ public class CombinedSampleAnalyzer : InteractableObject
 
     [Header("World Response")]
     [SerializeField] private AnalyzerVisualState analyzerVisualState;
+    [SerializeField] private Room2CombinedAnalysisVisual2D combinedVisualState;
 
     [Header("Completion Event")]
     [Tooltip(
@@ -173,6 +174,8 @@ public class CombinedSampleAnalyzer : InteractableObject
 
     private void FailAnalysis(string mistakeKey, string message)
     {
+        if (combinedVisualState != null)
+            combinedVisualState.PresentFailure();
         RecordMistake(mistakeKey);
         ShowFailure(message);
         ResetSubmissionSlots();
@@ -193,12 +196,17 @@ public class CombinedSampleAnalyzer : InteractableObject
     {
         isSolved = true;
 
+        if (combinedVisualState != null)
+            combinedVisualState.PresentSuccess();
+
         if (analyzerVisualState != null)
         {
             analyzerVisualState.SetActiveVisual();
         }
 
-        ShowSuccess(successMessage);
+        if (combinedVisualState != null)
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleSuccess);
+        else ShowSuccess(successMessage);
 
         if (!string.IsNullOrWhiteSpace(levelId))
         {
@@ -237,7 +245,12 @@ public class CombinedSampleAnalyzer : InteractableObject
 
     private void ShowFailure(string message)
     {
-        if (FeedbackPopupUI.Instance != null)
+        if (combinedVisualState != null && DialogueBoxUI.Instance != null)
+        {
+            GameAudioController.PlayCue(GameAudioController.Cue.GentleIncorrect);
+            DialogueBoxUI.Instance.ShowPlayerMonologue(message);
+        }
+        else if (FeedbackPopupUI.Instance != null)
         {
             FeedbackPopupUI.Instance.ShowFailure(message);
         }

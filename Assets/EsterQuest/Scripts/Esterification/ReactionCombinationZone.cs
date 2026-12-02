@@ -9,6 +9,7 @@ public sealed class ReactionCombinationZone : MonoBehaviour
     [SerializeField] private ReactionTransformationDefinition transformation;
     [SerializeField] private ReactionPuzzleDefinition puzzleDefinition;
     [SerializeField] private TMP_Text statusLabel;
+    [SerializeField] private bool useStructureAssembly;
 
     private readonly HashSet<ReactionPushToken> present =
         new HashSet<ReactionPushToken>();
@@ -27,6 +28,24 @@ public sealed class ReactionCombinationZone : MonoBehaviour
     public IReadOnlyList<string> ProductComponentIds => products;
     public event Action ReactionReadyChanged;
 
+    public bool TryGetSingleAcceptedDockComponent(string slotId,
+        out string componentId)
+    {
+        componentId = string.Empty;
+        ReactionSlotDefinition slot = puzzleDefinition?.FindSlot(slotId);
+        if (slot == null || !occupants.TryGetValue(slotId,
+                out HashSet<ReactionPushToken> dock) || dock.Count != 1)
+            return false;
+
+        foreach (ReactionPushToken token in dock)
+        {
+            if (token == null || !slot.Accepts(token.ComponentId)) return false;
+            componentId = token.ComponentId;
+            return true;
+        }
+        return false;
+    }
+
     public void Configure(
         ReactionTransformationDefinition model,
         TMP_Text label = null,
@@ -41,6 +60,12 @@ public sealed class ReactionCombinationZone : MonoBehaviour
     public void Configure(ReactionPuzzleDefinition puzzle, TMP_Text label = null)
     {
         Configure(puzzle?.TargetRecipe, label, puzzle);
+    }
+
+    public void SetStructureAssemblyMode(bool enabled)
+    {
+        useStructureAssembly = enabled;
+        UpdateLabel();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -64,13 +89,8 @@ public sealed class ReactionCombinationZone : MonoBehaviour
 
     public void RemoveToken(ReactionPushToken token)
     {
-        if (token == null) return;
-        present.Remove(token);
-        if (IsTransformed) return;
-        bool removed = false;
-        foreach (HashSet<ReactionPushToken> dock in occupants.Values)
-            removed |= dock.Remove(token);
-        if (removed) RefreshState();
+        // The center mat does not own occupancy of either side dock.
+        if (token != null) present.Remove(token);
     }
 
     public void SetDockOccupant(string slotId, ReactionPushToken token,
@@ -129,6 +149,9 @@ public sealed class ReactionCombinationZone : MonoBehaviour
 
     public void ResetZone()
     {
+        foreach (ReactionInputDock2D dock in
+            GetComponentsInChildren<ReactionInputDock2D>(true))
+            dock.ResetTracking();
         foreach (HashSet<ReactionPushToken> dock in occupants.Values)
             foreach (ReactionPushToken token in dock)
                 token?.SetLocked(false);
@@ -219,9 +242,11 @@ public sealed class ReactionCombinationZone : MonoBehaviour
         statusLabel.text = IsTransformed
             ? "Products shown (simplified model)"
             : IsReactionReady
-                ? "Both sides ready - use the heater to make ester and water"
+                ? useStructureAssembly
+                    ? "Both whole reactants docked — use their parts at the center bench"
+                    : "Both sides ready - use the heater to make ester and water"
                 : HasWrongRole
                     ? ContactHint
-                    : "Push one acid to its dock and one alcohol to its dock";
+                    : "Center one acid and one alcohol on their docks";
     }
 }

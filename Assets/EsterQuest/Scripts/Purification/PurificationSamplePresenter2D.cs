@@ -29,6 +29,7 @@ public sealed class PurificationSamplePresenter2D : MonoBehaviour, IPurification
             return;
         }
         motion = StartCoroutine(AnimateStreams(step));
+        GameAudioController.PlayCue(GameAudioController.Cue.PurificationStreams);
     }
 
     public void RenderCompleted(PurificationChainResult result)

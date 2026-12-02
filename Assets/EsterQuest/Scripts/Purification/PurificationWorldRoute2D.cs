@@ -21,6 +21,7 @@ public sealed class PurificationWorldRoute2D : MonoBehaviour
     private PurificationChainResult displayedResult;
     private PurificationBenchRunState displayedState;
     private Transform linkRoot;
+    private readonly HashSet<PurificationPortId> resolvedSwitches = new();
 
     public PurificationPortId? SelectedOutput => selectedOutput;
     public string StatusText => statusLabel != null ? statusLabel.text : string.Empty;
@@ -102,15 +103,20 @@ public sealed class PurificationWorldRoute2D : MonoBehaviour
                 if (link.Output == segment.Output && link.Input == segment.Input)
                 { selected = true; break; }
             segment.SetBright(selected);
+            segment.SetPreviewPending(false);
         }
         foreach (PurificationWorldSelector2D selector in selectors)
             if (selector != null) selector.SetHighlighted(false);
+        RefreshSwitchSignals();
     }
 
     private void RefreshWorkup()
     {
         PurificationEsterWorkupChoices c = bench?.WorkupChoices;
         if (c == null) return;
+        bool outletPending = c.PreFilter != WorkupUseChoice.Unset &&
+                             c.Wash != WorkupWashChoice.Unset &&
+                             c.Outlet == WorkupOutletChoice.Unset;
         foreach (PurificationConveyorSegment2D segment in segments)
         {
             if (segment == null) continue;
@@ -135,8 +141,39 @@ public sealed class PurificationWorldRoute2D : MonoBehaviour
                 segment.Output == PurificationPortId.WorkupDistillBypassOut &&
                             c.Distillation == WorkupUseChoice.Bypass;
             segment.SetBright(selected);
+            // The wash yields two fractions. Mark the possible routes while
+            // the player decides which one goes to the drying cartridge.
+            segment.SetPreviewPending(outletPending &&
+                (segment.Output == PurificationPortId.WorkupOrganicOut ||
+                 segment.Output == PurificationPortId.WorkupAqueousOut) &&
+                (segment.Input == PurificationPortId.WorkupDryerIn ||
+                 segment.Input == PurificationPortId.WorkupWasteIn));
         }
+        RefreshSwitchSignals();
     }
+
+    private void RefreshSwitchSignals()
+    {
+        resolvedSwitches.Clear();
+        foreach (var segment in segments)
+            if (segment != null && segment.IsBright)
+                resolvedSwitches.Add(SwitchFor(segment.Output));
+        foreach (var segment in segments)
+            if (segment != null)
+                segment.SetSwitchSignal(resolvedSwitches.Contains(SwitchFor(segment.Output)) &&
+                    !(segment.Output == PurificationPortId.SourceOut &&
+                      segment.Input == PurificationPortId.WorkupPreFilterIn));
+    }
+
+    private static PurificationPortId SwitchFor(PurificationPortId output) => output switch
+    {
+        PurificationPortId.FilterLiquidOut => PurificationPortId.FilterSolidOut,
+        PurificationPortId.WorkupPreFilterBypassOut => PurificationPortId.WorkupPreFilterOut,
+        PurificationPortId.WorkupAqueousOut => PurificationPortId.WorkupOrganicOut,
+        PurificationPortId.WorkupDryerBypassOut => PurificationPortId.WorkupDryerOut,
+        PurificationPortId.WorkupDistillBypassOut => PurificationPortId.WorkupDistillOut,
+        _ => output
+    };
 
     public void HighlightMissing(PurificationConveyorControlId id)
     {

@@ -28,6 +28,7 @@ public sealed class ReactionComponentToken : InteractableObject
         if (PuzzleSelectionManager.Instance != null)
         {
             PuzzleSelectionManager.Instance.SelectObject(this);
+            GameAudioController.PlayCue(GameAudioController.Cue.Interaction);
             Show(interactionUI, $"Selected {componentId}. Choose a slot.");
         }
         else

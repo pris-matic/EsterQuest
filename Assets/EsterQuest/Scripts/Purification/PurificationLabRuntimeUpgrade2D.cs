@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Keeps previously saved Room 5 scenes playable when an editor-side rebuild
 // has not yet been saved. The editor builder creates the same named layout.
@@ -14,12 +15,19 @@ public static class PurificationLabRuntimeUpgrade2D
             bench.transform.parent.gameObject.AddComponent<PuzzleSelectionManager>();
         bool esterBay = bench.Route.Stage == PurificationChainStage.Extraction;
         Transform bay = bench.transform;
+        if (esterBay) EnsureChemistTransitAccess(bay);
+        EnsureControlArtwork(bay);
+        EnsureButtonObstacles(bay);
+        EnsureTrackObstacles(bay);
+        EnsureProcessBoundaries(bay, esterBay);
         Transform monitor = bay.Find("InspectResult");
         if (monitor != null) monitor.gameObject.SetActive(false);
         Room5ChemistDDirector2D director = Object.FindAnyObjectByType<Room5ChemistDDirector2D>();
         if (director != null && bay.Find("ChemistDInspectionTable") == null)
             Table(bay, bench, director, esterBay ? new Vector2(23.5f, -11.5f) :
                 new Vector2(-4.2f, -11f));
+        EnsureInspectionTableArtwork(bay);
+        RefreshCompanionGraph(bay);
         if (!esterBay)
         {
             Transform aspirinProduct = bay.Find("ProductCollectionSlot");
@@ -136,6 +144,236 @@ public static class PurificationLabRuntimeUpgrade2D
             new Vector2(43.3f, -3f), new Vector2(45.5f, -3f),
             new Vector2(45.5f, 4.5f), new Vector2(44.3f, 4.5f));
         world.RefreshRoute();
+        EnsureChemistTransitAccess(bay);
+        EnsureControlArtwork(bay);
+        EnsureButtonObstacles(bay);
+        EnsureTrackObstacles(bay);
+        EnsureProcessBoundaries(bay, true);
+        RefreshCompanionGraph(bay);
+    }
+
+    // Both actors and the A* scanner use these solid footprints. The source
+    // and branch tracks belong to one guarded apparatus, while the result
+    // shelf has a separate north-side access pocket. Keep the colliders as
+    // siblings of E controls so they cannot become interaction targets.
+    public static void EnsureProcessBoundaries(Transform bay, bool esterBay)
+    {
+        if (bay == null) return;
+        Transform source = bay.Find("SourceStation");
+        SpriteRenderer sourceArt = source?.GetComponentInChildren<SpriteRenderer>(true);
+        if (source == null || sourceArt == null || sourceArt.sprite == null) return;
+        float x = source.position.x;
+        if (esterBay)
+        {
+            ProcessBoundary(bay, "ProcessGuardCore",
+                new Vector2(x + 12.75f, 0.55f), new Vector2(27.5f, 13.7f),
+                sourceArt);
+            ProcessBoundary(bay, "ProcessGuardResultSide",
+                new Vector2(x + 28.5f, -1.7f), new Vector2(4f, 8.6f),
+                sourceArt);
+        }
+        else
+        {
+            ProcessBoundary(bay, "ProcessGuardCore",
+                new Vector2(x + 5.25f, -0.5f), new Vector2(22.5f, 15.8f),
+                sourceArt);
+            ProcessBoundary(bay, "ProcessGuardResultSide",
+                new Vector2(x + 19f, -1.55f), new Vector2(5f, 8.3f),
+                sourceArt);
+        }
+    }
+
+    public static void EnsureTrackObstacles(Transform bay)
+    {
+        if (bay == null) return;
+        foreach (PurificationConveyorSegment2D segment in
+            bay.GetComponentsInChildren<PurificationConveyorSegment2D>(true))
+            segment.EnsureSolidFootprint();
+    }
+
+    // Chemist D uses the lower aisle to reach the second checking table.
+    // Keep RESET beyond the last transit waypoint, where the player can
+    // still approach it from the south without crossing the process floor.
+    public static void EnsureChemistTransitAccess(Transform bay)
+    {
+        Transform source = bay?.Find("SourceStation");
+        Transform reset = bay?.Find("ResetTrial");
+        if (source == null) return;
+        if (reset != null)
+            reset.position = new Vector3(source.position.x + 19f, -14f,
+                reset.position.z);
+        Transform outlet = bay.Find("OutletLever");
+        if (outlet != null)
+            outlet.position = new Vector3(source.position.x + 12f, -12.3f,
+                outlet.position.z);
+    }
+
+    private static void ProcessBoundary(Transform bay, string name,
+        Vector2 position, Vector2 size, SpriteRenderer sourceArt)
+    {
+        Transform guard = bay.Find(name);
+        if (guard == null) guard = New(bay, name, position);
+        guard.position = position;
+        guard.gameObject.layer = sourceArt.gameObject.layer;
+        BoxCollider2D solid = guard.GetComponent<BoxCollider2D>();
+        if (solid == null) solid = guard.gameObject.AddComponent<BoxCollider2D>();
+        solid.isTrigger = false;
+        solid.size = size;
+        Transform visual = guard.Find("ProcessFloorTint");
+        if (visual == null) visual = New(guard, "ProcessFloorTint", position);
+        visual.position = position;
+        SpriteRenderer tint = visual.GetComponent<SpriteRenderer>();
+        if (tint == null) tint = visual.gameObject.AddComponent<SpriteRenderer>();
+        tint.sprite = sourceArt.sprite;
+        tint.sharedMaterial = sourceArt.sharedMaterial;
+        tint.color = new Color(0.21f, 0.38f, 0.42f, 0.11f);
+        tint.sortingOrder = 1;
+        visual.localScale = new Vector3(size.x / sourceArt.sprite.bounds.size.x,
+            size.y / sourceArt.sprite.bounds.size.y, 1f);
+    }
+
+    internal static void RefreshCompanionGraph(Transform bay)
+    {
+        Scene scene = bay.gameObject.scene;
+        if (!Application.isPlaying || SceneManager.GetActiveScene() != scene)
+            return;
+        Physics2D.SyncTransforms();
+        Object.FindAnyObjectByType<FellowLabmateAStarNavigator2D>()
+            ?.ScanForScene(scene, true);
+    }
+
+    public static void EnsureControlArtwork(Transform bay)
+    {
+        PurificationAnimationArt art = PurificationAnimationArt.Load();
+        if (bay == null || art == null) return;
+
+        Sprite defaultPose = art.Lever(false);
+        if (defaultPose != null)
+        {
+            foreach (var control in bay.GetComponentsInChildren<PurificationWorldSelector2D>(true))
+            {
+                SpriteRenderer visual = control.transform.Find("SwitchArtSlot")
+                    ?.GetComponentInChildren<SpriteRenderer>(true);
+                if (visual == null) continue;
+                FitControlSprite(visual, defaultPose, 1.1f);
+                control.ConfigureLeverArt(visual, art);
+            }
+            foreach (var control in bay.GetComponentsInChildren<PurificationEsterWorkupControl2D>(true))
+            {
+                SpriteRenderer visual = control.transform.Find("LeverArtSlot")
+                    ?.GetComponentInChildren<SpriteRenderer>(true);
+                if (visual == null) continue;
+                FitControlSprite(visual, defaultPose, 1.1f);
+                control.ConfigureLeverArt(visual, art);
+            }
+        }
+
+        ApplyButtonArtwork(bay.Find("OverviewControl"), art,
+            PurificationActionButtonKind.Look, "ViewButton", "ViewLabel", "LOOK");
+        ApplyButtonArtwork(bay.Find("SendSampleControl"), art,
+            PurificationActionButtonKind.Send, "SendButton", "SendLabel", "SEND");
+        ApplyButtonArtwork(bay.Find("ResetTrial"), art,
+            PurificationActionButtonKind.Reset, "ResetButton", "ResetLabel", "RESET");
+    }
+
+    private static void ApplyButtonArtwork(Transform control, PurificationAnimationArt art,
+        PurificationActionButtonKind kind, string spritePath, string labelPath, string title)
+    {
+        var (idle, pressed) = art.Button(kind);
+        SpriteRenderer visual = control?.Find(spritePath)?.GetComponentInChildren<SpriteRenderer>(true);
+        if (visual == null || idle == null || pressed == null) return;
+        const float height = 1.4f;
+        Vector3 centre = control.position;
+        centre.z = visual.transform.position.z;
+        FitControlSprite(visual, idle, height);
+        visual.transform.position = centre - (visual.bounds.center - visual.transform.position);
+
+        var animation = control.GetComponent<PurificationActionButton2D>();
+        if (animation == null) animation = control.gameObject.AddComponent<PurificationActionButton2D>();
+        animation.Configure(visual, idle, pressed);
+
+        var label = control.Find(labelPath)?.GetComponent<TextMeshPro>();
+        if (label == null) return;
+        label.text = title;
+        Vector3 labelPosition = label.transform.position;
+        labelPosition.x = centre.x;
+        labelPosition.y = centre.y - height * 0.5f - 0.34f;
+        label.transform.position = labelPosition;
+        label.sortingOrder = Mathf.Max(label.sortingOrder, visual.sortingOrder + 1);
+    }
+
+    private static void FitControlSprite(SpriteRenderer visual, Sprite sprite, float worldHeight)
+    {
+        visual.sprite = sprite;
+        visual.color = Color.white;
+        Transform item = visual.transform;
+        Vector3 parentScale = item.parent.lossyScale;
+        float scale = worldHeight / sprite.bounds.size.y;
+        item.localScale = new Vector3(scale / Mathf.Abs(parentScale.x),
+            scale / Mathf.Abs(parentScale.y), item.localScale.z);
+    }
+
+    // Keep the E trigger on each control. A separate sibling collider blocks
+    // walking without being mistaken for another interactable trigger.
+    public static void EnsureButtonObstacles(Transform bay)
+    {
+        if (bay == null) return;
+        foreach (PurificationWorldSelector2D control in
+            bay.GetComponentsInChildren<PurificationWorldSelector2D>(true))
+            EnsureButtonObstacle(control.transform);
+        foreach (PurificationEsterWorkupControl2D control in
+            bay.GetComponentsInChildren<PurificationEsterWorkupControl2D>(true))
+            EnsureButtonObstacle(control.transform);
+        foreach (PurificationWorldSend2D control in
+            bay.GetComponentsInChildren<PurificationWorldSend2D>(true))
+            EnsureButtonObstacle(control.transform);
+        foreach (PurificationWorldOverview2D control in
+            bay.GetComponentsInChildren<PurificationWorldOverview2D>(true))
+            EnsureButtonObstacle(control.transform);
+        foreach (PurificationResetControl2D control in
+            bay.GetComponentsInChildren<PurificationResetControl2D>(true))
+            EnsureButtonObstacle(control.transform);
+    }
+
+    private static void EnsureButtonObstacle(Transform button)
+    {
+        SpriteRenderer art = button.GetComponentInChildren<SpriteRenderer>(true);
+        if (art == null || art.sprite == null) return;
+        string obstacleName = button.name + "Obstacle";
+        Transform obstacle = button.parent.Find(obstacleName);
+        if (obstacle == null)
+            obstacle = New(button.parent, obstacleName, art.bounds.center);
+        obstacle.position = art.bounds.center;
+        obstacle.gameObject.layer = button.gameObject.layer;
+        obstacle.gameObject.SetActive(button.gameObject.activeSelf);
+        BoxCollider2D solid = obstacle.GetComponent<BoxCollider2D>();
+        if (solid == null) solid = obstacle.gameObject.AddComponent<BoxCollider2D>();
+        solid.isTrigger = false;
+        Vector3 scale = obstacle.lossyScale;
+        solid.size = new Vector2(art.bounds.size.x / Mathf.Abs(scale.x),
+            art.bounds.size.y / Mathf.Abs(scale.y));
+        // A trigger the same size as the solid button can be impossible to
+        // enter: physics stops the player's body at the solid face. Keep the
+        // E reach outside that face on every side.
+        BoxCollider2D reach = button.GetComponent<BoxCollider2D>();
+        if (reach != null && reach.isTrigger)
+        {
+            Vector3 reachScale = button.lossyScale;
+            // SEND and LOOK sit three units apart. Their E zones must stay
+            // separate, so they are approached from above or below the art.
+            bool pairedControl = button.name == "SendSampleControl" ||
+                button.name == "OverviewControl";
+            float horizontalReach = pairedControl
+                ? Mathf.Max(1.6f, art.bounds.size.x) /
+                    Mathf.Max(0.001f, Mathf.Abs(reachScale.x))
+                : Mathf.Max(reach.size.x,
+                    (art.bounds.size.x + 1.2f) /
+                    Mathf.Max(0.001f, Mathf.Abs(reachScale.x)));
+            reach.size = new Vector2(
+                horizontalReach,
+                Mathf.Max(reach.size.y,
+                    (art.bounds.size.y + 1.2f) / Mathf.Max(0.001f, Mathf.Abs(reachScale.y))));
+        }
     }
 
     private static void Table(Transform bay, PurificationBenchController2D bench,
@@ -144,12 +382,43 @@ public static class PurificationLabRuntimeUpgrade2D
         SpriteRenderer source = bay.Find("SourceStation")?.GetComponentInChildren<SpriteRenderer>();
         if (source == null) return;
         Transform table = New(bay, "ChemistDInspectionTable", position);
-        Box(table, "TableArtSlot", position, new Vector2(1.6f, 2f), source.sprite,
+        Transform slot = New(table, "TableArtSlot", position);
+        Box(slot, "Visual", position, new Vector2(3.2f, 1f), source.sprite,
             source.sharedMaterial, new Color(0.58f, 0.44f, 0.33f));
         Text(table, "TableLabel", "D: CHECK JAR", position + Vector2.up * 1.5f);
-        table.gameObject.AddComponent<BoxCollider2D>().size = new Vector2(1.9f, 2f);
+        table.gameObject.AddComponent<BoxCollider2D>().size = new Vector2(3.4f, 1.4f);
         table.GetComponent<BoxCollider2D>().isTrigger = true;
         table.gameObject.AddComponent<Room5InspectionTable2D>().Configure(bench, director);
+    }
+
+    public static bool EnsureInspectionTableArtwork(Transform bay)
+    {
+        Transform table = bay.Find("ChemistDInspectionTable");
+        Transform slot = table?.Find("TableArtSlot");
+        SpriteRenderer visual = slot?.Find("Visual")?.GetComponent<SpriteRenderer>();
+        Sprite sprite = PurificationAnimationArt.Load()?.CheckingTable;
+        if (visual == null || sprite == null) return false;
+
+        const float width = 3.2f;
+        float scale = width / sprite.bounds.size.x;
+        visual.sprite = sprite;
+        visual.color = Color.white;
+        visual.transform.localScale = new Vector3(scale, scale, 1f);
+        visual.enabled = true;
+
+        var reach = table.GetComponent<BoxCollider2D>();
+        reach.size = new Vector2(width + 0.2f, 1.85f);
+        Transform label = table.Find("TableLabel");
+        if (label != null) label.gameObject.SetActive(false);
+
+        var footprint = slot.GetComponent<BoxCollider2D>();
+        if (footprint == null) footprint = slot.gameObject.AddComponent<BoxCollider2D>();
+        footprint.size = new Vector2(width - 0.16f, 0.50f);
+        footprint.offset = new Vector2(0f, -0.30f);
+        footprint.isTrigger = false;
+        if (!slot.TryGetComponent<FurnitureOccluder2D>(out _))
+            slot.gameObject.AddComponent<FurnitureOccluder2D>();
+        return true;
     }
 
     private static Transform Station(Transform parent, string name, Vector2 position,

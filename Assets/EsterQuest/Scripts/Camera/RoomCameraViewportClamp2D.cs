@@ -8,6 +8,7 @@ public sealed class RoomCameraViewportClamp2D : MonoBehaviour
 {
     private Camera outputCamera;
     private RoomCameraZoneBinder binder;
+    private Room6InteriorViewportLimit2D room6Limit;
 
     private void Awake() => outputCamera = GetComponent<Camera>();
 
@@ -50,6 +51,21 @@ public sealed class RoomCameraViewportClamp2D : MonoBehaviour
             bounds.max.x - wallInset, halfWidth);
         position.y = ClampAxis(position.y, bounds.min.y + wallInset,
             bounds.max.y - wallInset, halfHeight);
+        if (binder.CurrentZone.ZoneId == "application" &&
+            !binder.IsTemporaryFraming && binder.TrackedPlayer != null)
+        {
+            if (room6Limit == null ||
+                room6Limit.gameObject.scene != binder.CurrentZone.gameObject.scene)
+                room6Limit = FindAnyObjectByType<Room6InteriorViewportLimit2D>();
+            if (room6Limit != null)
+            {
+                Vector3 playerPosition = binder.TrackedPlayer.position;
+                float fullRoomMinY = bounds.min.y + wallInset + halfHeight;
+                position.y = Mathf.Max(position.y,
+                    room6Limit.MinimumCameraY(playerPosition.x, playerPosition.y,
+                        halfHeight, fullRoomMinY));
+            }
+        }
         transform.position = position;
     }
 

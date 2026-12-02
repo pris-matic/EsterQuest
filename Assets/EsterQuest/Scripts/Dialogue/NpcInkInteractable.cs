@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class NpcInkInteractable : InteractableObject
 {
@@ -46,11 +47,17 @@ public class NpcInkInteractable : InteractableObject
         SetInteractionFocus(false);
     }
 
+    public void SetDialogueKnot(string knotPath)
+    {
+        if (!string.IsNullOrWhiteSpace(knotPath)) inkKnot = knotPath;
+    }
+
     public override void SetInteractionFocus(bool hasFocus)
     {
         if (interactionIndicator != null)
         {
-            interactionIndicator.SetActive(hasFocus);
+            // The player interactor draws the shared cue for NPCs.
+            interactionIndicator.SetActive(false);
         }
     }
 
@@ -90,6 +97,14 @@ public class NpcInkInteractable : InteractableObject
 
             if (controller == null || progression == null ||
                 DialogueBoxUI.Instance == null)
+            {
+                yield return null;
+                continue;
+            }
+
+            // Adjacent rooms are loaded additively. Their introductions must
+            // wait until that room actually becomes the active scene.
+            if (SceneManager.GetActiveScene().handle != gameObject.scene.handle)
             {
                 yield return null;
                 continue;

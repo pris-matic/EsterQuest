@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -7,6 +8,10 @@ using UnityEngine.UI;
 
 public class JournalUI : MonoBehaviour
 {
+    private const string ResearchWingMapId = "disc_lesson_table";
+    private const double BookAnimationSeconds = 0.30;
+    private const int PageTurnFrameCount = 2;
+
     [Header("Panel")]
     [SerializeField] private GameObject journalPanel;
 
@@ -33,81 +38,100 @@ public class JournalUI : MonoBehaviour
     [SerializeField] private InteractionUI interactionUI;
 
     private bool isOpen;
+    private bool isClosing;
+    private bool showMilestones;
+    private bool objectiveWasVisible;
     private JournalSection currentSection = JournalSection.Objectives;
-    private bool isSubscribedToProgression;
+    private readonly Dictionary<JournalSection, string> selectedEntries = new();
+    private readonly HashSet<string> readEntries = new();
+    private JournalNotebookView notebook;
+    private Coroutine pageAnimation;
+    private JournalManager subscribedJournal;
+    private LevelProgressionManager subscribedProgression;
+    private readonly List<(JournalSection Section, string EntryId)> notebookPages = new();
+    private int notebookPageIndex = -1;
 
     private void Awake()
     {
-        if (journalPanel != null)
-        {
-            journalPanel.SetActive(false);
-        }
+        if (journalPanel != null) journalPanel.SetActive(false);
     }
 
     private void Start()
     {
-        objectivesButton.onClick.AddListener(() => ShowSection(JournalSection.Objectives));
-        progressButton.onClick.AddListener(() => ShowSection(JournalSection.Progress));
-        chemistryNotesButton.onClick.AddListener(() => ShowSection(JournalSection.ChemistryNotes));
-        discoveriesButton.onClick.AddListener(() => ShowSection(JournalSection.Discoveries));
-        feedbackHintsButton.onClick.AddListener(() => ShowSection(JournalSection.FeedbackAndHints));
-        closeButton.onClick.AddListener(CloseJournal);
-        SubscribeToProgression();
+        objectivesButton?.onClick.AddListener(() => SelectSection(JournalSection.Objectives));
+        progressButton?.onClick.AddListener(() => SelectSection(JournalSection.Progress));
+        chemistryNotesButton?.onClick.AddListener(() => SelectSection(JournalSection.ChemistryNotes));
+        discoveriesButton?.onClick.AddListener(() => SelectSection(JournalSection.Discoveries));
+        feedbackHintsButton?.onClick.AddListener(() => SelectSection(JournalSection.FeedbackAndHints));
+        closeButton?.onClick.AddListener(CloseJournal);
+        SubscribeToData();
     }
 
-    private void SubscribeToProgression()
+    private void SubscribeToData()
     {
-        if (isSubscribedToProgression ||
-            LevelProgressionManager.Instance == null)
+        JournalManager manager = JournalManager.Instance;
+        LevelProgressionManager progression = LevelProgressionManager.Instance;
+        if (subscribedJournal == manager && subscribedProgression == progression) return;
+        UnsubscribeFromData();
+        subscribedJournal = manager;
+        subscribedProgression = progression;
+        if (subscribedJournal != null)
         {
-            return;
+            subscribedJournal.OnObjectiveUpdated += RefreshObjective;
+            subscribedJournal.OnEntryUnlocked += RefreshEntries;
         }
-
-        LevelProgressionManager.Instance.OnProgressionUpdated +=
-            RefreshOpenJournalSection;
-
-        isSubscribedToProgression = true;
+        if (subscribedProgression != null)
+            subscribedProgression.OnProgressionUpdated += RefreshProgression;
     }
 
-    private void UnsubscribeFromProgression()
+    private void UnsubscribeFromData()
     {
-        if (!isSubscribedToProgression ||
-            LevelProgressionManager.Instance == null)
+        if (subscribedJournal != null)
         {
-            return;
+            subscribedJournal.OnObjectiveUpdated -= RefreshObjective;
+            subscribedJournal.OnEntryUnlocked -= RefreshEntries;
         }
-
-        LevelProgressionManager.Instance.OnProgressionUpdated -=
-            RefreshOpenJournalSection;
-
-        isSubscribedToProgression = false;
+        if (subscribedProgression != null)
+            subscribedProgression.OnProgressionUpdated -= RefreshProgression;
+        subscribedJournal = null;
+        subscribedProgression = null;
     }
 
-    private void RefreshOpenJournalSection()
+    private void RefreshObjective(string objective)
     {
-        if (!isOpen)
-        {
-            return;
-        }
+        if (isOpen && !isClosing && IsProgress(currentSection)) ShowSection(currentSection);
+    }
 
-        ShowSection(currentSection);
+    private void RefreshEntries(JournalEntryDefinition entry)
+    {
+        if (!isOpen || isClosing) return;
+        if (currentSection == entry.section)
+            ShowSection(currentSection);
+        else if (notebook != null && notebookPageIndex >= 0)
+            UpdatePageNavigation(subscribedJournal, notebookPages[notebookPageIndex].EntryId);
+    }
+
+    private void RefreshProgression()
+    {
+        if (isOpen && !isClosing &&
+            (notebook == null || IsProgress(currentSection) || currentSection == JournalSection.Discoveries))
+            ShowSection(currentSection);
     }
 
     private void Update()
     {
-        if (Keyboard.current == null)
-        {
-            return;
-        }
-
-        if (Keyboard.current.jKey.wasPressedThisFrame)
-        {
+        if (isOpen) notebook?.FitToPanel();
+        if (RoomHintImageUI.IsShowing || RoomHintImageUI.WasClosedThisFrame) return;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+        if (keyboard.jKey.wasPressedThisFrame)
             ToggleJournal();
-        }
-
-        if (isOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
+        else if (isOpen && keyboard.escapeKey.wasPressedThisFrame)
             CloseJournal();
+        else if (isOpen && !isClosing && pageAnimation == null && notebook != null)
+        {
+            if (keyboard.leftArrowKey.wasPressedThisFrame) MovePage(-1);
+            else if (keyboard.rightArrowKey.wasPressedThisFrame) MovePage(1);
         }
     }
 
@@ -125,35 +149,32 @@ public class JournalUI : MonoBehaviour
 
     public void OpenJournal()
     {
-        if (journalPanel == null || isOpen ||
-            (DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen))
-        {
+        if (journalPanel == null || isOpen || RoomHintImageUI.IsShowing ||
+            (DialogueBoxUI.Instance != null && DialogueBoxUI.Instance.IsOpen) ||
+            (playerController != null && (!playerController.isActiveAndEnabled || playerController.IsMovementLocked)) ||
+            (playerInteractor != null && (!playerInteractor.isActiveAndEnabled || playerInteractor.IsInteractionLocked)))
             return;
-        }
 
+        SubscribeToData();
         isOpen = true;
+        // Activate the panel before the notebook measures the TextMesh Pro labels.
         journalPanel.SetActive(true);
-
-        if (objectivePanel != null)
+        if (notebook == null)
         {
-            objectivePanel.SetActive(false);
+            TMP_FontAsset font = RoomHintCatalog.Load()?.GameFont ?? entryDetailText?.font;
+            notebook = JournalNotebookView.TryCreate(journalPanel, font, SelectSection, SelectEntry,
+                MovePage, TryOpenResearchWingMap, ShowMilestones, CloseJournal);
         }
 
-        if (feedbackPopupPanel != null)
-        {
-            feedbackPopupPanel.SetActive(false);
-        }
+        if (notebook != null) journalPanel.transform.SetAsLastSibling();
+        notebook?.FitToPanel();
+        GameAudioController.PlayCue(GameAudioController.Cue.JournalOpen);
 
-        if (playerController != null)
-        {
-            playerController.enabled = false;
-        }
-
-        if (playerInteractor != null)
-        {
-            playerInteractor.enabled = false;
-        }
-
+        objectiveWasVisible = objectivePanel != null && objectivePanel.activeSelf;
+        if (objectivePanel != null) objectivePanel.SetActive(false);
+        if (feedbackPopupPanel != null) feedbackPopupPanel.SetActive(false);
+        if (playerController != null) playerController.SetMovementLocked(this, true);
+        if (playerInteractor != null) playerInteractor.SetInteractionLocked(this, true);
         if (interactionUI != null)
         {
             interactionUI.HidePrompt();
@@ -161,43 +182,49 @@ public class JournalUI : MonoBehaviour
         }
 
         ShowSection(currentSection);
+        if (notebook != null && Application.isPlaying)
+            pageAnimation = StartCoroutine(AnimateCover(opening: true));
     }
 
     public void CloseJournal()
     {
-        if (journalPanel == null || !isOpen)
+        if (!isOpen || isClosing) return;
+        GameAudioController.PlayCue(GameAudioController.Cue.JournalClose);
+        StopAnimation();
+        if (notebook != null && Application.isPlaying && isActiveAndEnabled)
         {
-            return;
+            isClosing = true;
+            pageAnimation = StartCoroutine(AnimateCover(opening: false));
         }
-
-        isOpen = false;
-        journalPanel.SetActive(false);
-
-        if (objectivePanel != null)
+        else
         {
-            objectivePanel.SetActive(true);
+            FinishClosing();
         }
+    }
 
-        if (playerController != null)
-        {
-            playerController.enabled = true;
-        }
-
-        if (playerInteractor != null)
-        {
-            playerInteractor.enabled = true;
-        }
+    private void FinishClosing()
+    {
+        isOpen = isClosing = false;
+        if (journalPanel != null) journalPanel.SetActive(false);
+        if (objectivePanel != null) objectivePanel.SetActive(objectiveWasVisible);
+        if (playerController != null) playerController.SetMovementLocked(this, false);
+        if (playerInteractor != null) playerInteractor.SetInteractionLocked(this, false);
     }
 
     public void ShowSection(JournalSection section)
     {
-        currentSection = section;
+        currentSection = notebook != null && IsProgress(section) ? JournalSection.Progress : section;
+        if (notebook != null)
+        {
+            ShowNotebookPage();
+            return;
+        }
 
         if (JournalManager.Instance == null)
         {
-            sectionTitleText.text = "Journal Unavailable";
-            entryListText.text = "JournalManager is missing.";
-            entryDetailText.text = string.Empty;
+            if (sectionTitleText != null) sectionTitleText.text = "Journal Unavailable";
+            if (entryListText != null) entryListText.text = "JournalManager is missing.";
+            if (entryDetailText != null) entryDetailText.text = string.Empty;
             return;
         }
 
@@ -206,23 +233,155 @@ public class JournalUI : MonoBehaviour
             case JournalSection.Objectives:
                 ShowObjectives();
                 break;
-
             case JournalSection.Progress:
                 ShowProgress();
                 break;
-
             case JournalSection.ChemistryNotes:
                 ShowEntrySection(JournalSection.ChemistryNotes, "Chemistry Notes");
                 break;
-
             case JournalSection.Discoveries:
                 ShowEntrySection(JournalSection.Discoveries, "Discoveries");
                 break;
-
             case JournalSection.FeedbackAndHints:
                 ShowEntrySection(JournalSection.FeedbackAndHints, "Feedback & Hints");
                 break;
         }
+    }
+
+    private static bool IsProgress(JournalSection section) =>
+        section == JournalSection.Objectives || section == JournalSection.Progress;
+
+    private void ShowNotebookPage()
+    {
+        if (pageAnimation == null) notebook.SelectTab(currentSection);
+        JournalManager journal = JournalManager.Instance;
+        LevelProgressionManager progression = LevelProgressionManager.Instance;
+        List<JournalEntryDefinition> currentEntries = journal?.GetEntriesBySection(currentSection) ?? new();
+        if (IsProgress(currentSection) && (!showMilestones || currentEntries.Count == 0))
+        {
+            notebook.ShowProgress(journal?.CurrentObjective, progression, currentEntries.Count > 0,
+                journal?.HasUndiscoveredEntries(currentSection) == true);
+            UpdatePageNavigation(journal, null);
+            return;
+        }
+        selectedEntries.TryGetValue(currentSection, out string selectedId);
+        int selectedEntry = Mathf.Max(0, currentEntries.FindIndex(entry => entry.entryId == selectedId));
+        notebook.ShowEntries(currentSection, currentEntries, selectedEntry,
+            id => !readEntries.Contains(id), journal, progression?.GetGameProgressionData());
+        string entryId = currentEntries.Count == 0 ? null : currentEntries[selectedEntry].entryId;
+        if (isOpen && entryId != null)
+        {
+            selectedEntries[currentSection] = entryId;
+            readEntries.Add(entryId);
+        }
+        UpdatePageNavigation(journal, entryId);
+    }
+
+    private void UpdatePageNavigation(JournalManager journal, string currentEntryId)
+    {
+        notebookPages.Clear();
+        foreach (JournalSection section in JournalNotebookView.Sections)
+        {
+            List<JournalEntryDefinition> entries = journal?.GetEntriesBySection(section);
+            // Progress always starts with the live route. An empty section still has a spread.
+            if (section == JournalSection.Progress || entries == null || entries.Count == 0)
+                notebookPages.Add((section, null));
+            if (entries == null) continue;
+            foreach (JournalEntryDefinition entry in entries)
+                notebookPages.Add((section, entry.entryId));
+        }
+        notebookPageIndex = notebookPages.IndexOf((currentSection, currentEntryId));
+        notebook.UpdatePageNavigation(notebookPageIndex, notebookPages.Count);
+    }
+
+    private void SelectSection(JournalSection section)
+    {
+        if (isClosing) return;
+        if (notebook == null)
+        {
+            if (section != currentSection) GameAudioController.PlayCue(GameAudioController.Cue.JournalPageTurn);
+            ShowSection(section);
+            return;
+        }
+
+        if (IsProgress(section)) section = JournalSection.Progress;
+        int entryPage = section == JournalSection.Progress ? -1 : FindEntryPage(section);
+        TurnToPage(entryPage >= 0 ? entryPage : notebookPages.IndexOf((section, null)));
+    }
+
+    private int FindEntryPage(JournalSection section)
+    {
+        if (selectedEntries.TryGetValue(section, out string id))
+        {
+            int remembered = notebookPages.IndexOf((section, id));
+            if (remembered >= 0) return remembered;
+        }
+        return notebookPages.FindIndex(candidate => candidate.Section == section && candidate.EntryId != null);
+    }
+
+    private void ShowMilestones(bool show) =>
+        TurnToPage(show ? FindEntryPage(JournalSection.Progress) : notebookPages.IndexOf((JournalSection.Progress, null)));
+
+    private void SelectEntry(string id) => TurnToPage(notebookPages.IndexOf((currentSection, id)));
+
+    private void MovePage(int delta) => TurnToPage(notebookPageIndex + delta);
+
+    private void TurnToPage(int index)
+    {
+        if (!isOpen || isClosing || pageAnimation != null || RoomHintImageUI.IsShowing ||
+            index < 0 || index >= notebookPages.Count || index == notebookPageIndex)
+            return;
+
+        var destination = notebookPages[index];
+        GameAudioController.PlayCue(GameAudioController.Cue.JournalPageTurn);
+        if (Application.isPlaying)
+            pageAnimation = StartCoroutine(AnimatePageTurn(destination, backwards: index < notebookPageIndex));
+        else
+            ShowPage(destination);
+    }
+
+    private void ShowPage((JournalSection Section, string EntryId) destination)
+    {
+        showMilestones = destination.Section == JournalSection.Progress && destination.EntryId != null;
+        if (destination.EntryId != null)
+            selectedEntries[destination.Section] = destination.EntryId;
+        ShowSection(destination.Section);
+    }
+
+    private IEnumerator AnimateCover(bool opening)
+    {
+        int count = notebook.OpeningFrameCount;
+        double startedAt = Time.realtimeSinceStartupAsDouble;
+        for (int i = 0; i < count; i++)
+        {
+            notebook.SetFrame(notebook.OpeningFrame(opening ? i : count - 1 - i), showPage: false, showNavigation: false);
+            double frameEndsAt = startedAt + BookAnimationSeconds * (i + 1) / count;
+            yield return new WaitUntil(() => Time.realtimeSinceStartupAsDouble >= frameEndsAt);
+        }
+        pageAnimation = null;
+        if (opening) notebook.SelectTab(currentSection);
+        else FinishClosing();
+    }
+
+    private IEnumerator AnimatePageTurn((JournalSection Section, string EntryId) destination, bool backwards)
+    {
+        double startedAt = Time.realtimeSinceStartupAsDouble;
+        for (int i = 0; i < PageTurnFrameCount; i++)
+        {
+            int frame = backwards ? PageTurnFrameCount - 1 - i : i;
+            notebook.SetFrame(notebook.TurnFrame(destination.Section, frame), false);
+            double frameEndsAt = startedAt + BookAnimationSeconds * (i + 1) / PageTurnFrameCount;
+            yield return new WaitUntil(() => Time.realtimeSinceStartupAsDouble >= frameEndsAt);
+        }
+        pageAnimation = null;
+        ShowPage(destination);
+    }
+
+    private void StopAnimation()
+    {
+        if (pageAnimation == null) return;
+        StopCoroutine(pageAnimation);
+        pageAnimation = null;
     }
 
     private void ShowObjectives()
@@ -242,7 +401,7 @@ public class JournalUI : MonoBehaviour
 
     private void ShowProgress()
     {
-        sectionTitleText.text = "Progress";
+        sectionTitleText.text = "Current Progress";
         entryListText.text = "Room Progress";
 
         StringBuilder progressBuilder = new StringBuilder();
@@ -277,7 +436,7 @@ public class JournalUI : MonoBehaviour
             string roomStatus = LevelProgressionManager.Instance.GetRoomStatus(room.roomId);
 
             progressBuilder.AppendLine(
-                $"{room.displayName}: {clearedCount}/{totalCount} — {roomStatus}"
+                $"{room.displayName}: {clearedCount}/{totalCount} â€” {roomStatus}"
             );
         }
 
@@ -310,9 +469,17 @@ public class JournalUI : MonoBehaviour
 
         foreach (JournalEntryDefinition entry in entries)
         {
-            listBuilder.AppendLine($"• {entry.title}");
+            listBuilder.AppendLine($"â€¢ {entry.title}");
             detailBuilder.AppendLine(entry.title);
             detailBuilder.AppendLine(entry.body);
+            if (section == JournalSection.Discoveries &&
+                entry.entryId == ResearchWingMapId &&
+                RoomHintCatalog.Load()?.Find(ResearchWingMapId) != null)
+            {
+                detailBuilder.AppendLine(
+                    "<link=\"disc_lesson_table\"><color=#B5E6DE><u>VIEW MAP</u></color></link>");
+                EnsureMapLinkHandler();
+            }
             detailBuilder.AppendLine();
         }
 
@@ -320,8 +487,35 @@ public class JournalUI : MonoBehaviour
         entryDetailText.text = detailBuilder.ToString();
     }
 
+    private void EnsureMapLinkHandler()
+    {
+        JournalMapLinkHandler handler = entryDetailText.GetComponent<JournalMapLinkHandler>();
+        if (handler == null)
+            handler = entryDetailText.gameObject.AddComponent<JournalMapLinkHandler>();
+
+        entryDetailText.raycastTarget = true;
+        handler.Configure(entryDetailText, TryOpenResearchWingMap);
+    }
+
+    public bool TryOpenResearchWingMap()
+    {
+        if (!isOpen || isClosing || pageAnimation != null || currentSection != JournalSection.Discoveries ||
+            RoomHintImageUI.IsShowing || JournalManager.Instance == null ||
+            !JournalManager.Instance.IsEntryUnlocked(ResearchWingMapId))
+            return false;
+
+        return RoomHintImageUI.TryShow(ResearchWingMapId);
+    }
+
+    private void OnDisable()
+    {
+        StopAnimation();
+        if (isOpen) FinishClosing();
+        UnsubscribeFromData();
+    }
+
     private void OnDestroy()
     {
-        UnsubscribeFromProgression();
+        UnsubscribeFromData();
     }
 }

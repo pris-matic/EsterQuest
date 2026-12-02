@@ -9,12 +9,10 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
     [SerializeField] private float speed = 7f;
     private PurificationBenchController2D firstBench;
     private PurificationBenchController2D secondBench;
-    private PurificationBenchController2D presentingBench;
-    private int presentingRunVersion;
     private bool atSecond;
     private bool traveling;
     private int waypoint;
-    private readonly Vector3[] route = new Vector3[6];
+    private readonly Vector3[] route = new Vector3[10];
 
     public void Configure(NpcInkInteractable npc, Transform first, Transform second)
     {
@@ -29,10 +27,6 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
             ? firstStand.GetComponentInParent<PurificationBenchController2D>() : null;
         secondBench = secondStand != null
             ? secondStand.GetComponentInParent<PurificationBenchController2D>() : null;
-        // Migrate the original distant placeholder stand in saved scenes.
-        if (firstStand != null &&
-            Vector2.Distance(firstStand.position, new Vector2(12f, -4f)) < 0.1f)
-            firstStand.position = new Vector3(-10.5f, -12f);
         // Saved scenes still serialize the former speed. Apply the requested
         // pacing at runtime so existing placements move at the same ratio.
         speed = Mathf.Max(speed, 7f) * 0.75f;
@@ -51,16 +45,10 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
     private void Update()
     {
         if (SceneManager.GetActiveScene().handle != gameObject.scene.handle) return;
-        if (!atSecond && !traveling && ShouldBeAtSecond() && secondStand != null)
+        if (!atSecond && !traveling && ShouldBeAtSecond() && secondStand != null &&
+            (DialogueBoxUI.Instance == null || !DialogueBoxUI.Instance.IsOpen))
         {
-            // Pass east of the first table and west of the player and labmate
-            // arrival points, then cross the divider through its lower doorway.
-            route[0] = firstStand.position + Vector3.right * 2f;
-            route[1] = new Vector3(route[0].x, -10f);
-            route[2] = new Vector3(22.5f, -10f);
-            route[3] = new Vector3(22.5f, -13.2f);
-            route[4] = new Vector3(secondStand.position.x + 2f, -13.2f);
-            route[5] = secondStand.position;
+            BuildTravelRoute();
             waypoint = 0;
             traveling = true;
             // The low aisle clears the Mentor, but a label below D would sit
@@ -84,6 +72,22 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void BuildTravelRoute()
+    {
+        route[0] = new Vector3(20f, firstStand.position.y);
+        route[1] = new Vector3(20f, -10f);
+        route[2] = new Vector3(23.1f, -10f);
+        route[3] = new Vector3(23.1f, -13.7f);
+
+        // Pass above Reset and below the Send and Look controls.
+        route[4] = new Vector3(44f, -13.7f);
+        route[5] = new Vector3(44f, -12.4f);
+        route[6] = new Vector3(47.85f, -12.4f);
+        route[7] = new Vector3(47.85f, -14.85f);
+        route[8] = new Vector3(secondStand.position.x, -14.85f);
+        route[9] = secondStand.position;
     }
 
     private void SetNameLabelVisible(bool visible)
@@ -175,16 +179,23 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
         InkDialogueController dialogue = InkDialogueController.Instance;
         if (dialogue == null || dialogue.IsDialogueActive ||
             !bench.BeginPresentation(sample.RunVersion)) return false;
-        presentingBench = bench;
-        presentingRunVersion = sample.RunVersion;
         chemist.SetDialogueKnot(DialogueKnotFor(bench == firstBench
                 ? PurificationChainStage.AspirinIsolation : PurificationChainStage.Extraction,
             sample.Result.Outcome, bench.RepeatedOutcomeCount));
         dialogue.DialogueEnded += OnPresentationDialogueEnded;
-        if (chemist.BeginConversation()) return true;
+        if (chemist.BeginConversation())
+        {
+            // The physical jar handoff resolves the run. D's dialogue explains
+            // the already determined result; it is not another answer gate.
+            if (bench.FinishPresentation(sample.RunVersion) &&
+                bench.LastResult != null && !bench.LastResult.Success)
+                LabmateMistakeTracker.Instance?.RecordMistake(
+                    bench == firstBench ? "room5_level1" : "room5_level2",
+                    "room5:" + bench.LastResult.Outcome);
+            return true;
+        }
         dialogue.DialogueEnded -= OnPresentationDialogueEnded;
         bench.CancelPresentation(sample.RunVersion);
-        presentingBench = null;
         RestoreManualKnot();
         return false;
     }
@@ -193,19 +204,6 @@ public sealed class Room5ChemistDDirector2D : MonoBehaviour
     {
         InkDialogueController dialogue = InkDialogueController.Instance;
         if (dialogue != null) dialogue.DialogueEnded -= OnPresentationDialogueEnded;
-        PurificationBenchController2D bench = presentingBench;
-        presentingBench = null;
-        if (dialogue == null || !dialogue.LastDialogueCompletedNaturally)
-        {
-            bench?.CancelPresentation(presentingRunVersion);
-            RestoreManualKnot();
-            return;
-        }
-        if (bench != null && bench.FinishPresentation(presentingRunVersion) &&
-            bench.LastResult != null && !bench.LastResult.Success)
-            LabmateMistakeTracker.Instance?.RecordMistake(
-                bench == firstBench ? "room5_level1" : "room5_level2",
-                "room5:" + bench.LastResult.Outcome);
         RestoreManualKnot();
     }
 

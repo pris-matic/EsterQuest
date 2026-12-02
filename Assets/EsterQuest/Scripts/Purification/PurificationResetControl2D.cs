@@ -28,6 +28,7 @@ public sealed class PurificationResetControl2D : InteractableObject
     public override void Interact(InteractionUI interactionUI)
     {
         if (bench == null || !bench.IsActiveBay) return;
+        PurificationActionButton2D.Play(gameObject);
         if (bench.IsCompleted)
         {
             ReactionSetupReagent.Show(interactionUI,

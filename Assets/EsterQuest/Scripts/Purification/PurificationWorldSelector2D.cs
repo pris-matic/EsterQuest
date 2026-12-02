@@ -9,6 +9,9 @@ public sealed class PurificationWorldSelector2D : InteractableObject
     [SerializeField] private TMP_Text stateLabel;
     [SerializeField] private SpriteRenderer switchVisual;
     [SerializeField] private bool isHighlighted;
+    [SerializeField] private Sprite defaultLever;
+    [SerializeField] private Sprite alternateLever;
+    private PurificationAnimationArt leverArt;
     private bool focused;
 
     private static readonly Color Normal = new Color(0.22f, 0.58f, 0.65f);
@@ -45,6 +48,14 @@ public sealed class PurificationWorldSelector2D : InteractableObject
         RefreshColor();
     }
 
+    internal void ConfigureLeverArt(SpriteRenderer visual, PurificationAnimationArt art)
+    {
+        switchVisual = visual;
+        leverArt = art;
+        Refresh();
+        RefreshColor();
+    }
+
     public override void SetInteractionFocus(bool hasFocus)
     {
         focused = hasFocus;
@@ -57,7 +68,8 @@ public sealed class PurificationWorldSelector2D : InteractableObject
             switchVisual = transform.Find("SwitchArtSlot")?.GetComponent<SpriteRenderer>() ??
                 GetComponentInChildren<SpriteRenderer>();
         if (switchVisual != null)
-            switchVisual.color = focused ? Focused : isHighlighted ? Missing : Normal;
+            switchVisual.color = focused ? Focused : isHighlighted ? Missing :
+                defaultLever != null ? Color.white : Normal;
     }
 
     private void Start() { Refresh(); }
@@ -65,6 +77,13 @@ public sealed class PurificationWorldSelector2D : InteractableObject
 
     private void Refresh()
     {
+        if (switchVisual != null && owner != null)
+        {
+            var (choice, count) = owner.LeverPosition(controlId);
+            Sprite pose = leverArt != null ? leverArt.LeverAt(choice, count) :
+                choice == 1 ? alternateLever : defaultLever;
+            if (pose != null && switchVisual.sprite != pose) switchVisual.sprite = pose;
+        }
         if (stateLabel == null || owner == null) return;
         string text = WorldLabel(controlId) +
             "\n" + owner.CurrentLabel(controlId);

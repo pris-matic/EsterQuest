@@ -2,8 +2,7 @@ using UnityEngine;
 
 public enum ReactionSetupReagentKind { StartingMaterial, SecondReactant, Catalyst, AcetylDonor = SecondReactant }
 
-// A labelled bottle is selected like the samples in the Functional Group Hall.
-// Place bottles into the marked material roles; only the heater carriage is pushed.
+// Main reagents are carried to the vessel; catalysts still charge the dropper.
 public sealed class ReactionSetupReagent : InteractableObject
 {
     [SerializeField] private string reagentId;
@@ -11,17 +10,22 @@ public sealed class ReactionSetupReagent : InteractableObject
     [SerializeField] private string formula;
     [TextArea] [SerializeField] private string structureDescription;
     [SerializeField] private ReactionSetupReagentKind kind;
+    [SerializeField] private ReactionSetupController catalystSourceOwner;
+    [SerializeField] private ReactionSetupJarCarry2D jarCarry;
+    [SerializeField] private Sprite tabletopArt;
+    [SerializeField] private Sprite inspectionArt;
 
     public string ReagentId => reagentId;
     public string DisplayName => displayName;
     public string Formula => formula;
     public string StructureDescription => structureDescription;
     public ReactionSetupReagentKind Kind => kind;
+    public Sprite TabletopArt => tabletopArt;
     public string SelectionMessage => "Selected " + displayName +
         (string.IsNullOrWhiteSpace(formula) ? "." : " (" + formula + ").") +
         (string.IsNullOrWhiteSpace(structureDescription) ? string.Empty :
             "\nStructure: " + structureDescription + ".") +
-        "\nChoose a labelled, editable port.";
+        "\nCarry this jar to the seated vessel and press E there to add it.";
 
     public void Configure(string id, string label)
     {
@@ -47,19 +51,49 @@ public sealed class ReactionSetupReagent : InteractableObject
         formula = chemicalFormula ?? string.Empty;
         structureDescription = neutralStructureDescription ?? string.Empty;
         kind = role;
-        promptText = "Press E to select " + displayName;
+        promptText = "Press E to pick up " + displayName;
+    }
+
+    public void BindJarCarry(ReactionSetupJarCarry2D carry) => jarCarry = carry;
+
+    public void BindCatalystSource(ReactionSetupController owner)
+    {
+        catalystSourceOwner = owner;
+        if (kind == ReactionSetupReagentKind.Catalyst)
+            promptText = "Press E to choose " + displayName + " for the dropper";
     }
 
     public override void Interact(InteractionUI interactionUI)
     {
-        if (PuzzleSelectionManager.Instance == null)
+        if (kind == ReactionSetupReagentKind.Catalyst && catalystSourceOwner != null)
+        {
+            bool chosen = catalystSourceOwner.SelectCatalystSource(reagentId);
+            ShowJar(interactionUI, chosen
+                ? "Selected " + displayName + ". Charge the separate dropper tray, then dose the vessel."
+                : catalystSourceOwner.CatalystDropCount > 0
+                    ? "Catalyst drops are already in the vessel. Press RESET before changing the source."
+                    : "This catalyst source cannot be changed during the current trial.", chosen);
+            return;
+        }
+        if (jarCarry == null)
         {
             Show(interactionUI, "The reagent shelf is unavailable.");
             return;
         }
+        bool pickedUp = jarCarry.TryPickUp(this, out string reason);
+        ShowJar(interactionUI, reason, pickedUp);
+    }
 
-        PuzzleSelectionManager.Instance.SelectObject(this);
-        Show(interactionUI, SelectionMessage);
+    private void ShowJar(InteractionUI interactionUI, string message, bool inspect)
+    {
+        if (inspect && inspectionArt != null && DialogueBoxUI.Instance != null)
+        {
+            string thought = displayName + (string.IsNullOrEmpty(formula) ? "." : " · " + formula);
+            DialogueBoxUI.Instance.ShowPlayerInspection(inspectionArt, thought + "\n" + message,
+                dimBackground: true);
+            return;
+        }
+        Show(interactionUI, message);
     }
 
     internal static void Show(InteractionUI interactionUI, string message)

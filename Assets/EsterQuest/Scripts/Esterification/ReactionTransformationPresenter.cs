@@ -4,12 +4,29 @@ using UnityEngine;
 
 public sealed class ReactionTransformationPresenter : MonoBehaviour
 {
+    [System.Serializable]
+    public struct JarArt
+    {
+        public string componentId;
+        public Sprite miniature;
+        public Sprite closeUp;
+
+        public JarArt(string componentId, Sprite miniature, Sprite closeUp)
+        {
+            this.componentId = componentId;
+            this.miniature = miniature;
+            this.closeUp = closeUp;
+        }
+    }
+
     [SerializeField] private TMP_Text representationLabel;
     [SerializeField] private GameObject[] productVisuals;
     [SerializeField] private GameObject leftoverReactantCues;
     [SerializeField] private TMP_Text acidFragmentLabel;
     [SerializeField] private TMP_Text alcoholFragmentLabel;
     [SerializeField] private TMP_Text retainedGroupLabel;
+    [SerializeField] private SpriteRenderer outputBench;
+    [SerializeField] private JarArt[] productJarArt = System.Array.Empty<JarArt>();
 
     private readonly List<string> displayedProducts = new List<string>();
     private readonly List<ProducedEsterSample> byproductSamples =
@@ -38,6 +55,12 @@ public sealed class ReactionTransformationPresenter : MonoBehaviour
         this.alcoholFragmentLabel = alcoholFragmentLabel;
         this.retainedGroupLabel = retainedGroupLabel;
         ResetPresentation();
+    }
+
+    public void ConfigureJarArt(SpriteRenderer bench, JarArt[] jars)
+    {
+        outputBench = bench;
+        productJarArt = jars;
     }
 
     public void Show(
@@ -97,13 +120,8 @@ public sealed class ReactionTransformationPresenter : MonoBehaviour
                     string productId = transformation.productComponentIds[index];
                     made.name = (index == 0 ? "ProducedEster_" : "ProducedByproduct_") +
                         productId;
-                    ReactionComponentDefinition product = definition?.FindComponent(
-                        productId);
                     TMP_Text nameLabel = made.GetComponentInChildren<TMP_Text>(true);
-                    if (nameLabel != null)
-                        nameLabel.text = product != null
-                            ? product.displayName + "\n" + product.formula
-                            : productId;
+                    if (nameLabel != null) nameLabel.enabled = false;
                     ProducedEsterSample output =
                         made.GetComponent<ProducedEsterSample>();
                     if (output == null)
@@ -111,6 +129,12 @@ public sealed class ReactionTransformationPresenter : MonoBehaviour
                     output.Configure(owner, productId,
                         index == 0 ? ProducedOutputRole.Ester :
                             ProducedOutputRole.Byproduct, sample);
+                    foreach (JarArt jar in productJarArt)
+                    {
+                        if (jar.componentId != productId) continue;
+                        output.ConfigureJarArt(jar.miniature, jar.closeUp, outputBench);
+                        break;
+                    }
                     producedSamples.Add(output);
                     if (index == 0) sample = output;
                     else byproductSamples.Add(output);
