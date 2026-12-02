@@ -167,5 +167,6 @@ Packages/packages-lock.json linguist-generated
 # Spine export file for Unity
 *.skel.bytes            lfs
 
-# Exceptions for .asset files such as lightning pre-baking
+# Exceptions for binary Unity assets such as baked lighting and terrain
 LightingData.asset     binary
+Assets/AstarPathfindingProject/ExampleScenes/Example2_Terrain/Pathfinding_Terrain.asset binary !eol !linguist-language -unity-yaml
